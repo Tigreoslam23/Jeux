@@ -597,6 +597,30 @@ check('Meteor Storm sends only asteroids upward, deflects clear of every island 
   s.render();
  }
 });
+check('Grapple tethers Meteor Storm asteroids on their own route and releases them',()=>{
+ const s=game();
+ for(let stage=1;stage<=5;stage++){
+  s.loadMeteor(stage);s.setSpeed(stage%2?1:4);s.launch();s.suppressSpawns();
+  const meteor=s.createMeteor(stage%2?0:6);
+  const range=s.spec(s.tower(1,{type:'grapple'})).range*57;
+  const pads=s.islands().flatMap(island=>island.pads);
+  const point=meteor.route.way.find(p=>p.x>200&&p.x<900&&pads.some(pad=>Math.hypot(p.x-pad.x,p.y-pad.y)<range-5));
+  assert(point,'no visible capture point in stage '+stage);
+  const pad=pads.find(pad=>Math.hypot(point.x-pad.x,point.y-pad.y)<range-5);
+  assert(s.drop(pad.x,pad.y,'grapple'));
+  meteor.progress=point.dist;
+  s.setup([meteor],s.towers());s.frame();
+  assert.equal(meteor.grapple?.tower,s.towers()[0]);
+  assert.equal(meteor.progress,point.dist);
+  const location=s.point(meteor),age=meteor.grapple.age;
+  assert(Math.hypot(location.x-point.x,location.y-point.y)<1e-8);
+  s.pause(true);s.frame();assert.equal(meteor.grapple.age,age);s.pause(false);
+  for(let frame=0;meteor.grapple&&frame<60;frame++)s.frame();
+  assert.equal(meteor.grapple,null);
+  assert.equal(meteor.progress,point.dist);
+  s.frame();assert(meteor.progress>point.dist);
+ }
+});
 check('Meteor Storm survives exactly its leak allowance and fails at the next asteroid',()=>{
  const s=game();
  for(let id=1;id<=5;id++){

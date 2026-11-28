@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.66.2**.
+Standalone HTML/JavaScript tower defense. Current version: **9.66.3**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Grapple and results (9.66.3)
+
+Grapple tethers Meteor Storm asteroids on their flight paths until release. The results dialog centers the heading and displays statistics and actions in capsules.
 
 ## Meteor Storm terrain (9.66.2)
 
@@ -14,7 +18,7 @@ Campaign 03 has an animated nebula and a layered star field behind the islands. 
 
 ## Meteor Storm (9.66.0)
 
-Campaign 03 is available from the campaign picker. Asteroids rise from the lower edge across the portrait board. They glide around luminous islands, and the marked pads are the only construction sites. Precision, Rapid, Ricochet, Freezer, E-Link and Boomerang are available from the beginning. The counter shows passed asteroids against the stage limit. The first asteroid beyond the limit ends the run. Survive all showers to open the next stage.
+Campaign 03 is available from the campaign picker. Asteroids rise from the lower edge across the portrait board. They glide around luminous islands, and the marked pads are the only construction sites. Precision, Rapid, Ricochet, Freezer, E-Link, Boomerang and Grapple are available from the beginning. The counter shows passed asteroids against the stage limit. The first asteroid beyond the limit ends the run. Survive all showers to open the next stage.
 
 | Stage | Waves | Asteroids | Allowed |
 | --- | ---: | ---: | ---: |
