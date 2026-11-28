@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.65.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.65.1**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Millipede mid-wave boss (9.65.1)
+
+Stage 06 wave 6 introduces the Millipede after 18 of the 36 regular enemies. Six connected segments share a visible health bar. Spent segments stay attached until the last segment fails, then the body bursts in sequence. On Intermediate the segments total 132 HP. A breakthrough costs four core lives. Freezer slows the boss partially. A Boomerang can damage two distinct segments per leg, and each E-Link can damage two segments at once.
 
 ## Free Play Volume 03 — Confluence (9.65.0)
 

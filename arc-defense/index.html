@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARC DEFENSE · 9.65.0</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARC DEFENSE · 9.65.1</title>
 <style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#071020;color:#eaf7ff;font:15px system-ui,Arial}header,main{max-width:1200px;margin:auto;padding:12px 16px}h1{margin:0;color:#8cdeff;font-size:clamp(22px,4vw,32px)}small,.hint{color:#aac4d5}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}button,select,input{font:inherit;color:#e9faff;background:#15314c;border:1px solid #497c9d;border-radius:9px;padding:9px 12px}button{cursor:pointer}button:hover{background:#285674}input{width:125px}canvas{width:100%;height:auto;display:block;background:#091527;border:1px solid #36536d;border-radius:13px;touch-action:manipulation}.info{padding:12px;background:#10263c;border-radius:10px;margin:12px 0;line-height:1.6}.key{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:13px}.hint{line-height:1.6}.upgrade{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;background:#10263c;border:1px solid #315977;border-radius:12px;margin:12px 0}.upgrade button:disabled{opacity:.4;cursor:not-allowed}.upgrade strong{color:#8defff}
 /* One-time path discovery ribbon: independent from NEXT WAVE. */
 #pathRevealBanner{position:absolute;z-index:48;top:42%;left:50%;width:min(96%,630px);box-sizing:border-box;transform:translate(-155%,-50%) skewX(-12deg);padding:13px 10px;text-align:center;pointer-events:none;opacity:0;color:#ffe89a;background:linear-gradient(100deg,rgba(30,22,58,.92),rgba(105,63,143,.93),rgba(30,22,58,.92));border-top:1px solid rgba(255,215,90,.7);border-bottom:1px solid rgba(255,215,90,.7);box-shadow:0 0 30px rgba(151,77,231,.4);font:italic 900 clamp(16px,3vw,32px)/1.2 system-ui,sans-serif;letter-spacing:.13em;text-shadow:0 0 13px rgba(255,214,77,.6)}
@@ -828,6 +828,8 @@ main{padding:3px 5px calc(77px + env(safe-area-inset-bottom))!important;gap:3px!
 #titanHUD strong{font-size:11px;letter-spacing:.12em}#titanHUD small{font-size:10px;color:#b8d8df}
 .titan-health-track{height:5px;background:#203443;border-radius:4px;overflow:hidden;margin-top:5px}.titan-health-fill{height:100%;width:100%;background:linear-gradient(90deg,#398da8,#9bf5ff);transition:width .12s linear}
 #titanHUD.phase-two{border-color:#ff9878}#titanHUD.phase-two .titan-health-fill{background:linear-gradient(90deg,#d74b58,#ffbb76)}
+#titanHUD.millipede{border-color:#dc9a72}
+#titanHUD.millipede .titan-health-fill{background:linear-gradient(90deg,#dd715e,#ffca86)}
 #titanBanner{position:absolute;z-index:62;inset:38% 5% auto;padding:20px 8px;text-align:center;border-block:1px solid #ffc79b;background:linear-gradient(90deg,#1e1820dc,#472a37f5,#1e1820dc);color:#ffdbc1;pointer-events:none;font-family:system-ui;box-shadow:0 0 50px #f4786844}
 #titanBanner span,#titanBanner strong,#titanBanner small{display:block}#titanBanner span{font-size:11px;letter-spacing:.25em}#titanBanner strong{font-size:clamp(28px,6vw,48px);letter-spacing:.25em;margin:5px 0}#titanBanner small{font-size:11px;letter-spacing:.16em}
 
@@ -847,7 +849,7 @@ body.stage-campaign #towerDock button.tech-locked::before{content:attr(data-unlo
 @media(max-width:420px){.campaign-map-panel{padding:15px}.campaign-map-intro{font-size:11px}.campaign-stage{gap:8px;padding:9px}.campaign-stage-number{width:29px;height:29px;font-size:11px}.campaign-stage strong{font-size:10px}.campaign-stage small{font-size:9px}.campaign-stage button{font-size:10px;padding:5px;max-width:80px}.campaign-map-panel h2{font-size:27px}}
 </style>
 <meta name="theme-color" content="#071020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARC DEFENSE"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><style id="evolution-guide-style">.evolution-guide{margin:14px 0;padding:12px;border:1px solid #456782;border-radius:15px;background:#0b1b2d;color:#c2dcea;font:14px/1.5 system-ui}.evolution-guide a{color:#8cdeff}.evolution-guide summary{cursor:pointer;color:#e8f8ff;font-weight:700;font-size:16px}.evolution-guide p{margin:10px 0}.evolution-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.evolution-guide-card{padding:10px;border:1px solid #355168;border-radius:12px;background:#102337}.evolution-guide-card strong,.evolution-guide-card span{display:block}.evolution-guide-card strong{margin-bottom:4px}.wave-palette{max-width:94%;margin:6px auto;color:#e1d6ff;font:700 clamp(10px,2.8vw,15px)/1.4 system-ui;letter-spacing:.02em}.evolution-map-colors{font:13px/1.5 system-ui!important;margin:8px 0!important}#evolutionOptionsGuide .evolution-guide-grid{grid-template-columns:1fr}#evolutionOptionsGuide{max-height:55dvh;overflow:auto}</style></head>
-<body><header><h1>ARC DEFENSE · VERSION 9.65.0</h1><small>Campaign 01 · First Contact · Campaign 02 · Rupture · Stages 06–10 now playable</small></header><main><div class="controls"><button id="towerMode">🎯 Precision (80 ⚡)</button><button id="rapidMode">🟠 Rapid (90 ⚡)</button><button id="pierceMode">🟢 Ricochet (125 ⚡)</button><button id="elinkMode">🟣 E-Link (200 ⚡)</button><button id="areaMode">🧲 Magnetar (180 ⚡)</button><button id="freezeMode">❄️ Freezer (135 ⚡)</button><button id="boomMode">🪃 Boomerang (175 ⚡)</button><button id="grappleMode">🪝 Grapple (155 ⚡)</button><button id="mawMode">◉ Maw (220 ⚡)</button><button id="pusherMode">≫ Repulsor (0/2 · 180 ⚡)</button><button id="recommend">🧭 Compare coverage</button><button id="heatmap">🗺️ Analyze placements</button><label>Tower analysis <select id="analysisType"><option value="precision">🎯 Cyan</option><option value="rapid">🟠 Rapid</option><option value="pierce">🟢 Ricochet</option><option value="area">🧲 Magnetar</option><option value="freeze">❄️ Freezer</option><option value="boom">🪃 Boomerang</option><option value="grapple">🪝 Grapple</option><option value="maw">◉ Maw</option><option value="pusher">≫ Repulsor</option></select></label><label>Analysis level <select id="analysisLevel"><option value="1">Lvl 1</option><option value="2" selected>Lvl 2</option><option value="3">Lvl 3</option><option value="4">Lvl 4</option><option value="5">Lvl 5</option></select></label><button id="new">⟳ Replay stage</button><button id="wave">▶ Wave 1</button><button id="pause">⏸ Pause</button><button id="reset">↺ Restart</button><label>Lvl <select id="level"><option value="1">1 — beginner</option><option value="2" selected>2 — intermediate</option><option value="3">3 — advanced</option></select></label><label>Speed <select id="speed"><option value=".5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Seed <input id="seed" type="number" value="20261104"></label><button id="seedbtn">↻ Regenerate</button></div><div class="info" style="border:1px solid #426c82">🧠 <strong>Tactical challenges :</strong> from wave 6 onward, some enemies move faster, resist freezing or gain stronger armor. Difficulty rises gradually across 20 waves. Read the challenge before each wave and adapt your defenses. Intermediate difficulty is selected by default.</div><details class="advanced"><summary>📖 How to play</summary><p>Build towers on free cells, start a wave, then upgrade your towers with the energy you earn. Protect the core through 20 waves. Each new map has a different seed. Select a built tower to upgrade it. Wormholes transport enemies. A red Route Link sends up to five enemies farther along the route toward the core. They travel 50% faster and are immune to towers until they exit. Freezer slows movement; E-Link slows rotation. Towers reach their maximum level at Lvl 5.</p></details><div id="bestRecord" class="info" aria-live="polite"></div><div class="campaign-hud"><strong id="campaignStage">🌊 Wave 1 / 20</strong><div class="campaign-progress"><div id="campaignBar"></div></div><span id="campaignEnemies">Next wave : 12 units</span><span class="campaign-tip">Goal: protect the core through wave 20</span></div><div id="pathDiscovery" class="path-discovery" aria-label="Path exploration"><span>⌁ PATH EXPLORED</span><div class="discovery-meter"><div class="discovery-fill" id="discoveryFill"></div></div><strong id="discoveryPercent">0 %</strong><span id="discoveryNext" class="discovery-next" aria-live="polite">❄ Freezer at 25%</span></div><div id="towerDock" class="tower-dock" aria-label="Choose a tower"><button type="button" data-tower="towerMode" aria-label="Select Precision"><span class="tower-glyph">◈</span><span>Precision</span><span class="tower-price">80 ⚡</span></button><button type="button" data-tower="rapidMode" aria-label="Select Rapid"><span class="tower-glyph">✦</span><span>Rapid</span><span class="tower-price">90 ⚡</span></button><button type="button" data-tower="pierceMode" aria-label="Select Ricochet"><span class="tower-glyph"><svg viewBox="0 0 54 42" width="34" height="28" aria-hidden="true"><path d="M5 34 Q27 -5 50 32" fill="none" stroke="#68ffab" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="10" cy="27" rx="8" ry="6" fill="#54e8a0"/><ellipse cx="27" cy="11" rx="6" ry="4.5" fill="#65f6b1"/><ellipse cx="44" cy="24" rx="4" ry="3" fill="#a1ffd0"/></svg></span><span>Ricochet</span><span class="tower-price">125 ⚡</span></button><button type="button" data-tower="elinkMode" aria-label="Select E-Link"><span class="tower-glyph">⚡</span><span>E-Link</span><span class="tower-price">200 ⚡</span></button><button type="button" data-tower="areaMode" aria-label="Select Magnetar"><span class="tower-glyph">∞</span><span>Magnetar</span><span class="tower-price">180 ⚡</span></button><button type="button" data-tower="freezeMode" aria-label="Select Freezer"><span class="tower-glyph">❄</span><span>Freezer</span><span class="tower-price">135 ⚡</span></button><button type="button" data-tower="boomMode" aria-label="Select Boomerang"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M8 7 L32 21 L8 35 L17 21 Z" fill="#14393c" stroke="#55e5cb" stroke-width="2.7" stroke-linejoin="round"/></svg></span><span>Boomerang</span><span class="tower-price">175 ⚡</span></button><button type="button" data-tower="grappleMode" aria-label="Select Grapple"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M21 4 L21 20" stroke="#ffd58c" stroke-width="3" stroke-linecap="round"/><path d="M21 20 L21 33 M21 23 C14 32 8 30 6 24 M21 23 C28 32 34 30 36 24" fill="none" stroke="#ffd58c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24 L4 28 M36 24 L38 28 M21 33 L17 29 M21 33 L25 29" fill="none" stroke="#fff1bd" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Grapple</span><span class="tower-price">155 ⚡</span></button><button type="button" data-tower="mawMode" aria-label="Select Maw: swallows one enemy, 220 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="36" height="34" rx="10" fill="#301b25" stroke="#ff998b" stroke-width="2"/><path d="M8 12h26v7l-4-4-5 5-4-5-5 5-4-5-4 4zm0 18h26v-7l-4 4-5-5-4 5-5-5-4 5-4-4z" fill="#f2c6bb"/></svg></span><span>Maw</span><span class="tower-price">220 ⚡</span></button><button type="button" data-tower="pusherMode" aria-label="Select Repulsor: repulsive arcs push up to five enemies backwards, maximum two towers, 180 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="7" width="32" height="29" rx="7" fill="#25313d" stroke="#f0f7ff" stroke-width="2"/><path d="M10 13Q21 2 32 13M14 19Q21 12 28 19M18 25Q21 22 24 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="30" r="2.4" fill="#fff"/></svg></span><span>Repulsor 0/2</span><span class="tower-price">180 ⚡</span></button></div><div id="gameActions" class="game-actions"></div><div id="gameToolbar" class="game-toolbar"></div><div class="battle-frame"><canvas id="portraitBoard" width="675" height="1120" aria-label="Interactive portrait game board"></canvas><canvas id="board" width="1120" height="675" aria-hidden="true"></canvas></div><div class="key"><span>🟧 Path</span><span>🟩 Buildable</span><span>🌀 Wormhole</span><span>🔴 Enemy core</span><span>🎯 Precision cyan</span><span>🟠 Rapid orange</span><span>🟢 Magnetic Ricochet</span><span>🟣 Purple E-Link</span><span>💗 Magnetar · armor stripping</span><span>❄️ Evolving Freezer</span><span>🪃 Boomerang</span><span>🪝 Grapple : temporary capture</span><span>◉ Maw : swallows one enemy</span><span>≫ Repulsor : repulsive arcs · 5 targets · 2 max</span><span>⚡ Energy : <b id="energy">340</b></span><span>🏆 Kills : <b id="kills">0</b></span><span>◈ Core : <b id="lives">20</b></span><span>🌊 Wave : <b id="waveNum">1</b></span><span>👾 Remaining : <b id="remaining">0</b></span></div><div class="upgrade"><strong id="towerTitle">🎯 Select a tower</strong><span id="towerStats">Tower stats will appear here.</span><button id="upgrade" disabled>⬆ Upgrade</button><button id="rotateBoom" style="display:none">↻ Rotate Boomerang +90°</button></div><div id="info" class="info" aria-live="polite"></div><details class="advanced"><summary>🔬 Laboratory and analysis (optional)</summary><div id="placementReport" class="info" aria-live="polite">📍 Analysis off: enable the placement map to compare tower coverage.</div><div id="recommendReport" class="info" aria-live="polite">🧭 Compare tower families on the current map, accounting for occupied cells and your energy.</div><div id="strategyReport" class="info" aria-live="polite">🔬 Select a free cell to compare its coverage with your existing towers.</div><section id="labResults" class="info">Earlier laboratory trials were exploratory. The full 20-wave campaign still needs complete validation.</section><div id="waveReport" class="info" aria-live="polite" style="border:1px solid #426c82;border-radius:10px;padding:10px 14px;margin-top:8px;color:#e6f8ff">📊 Report: start a wave to see enemies eliminated and escaped.</div><p class="hint">Choose a tower, then a free cell. Select a built tower to inspect its range and upgrade it up to Lvl 5. Ricochet chains nearby enemies with green magnetic bounces, starting at five bounces and gaining one per upgrade without hitting the same enemy twice. Freezer slows up to 3, 5, 7, 9 or 11 enemies without affecting rotation. Its pylons, reinforcements and core evolve with each level. Cyan links only appear toward affected enemies outside tunnels. Armor hits do not consume a boomerang pass, and tunnels also protect enemies from rotation elinkion. Restart resets the game. Boomerang sends one projectile in a straight line through enemies, then returns along the same axis. Each enemy can be damaged once outbound and once on return. Its aim is locked for the whole flight. Inner arc and core damage rules still apply; enemies in tunnels remain protected. Higher levels increase range, speed and damage. Magnetar binds up to 2 armored enemies at level 1 and adds one target per level. Each violet loop removes its target’s armor after 1 second without reducing HP. The tower recharges for 2 seconds. Bound enemies keep moving and are protected from other towers. Teleportation preserves enemy progress and has visual entrance and exit effects. Placement analysis shows the share of the discovered path within theoretical range; it does not predict eliminations. The strategy panel also compares combined coverage with existing towers. Early waves introduce Orbs, Trions and Hexions. Completing waves grants bonus energy. E-Link slows enemy rotation without slowing movement or dealing damage. Projectiles aim at the enemy core without leading the target and can miss. Every cell belongs to either the path or a construction area. The path is generated from a seed; tunnels follow their segment direction. <strong>Turns v0.8:</strong> the detour follows an oriented curve without a U-turn. Modules remain experimental and their footprints may be refined.</p></details></main><div id="dragGhost" class="drag-ghost" aria-hidden="true"></div><div id="towerContext" class="tower-context" role="dialog" aria-label="Tower actions"><h3 id="contextTitle">Tower</h3><p id="contextStats"></p><div class="context-buttons"><button id="contextUpgrade">⬆<br>Upgrade</button><button id="contextSell">◇<br>Sell</button><button id="contextCancel">✕<br>Close</button><button id="contextTarget" title="Change target priority">🎯<br>Target</button></div><div style="text-align:center;margin-top:10px"><button id="contextRotate" style="display:none">↻ Rotate Boomerang</button></div></div><div class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endDescription"><div class="end-panel"><h2 id="endTitle">Campaign complete</h2><p id="endDescription"></p><p id="endRecord" hidden></p><dl id="endSummary" aria-label="Run summary"></dl><p id="endTip"></p><div class="end-actions"><button id="endRestart">↺ Retry this map</button><button id="endNew">⟳ New map</button></div></div></div>
+<body><header><h1>ARC DEFENSE · VERSION 9.65.1</h1><small>Campaign 01 · First Contact · Campaign 02 · Rupture · Stages 06–10 now playable</small></header><main><div class="controls"><button id="towerMode">🎯 Precision (80 ⚡)</button><button id="rapidMode">🟠 Rapid (90 ⚡)</button><button id="pierceMode">🟢 Ricochet (125 ⚡)</button><button id="elinkMode">🟣 E-Link (200 ⚡)</button><button id="areaMode">🧲 Magnetar (180 ⚡)</button><button id="freezeMode">❄️ Freezer (135 ⚡)</button><button id="boomMode">🪃 Boomerang (175 ⚡)</button><button id="grappleMode">🪝 Grapple (155 ⚡)</button><button id="mawMode">◉ Maw (220 ⚡)</button><button id="pusherMode">≫ Repulsor (0/2 · 180 ⚡)</button><button id="recommend">🧭 Compare coverage</button><button id="heatmap">🗺️ Analyze placements</button><label>Tower analysis <select id="analysisType"><option value="precision">🎯 Cyan</option><option value="rapid">🟠 Rapid</option><option value="pierce">🟢 Ricochet</option><option value="area">🧲 Magnetar</option><option value="freeze">❄️ Freezer</option><option value="boom">🪃 Boomerang</option><option value="grapple">🪝 Grapple</option><option value="maw">◉ Maw</option><option value="pusher">≫ Repulsor</option></select></label><label>Analysis level <select id="analysisLevel"><option value="1">Lvl 1</option><option value="2" selected>Lvl 2</option><option value="3">Lvl 3</option><option value="4">Lvl 4</option><option value="5">Lvl 5</option></select></label><button id="new">⟳ Replay stage</button><button id="wave">▶ Wave 1</button><button id="pause">⏸ Pause</button><button id="reset">↺ Restart</button><label>Lvl <select id="level"><option value="1">1 — beginner</option><option value="2" selected>2 — intermediate</option><option value="3">3 — advanced</option></select></label><label>Speed <select id="speed"><option value=".5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Seed <input id="seed" type="number" value="20261104"></label><button id="seedbtn">↻ Regenerate</button></div><div class="info" style="border:1px solid #426c82">🧠 <strong>Tactical challenges :</strong> from wave 6 onward, some enemies move faster, resist freezing or gain stronger armor. Difficulty rises gradually across 20 waves. Read the challenge before each wave and adapt your defenses. Intermediate difficulty is selected by default.</div><details class="advanced"><summary>📖 How to play</summary><p>Build towers on free cells, start a wave, then upgrade your towers with the energy you earn. Protect the core through 20 waves. Each new map has a different seed. Select a built tower to upgrade it. Wormholes transport enemies. A red Route Link sends up to five enemies farther along the route toward the core. They travel 50% faster and are immune to towers until they exit. Freezer slows movement; E-Link slows rotation. Towers reach their maximum level at Lvl 5.</p></details><div id="bestRecord" class="info" aria-live="polite"></div><div class="campaign-hud"><strong id="campaignStage">🌊 Wave 1 / 20</strong><div class="campaign-progress"><div id="campaignBar"></div></div><span id="campaignEnemies">Next wave : 12 units</span><span class="campaign-tip">Goal: protect the core through wave 20</span></div><div id="pathDiscovery" class="path-discovery" aria-label="Path exploration"><span>⌁ PATH EXPLORED</span><div class="discovery-meter"><div class="discovery-fill" id="discoveryFill"></div></div><strong id="discoveryPercent">0 %</strong><span id="discoveryNext" class="discovery-next" aria-live="polite">❄ Freezer at 25%</span></div><div id="towerDock" class="tower-dock" aria-label="Choose a tower"><button type="button" data-tower="towerMode" aria-label="Select Precision"><span class="tower-glyph">◈</span><span>Precision</span><span class="tower-price">80 ⚡</span></button><button type="button" data-tower="rapidMode" aria-label="Select Rapid"><span class="tower-glyph">✦</span><span>Rapid</span><span class="tower-price">90 ⚡</span></button><button type="button" data-tower="pierceMode" aria-label="Select Ricochet"><span class="tower-glyph"><svg viewBox="0 0 54 42" width="34" height="28" aria-hidden="true"><path d="M5 34 Q27 -5 50 32" fill="none" stroke="#68ffab" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="10" cy="27" rx="8" ry="6" fill="#54e8a0"/><ellipse cx="27" cy="11" rx="6" ry="4.5" fill="#65f6b1"/><ellipse cx="44" cy="24" rx="4" ry="3" fill="#a1ffd0"/></svg></span><span>Ricochet</span><span class="tower-price">125 ⚡</span></button><button type="button" data-tower="elinkMode" aria-label="Select E-Link"><span class="tower-glyph">⚡</span><span>E-Link</span><span class="tower-price">200 ⚡</span></button><button type="button" data-tower="areaMode" aria-label="Select Magnetar"><span class="tower-glyph">∞</span><span>Magnetar</span><span class="tower-price">180 ⚡</span></button><button type="button" data-tower="freezeMode" aria-label="Select Freezer"><span class="tower-glyph">❄</span><span>Freezer</span><span class="tower-price">135 ⚡</span></button><button type="button" data-tower="boomMode" aria-label="Select Boomerang"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M8 7 L32 21 L8 35 L17 21 Z" fill="#14393c" stroke="#55e5cb" stroke-width="2.7" stroke-linejoin="round"/></svg></span><span>Boomerang</span><span class="tower-price">175 ⚡</span></button><button type="button" data-tower="grappleMode" aria-label="Select Grapple"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M21 4 L21 20" stroke="#ffd58c" stroke-width="3" stroke-linecap="round"/><path d="M21 20 L21 33 M21 23 C14 32 8 30 6 24 M21 23 C28 32 34 30 36 24" fill="none" stroke="#ffd58c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24 L4 28 M36 24 L38 28 M21 33 L17 29 M21 33 L25 29" fill="none" stroke="#fff1bd" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Grapple</span><span class="tower-price">155 ⚡</span></button><button type="button" data-tower="mawMode" aria-label="Select Maw: swallows one enemy, 220 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="36" height="34" rx="10" fill="#301b25" stroke="#ff998b" stroke-width="2"/><path d="M8 12h26v7l-4-4-5 5-4-5-5 5-4-5-4 4zm0 18h26v-7l-4 4-5-5-4 5-5-5-4 5-4-4z" fill="#f2c6bb"/></svg></span><span>Maw</span><span class="tower-price">220 ⚡</span></button><button type="button" data-tower="pusherMode" aria-label="Select Repulsor: repulsive arcs push up to five enemies backwards, maximum two towers, 180 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="7" width="32" height="29" rx="7" fill="#25313d" stroke="#f0f7ff" stroke-width="2"/><path d="M10 13Q21 2 32 13M14 19Q21 12 28 19M18 25Q21 22 24 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="30" r="2.4" fill="#fff"/></svg></span><span>Repulsor 0/2</span><span class="tower-price">180 ⚡</span></button></div><div id="gameActions" class="game-actions"></div><div id="gameToolbar" class="game-toolbar"></div><div class="battle-frame"><canvas id="portraitBoard" width="675" height="1120" aria-label="Interactive portrait game board"></canvas><canvas id="board" width="1120" height="675" aria-hidden="true"></canvas></div><div class="key"><span>🟧 Path</span><span>🟩 Buildable</span><span>🌀 Wormhole</span><span>🔴 Enemy core</span><span>🎯 Precision cyan</span><span>🟠 Rapid orange</span><span>🟢 Magnetic Ricochet</span><span>🟣 Purple E-Link</span><span>💗 Magnetar · armor stripping</span><span>❄️ Evolving Freezer</span><span>🪃 Boomerang</span><span>🪝 Grapple : temporary capture</span><span>◉ Maw : swallows one enemy</span><span>≫ Repulsor : repulsive arcs · 5 targets · 2 max</span><span>⚡ Energy : <b id="energy">340</b></span><span>🏆 Kills : <b id="kills">0</b></span><span>◈ Core : <b id="lives">20</b></span><span>🌊 Wave : <b id="waveNum">1</b></span><span>👾 Remaining : <b id="remaining">0</b></span></div><div class="upgrade"><strong id="towerTitle">🎯 Select a tower</strong><span id="towerStats">Tower stats will appear here.</span><button id="upgrade" disabled>⬆ Upgrade</button><button id="rotateBoom" style="display:none">↻ Rotate Boomerang +90°</button></div><div id="info" class="info" aria-live="polite"></div><details class="advanced"><summary>🔬 Laboratory and analysis (optional)</summary><div id="placementReport" class="info" aria-live="polite">📍 Analysis off: enable the placement map to compare tower coverage.</div><div id="recommendReport" class="info" aria-live="polite">🧭 Compare tower families on the current map, accounting for occupied cells and your energy.</div><div id="strategyReport" class="info" aria-live="polite">🔬 Select a free cell to compare its coverage with your existing towers.</div><section id="labResults" class="info">Earlier laboratory trials were exploratory. The full 20-wave campaign still needs complete validation.</section><div id="waveReport" class="info" aria-live="polite" style="border:1px solid #426c82;border-radius:10px;padding:10px 14px;margin-top:8px;color:#e6f8ff">📊 Report: start a wave to see enemies eliminated and escaped.</div><p class="hint">Choose a tower, then a free cell. Select a built tower to inspect its range and upgrade it up to Lvl 5. Ricochet chains nearby enemies with green magnetic bounces, starting at five bounces and gaining one per upgrade without hitting the same enemy twice. Freezer slows up to 3, 5, 7, 9 or 11 enemies without affecting rotation. Its pylons, reinforcements and core evolve with each level. Cyan links only appear toward affected enemies outside tunnels. Armor hits do not consume a boomerang pass, and tunnels also protect enemies from rotation elinkion. Restart resets the game. Boomerang sends one projectile in a straight line through enemies, then returns along the same axis. Each enemy can be damaged once outbound and once on return. Its aim is locked for the whole flight. Inner arc and core damage rules still apply; enemies in tunnels remain protected. Higher levels increase range, speed and damage. Magnetar binds up to 2 armored enemies at level 1 and adds one target per level. Each violet loop removes its target’s armor after 1 second without reducing HP. The tower recharges for 2 seconds. Bound enemies keep moving and are protected from other towers. Teleportation preserves enemy progress and has visual entrance and exit effects. Placement analysis shows the share of the discovered path within theoretical range; it does not predict eliminations. The strategy panel also compares combined coverage with existing towers. Early waves introduce Orbs, Trions and Hexions. Completing waves grants bonus energy. E-Link slows enemy rotation without slowing movement or dealing damage. Projectiles aim at the enemy core without leading the target and can miss. Every cell belongs to either the path or a construction area. The path is generated from a seed; tunnels follow their segment direction. <strong>Turns v0.8:</strong> the detour follows an oriented curve without a U-turn. Modules remain experimental and their footprints may be refined.</p></details></main><div id="dragGhost" class="drag-ghost" aria-hidden="true"></div><div id="towerContext" class="tower-context" role="dialog" aria-label="Tower actions"><h3 id="contextTitle">Tower</h3><p id="contextStats"></p><div class="context-buttons"><button id="contextUpgrade">⬆<br>Upgrade</button><button id="contextSell">◇<br>Sell</button><button id="contextCancel">✕<br>Close</button><button id="contextTarget" title="Change target priority">🎯<br>Target</button></div><div style="text-align:center;margin-top:10px"><button id="contextRotate" style="display:none">↻ Rotate Boomerang</button></div></div><div class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endDescription"><div class="end-panel"><h2 id="endTitle">Campaign complete</h2><p id="endDescription"></p><p id="endRecord" hidden></p><dl id="endSummary" aria-label="Run summary"></dl><p id="endTip"></p><div class="end-actions"><button id="endRestart">↺ Retry this map</button><button id="endNew">⟳ New map</button></div></div></div>
 <script>(()=>{'use strict';
 const cv=document.getElementById('board'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
 const portraitBoard=document.getElementById('portraitBoard'),pg=portraitBoard.getContext('2d');
@@ -957,7 +959,7 @@ const STAGE_SIX_WAVES=[
  {name:'Separated signals',counts:[16, 8, 4],hp:[3.66, 5.44, 12.2],speed:[1.166, 1.076, 0.876],gap:0.56,reward:[8,12,20]},
  {name:'Armored echoes',counts:[16, 10, 6],hp:[3.89, 5.76, 13.3],speed:[1.184, 1.094, 0.894],gap:0.55,reward:[8,12,20]},
  {name:'Twin pressure',counts:[16, 12, 6],hp:[4.12, 6.08, 14.4],speed:[1.202, 1.112, 0.912],gap:0.53,reward:[8,12,20]},
- {name:'Relay runners',counts:[18, 12, 6],hp:[4.35, 6.4, 15.5],speed:[1.22, 1.13, 0.93],gap:0.51,reward:[8,12,20]},
+ {name:'Relay runners · Millipede',counts:[18, 12, 6],hp:[4.35, 6.4, 15.5],speed:[1.22, 1.13, 0.93],gap:0.51,reward:[8,12,20],millipedeAfter:18},
  {name:'Copper counterflow',counts:[18, 12, 8],hp:[4.58, 6.72, 16.6],speed:[1.238, 1.148, 0.948],gap:0.49,reward:[8,12,20]},
  {name:'Fracture column',counts:[18, 14, 8],hp:[4.81, 7.04, 17.7],speed:[1.256, 1.166, 0.966],gap:0.47,reward:[8,12,20],asteroids:[
   {at:0.21,hp:14,speed:1.09,spin:0.49,shape:'heavy'},
@@ -1073,8 +1075,21 @@ const boomSpecs=[null,{range:3.15,rate:2.7,velocity:700,damage:.95,count:1,cost:
 const TARGET_MODES=['first','near','strong'];
 const TARGET_LABELS={first:'First',near:'Near',strong:'Strong'};
 function distanceToTarget(m,origin){
- const point=monsterPosition(m);
- return Math.hypot(point.x-origin.x,point.y-origin.y);
+ const point=m.segments?aimPointInRange(m,origin,Infinity):monsterPosition(m);
+ return point?Math.hypot(point.x-origin.x,point.y-origin.y):Infinity;
+}
+function aimPointInRange(m,origin,range){
+ if(!m.segments){
+  const p=monsterPosition(m);
+  return !underTunnel(p)&&Math.hypot(p.x-origin.x,p.y-origin.y)<=range?p:null;
+ }
+ let closest=null,best=range;
+ for(const part of millipedeParts(m)){
+  if(part.segment.hp<=0||underTunnel(part))continue;
+  const distance=Math.hypot(part.x-origin.x,part.y-origin.y);
+  if(distance<=best){closest=part;best=distance}
+ }
+ return closest;
 }
 function sortTargets(arr,t,tc){
  const mode=t.targetMode||'first';
@@ -1099,7 +1114,7 @@ function isMagnetProtected(m){return !!(m.magnetId||m.maw||m.routeLinkTransit)}
 
 const mawSpecs=[null,...[0,1,2,3,4].map(i=>({range:2.5+i*.2,rate:12-i*.5,velocity:0,damage:0,absorb:.8/1.3**i,digestion:6/1.3**i,bossDigestion:2.4/1.3**i,cost:[0,120,170,235,310][i]}))];
 // Maw owns one captive; shared protection excludes it from every other weapon.
-function canMawCapture(m){return !m.asteroid&&m.hp>0&&!m.escaped&&!m.grapple&&!m.pushMotion&&!m.pusherPending&&!isMagnetProtected(m)&&!(m.mawGuard>0)&&m.progress<((m.route?.way??way).at(-1)?.dist??Infinity)&&!underTunnel(monsterPosition(m))}
+function canMawCapture(m){return !m.asteroid&&!m.segments&&m.hp>0&&!m.escaped&&!m.grapple&&!m.pushMotion&&!m.pusherPending&&!isMagnetProtected(m)&&!(m.mawGuard>0)&&m.progress<((m.route?.way??way).at(-1)?.dist??Infinity)&&!underTunnel(monsterPosition(m))}
 function beginMawCapture(t){
  if(t.mawTarget!==undefined)return false;
  const sp=towerSpec(t),tc=ctr(t),targets=sortTargets(monsters.filter(m=>canMawCapture(m)&&Math.hypot(monsterPosition(m).x-tc.x,monsterPosition(m).y-tc.y)<=sp.range*C),t,tc);
@@ -1239,7 +1254,7 @@ function pusherDestination(m,sp){
  if(underTunnel(posAt(to,m.route?.way)))to=Math.min(from,to+4);
  return Math.max(0,Math.min(from,to));
 }
-function canPusherTarget(m){return !m.asteroid&&m.hp>0&&!m.escaped&&!m.grapple&&!isMagnetProtected(m)&&!m.pushMotion&&!m.pusherPending&&!(m.pushGuard>0)&&m.progress>1&&m.progress<((m.route?.way??way).at(-1)?.dist??Infinity)&&!underTunnel(monsterPosition(m))}
+function canPusherTarget(m){return !m.asteroid&&!m.segments&&m.hp>0&&!m.escaped&&!m.grapple&&!isMagnetProtected(m)&&!m.pushMotion&&!m.pusherPending&&!(m.pushGuard>0)&&m.progress>1&&m.progress<((m.route?.way??way).at(-1)?.dist??Infinity)&&!underTunnel(monsterPosition(m))}
 function pusherArcDirections(targets,origin){
  const directions=[];
  for(const m of targets){const c=monsterPosition(m),angle=Math.atan2(c.y-origin.y,c.x-origin.x);
@@ -1342,7 +1357,7 @@ function paintPusherEffects(){
 
 
 
-function canMagnetCapture(m){return !m.asteroid&&(m.plates?m.plates.some(Boolean):(m.armor??armorCount(m))>0)&&!m.pushMotion&&!m.pusherPending&&m.hp>0&&!m.escaped&&!m.grapple&&!isMagnetProtected(m)&&!underTunnel(monsterPosition(m))}
+function canMagnetCapture(m){return !m.asteroid&&!m.segments&&(m.plates?m.plates.some(Boolean):(m.armor??armorCount(m))>0)&&!m.pushMotion&&!m.pusherPending&&m.hp>0&&!m.escaped&&!m.grapple&&!isMagnetProtected(m)&&!underTunnel(monsterPosition(m))}
 function beginMagneticPair(t){
  if(magneticPairs.some(p=>p.tower===t))return false;
  const sp=towerSpec(t),tc=ctr(t),eligible=sortTargets(monsters.filter(m=>canMagnetCapture(m)&&Math.hypot(monsterPosition(m).x-tc.x,monsterPosition(m).y-tc.y)<=sp.range*C),t,tc);
@@ -1381,9 +1396,9 @@ function advanceMagnetar(dt){
 }
 function launchBoomSalve(t,tc,sp){
  if(boomShots.some(b=>b.tower===t&&b.u<1))return false;
- const eligible=monsters.filter(m=>m.hp>0&&!m.escaped&&!isMagnetProtected(m)&&!underTunnel(monsterPosition(m))&&Math.hypot(monsterPosition(m).x-tc.x,monsterPosition(m).y-tc.y)<=sp.range*C);
+ const eligible=monsters.filter(m=>m.hp>0&&!m.escaped&&!isMagnetProtected(m)&&aimPointInRange(m,tc,sp.range*C));
  const target=sortTargets(eligible,t,tc)[0];if(!target)return false;
- const point=monsterPosition(target),angle=Math.atan2(point.y-tc.y,point.x-tc.x);
+ const point=aimPointInRange(target,tc,sp.range*C),angle=Math.atan2(point.y-tc.y,point.x-tc.x);
  t.boomAngle=angle;
  boomShots.push({tower:t,cx:tc.x,cy:tc.y,angle,range:sp.range*C,u:0,velocity:sp.velocity,damage:sp.damage,hitIds:new Set()});
  window.arcAudio?.effect('shot','boom');
@@ -1394,7 +1409,12 @@ function advanceBoomerangs(dt){
   const oldU=b.u;b.u=Math.min(1,b.u+b.velocity*dt/(2*b.range));
   for(const segment of boomSegments(b,oldU,b.u)){
    for(const m of monsters){
-    if(m.hp<=0||m.escaped||isMagnetProtected(m)||underTunnel(monsterPosition(m)))continue;
+    if(m.hp<=0||m.escaped||isMagnetProtected(m))continue;
+    if(m.segments){
+     hitMillipedeWithBoomerang(b,segment,m);
+     continue;
+    }
+    if(underTunnel(monsterPosition(m)))continue;
     const id=m.id+':'+segment.leg;if(b.hitIds.has(id))continue;
     // The projectile keeps flying and damages the first surface of a regular enemy.
     const hits=geometricHits(segment.from,segment.to,m,monsterPosition(m));
@@ -1735,7 +1755,7 @@ function resolveEscapes(){
  const finish=way.at(-1)?.dist;if(!Number.isFinite(finish))return 0;
  let count=0;
  monsters=monsters.filter(m=>{
-  if(m.hp>0&&m.progress>=(m.route?.way.at(-1).dist??finish)){if(m.asteroid)return false;if(!m.escaped){m.escaped=true;count++;if(m.miniBoss)lives=0;if(m.boss){titanEncounter='escaped';titanRemainingHp=m.hp;lives=0}}return false}
+  if(m.hp>0&&m.progress>=(m.route?.way.at(-1).dist??finish)){if(m.asteroid)return false;if(!m.escaped){m.escaped=true;count++;if(m.segments)lives-=3;else if(m.miniBoss)lives=0;if(m.boss){titanEncounter='escaped';titanRemainingHp=m.hp;lives=0}}return false}
   return true;
  });
  if(count){escaped+=count;lives=Math.max(0,lives-count);update()}
@@ -2107,6 +2127,7 @@ function advanceELinks(dt){
   const a=ctr(t),b=ctr(t.end),sp=towerSpec(t);let active=0;
   for(const m of monsters){
    if(m.hp<=0||m.escaped||isMagnetProtected(m))continue;
+   if(m.segments){if(shockMillipede(m,a,b,sp,dt))active++;continue}
    const current=monsterPosition(m),previous=m.eLinkPrevious||current;
    const travel=Math.hypot(current.x-previous.x,current.y-previous.y);
    // Never draw a damage sweep through a warp, wormhole or a tunnel.
@@ -2301,6 +2322,28 @@ function paintScout(distance){
  g.beginPath();g.moveTo(15,0);g.lineTo(-10,-10);g.lineTo(-5,0);g.lineTo(-10,10);g.closePath();g.fill();g.stroke();
  g.shadowBlur=5;g.fillStyle='#fff1a4';g.beginPath();g.arc(1,0,3,0,TAU);g.fill();g.restore();
 }
+// Spatial compression at both portal types. Each monster retains its own progress.
+// The edge Warp has a distinct, stronger zoom with easing (no screen-wide zoom).
+function portalScaleAt(progress,pairs=jumpPairs){
+ // Wormholes: restore the exact, simple linear monster scaling from version 3.5.
+ // No extra flash, halo burst, distortion, streaks or particles at teleportation.
+ // Edge Warps retain their separate, previously approved behavior.
+ let scale=1;
+ const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ for(const pair of pairs){
+  const edge=pair.kind==='edge';
+  const approach=edge?55:35, departure=edge?55:35;
+  const minScale=edge?.045:.08;
+  if(progress>=pair.at-approach&&progress<=pair.at){
+   const t=(progress-(pair.at-approach))/approach;
+   scale=Math.min(scale,Math.max(minScale,1-(1-minScale)*(edge?smooth(t):t)));
+  }else if(progress>pair.at&&progress<=pair.at+departure){
+   const t=(progress-pair.at)/departure;
+   scale=Math.min(scale,Math.max(minScale,minScale+(1-minScale)*(edge?smooth(t):t)));
+  }
+ }
+ return scale;
+}
 function draw(){updateTitanHUD();document.body.classList.toggle('arc-wave-announcing',autoWaveCountdown>=0||waveIntroStart>0||revealSweepStart>0||titanEncounter==='warning');updateDiscovery();g.clearRect(0,0,cv.width,cv.height);
 const rupture=document.body.dataset.arenaTheme==='rupture';
 let bg=g.createLinearGradient(0,0,cv.width,cv.height);bg.addColorStop(0,rupture?'#462247':'#050b15');bg.addColorStop(.5,rupture?'#271735':'#0a1221');bg.addColorStop(1,rupture?'#4a263d':'#050c15');g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);
@@ -2441,28 +2484,6 @@ function drawWormholeTransitArcs(time){
   }
  }
 }
-// Spatial compression at both portal types. Each monster retains its own progress.
-// The edge Warp has a distinct, stronger zoom with easing (no screen-wide zoom).
-function portalScaleAt(progress,pairs=jumpPairs){
- // Wormholes: restore the exact, simple linear monster scaling from version 3.5.
- // No extra flash, halo burst, distortion, streaks or particles at teleportation.
- // Edge Warps retain their separate, previously approved behavior.
- let scale=1;
- const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
- for(const pair of pairs){
-  const edge=pair.kind==='edge';
-  const approach=edge?55:35, departure=edge?55:35;
-  const minScale=edge?.045:.08;
-  if(progress>=pair.at-approach&&progress<=pair.at){
-   const t=(progress-(pair.at-approach))/approach;
-   scale=Math.min(scale,Math.max(minScale,1-(1-minScale)*(edge?smooth(t):t)));
-  }else if(progress>pair.at&&progress<=pair.at+departure){
-   const t=(progress-pair.at)/departure;
-   scale=Math.min(scale,Math.max(minScale,minScale+(1-minScale)*(edge?smooth(t):t)));
-  }
- }
- return scale;
-}
 for(const pair of jumpPairs){
  const time=performance.now()/1000;
  if(pair.kind==='wormhole'){
@@ -2527,9 +2548,9 @@ for(let p of particles){if(p.effect!=='ricochetShield')continue;let q=Math.max(0
 // Orbital magnetic capture: layered rotating latitude rings, expanding pulse and fading halo.
 for(let p of particles){if(p.effect!=='magnet')continue;let m=monsters.find(m=>m.id===p.monsterId);if(!m)continue;let c=monsterPosition(m),q=Math.max(0,p.life/p.duration),age=1-q,radius=(m.radius||17)+11;g.save();g.globalAlpha=Math.min(1,q*2)*.76;g.shadowColor='#53ffc0';g.shadowBlur=17;g.strokeStyle='#6affc3';g.lineWidth=1.7;g.beginPath();g.arc(c.x,c.y,radius+4*Math.sin(age*Math.PI),0,TAU);g.stroke();for(let i=0;i<3;i++){g.save();g.translate(c.x,c.y);g.rotate(performance.now()*.0015+i*TAU/3);g.beginPath();g.ellipse(0,0,radius,radius*(.24+.09*Math.sin(performance.now()*.003+i)),0,0,TAU);g.stroke();g.restore()}g.globalAlpha=q*.27;g.fillStyle='#45ffad';g.beginPath();g.arc(c.x,c.y,radius,0,TAU);g.fill();g.restore()}
 // Animated arcing ricochets: visible traveling magnetic bead, glowing ribbon and trailing sparks.
-for(let p of particles){if(p.effect!=='magnetLink')continue;let a=monsters.find(m=>m.id===p.from),b=monsters.find(m=>m.id===p.to);if(!a||!b)continue;let x=monsterPosition(a),y=monsterPosition(b),q=Math.max(0,p.life/p.duration),age=1-q;let bend=(p.order%2?-1:1)*Math.min(33,12+Math.hypot(y.x-x.x,y.y-x.y)*.17),mx=(x.x+y.x)/2-(y.y-x.y)/Math.max(1,Math.hypot(y.x-x.x,y.y-x.y))*bend,my=(x.y+y.y)/2+(y.x-x.x)/Math.max(1,Math.hypot(y.x-x.x,y.y-x.y))*bend;let pt=t=>({x:(1-t)*(1-t)*x.x+2*(1-t)*t*mx+t*t*y.x,y:(1-t)*(1-t)*x.y+2*(1-t)*t*my+t*t*y.y});let travel=Math.min(1,Math.max(0,(age-(p.order-1)*.075)*2.7));g.save();g.lineCap='round';g.globalAlpha=Math.min(1,q*2)*.60;g.shadowColor='#42ffac';g.shadowBlur=15;g.strokeStyle='#50ffb0';g.lineWidth=2.5;g.beginPath();g.moveTo(x.x,x.y);g.quadraticCurveTo(mx,my,y.x,y.y);g.stroke();for(let j=9;j>=0;j--){let t=travel-j*.018;if(t<0)continue;let v=pt(t),alpha=(1-j/11)*Math.min(1,q*3);g.globalAlpha=alpha;g.fillStyle=j<2?'#eaffd4':'#50fbb0';g.shadowBlur=j<2?17:8;g.beginPath();g.arc(v.x,v.y,j<2?4.8:Math.max(.6,3.5-j*.3),0,TAU);g.fill()}g.restore()}
+for(let p of particles){if(p.effect!=='magnetLink')continue;let a=monsters.find(m=>m.id===p.from),b=monsters.find(m=>m.id===p.to);if(!a||!b)continue;let x=monsterPosition(a),y=p.toPoint||monsterPosition(b),q=Math.max(0,p.life/p.duration),age=1-q;let bend=(p.order%2?-1:1)*Math.min(33,12+Math.hypot(y.x-x.x,y.y-x.y)*.17),mx=(x.x+y.x)/2-(y.y-x.y)/Math.max(1,Math.hypot(y.x-x.x,y.y-x.y))*bend,my=(x.y+y.y)/2+(y.x-x.x)/Math.max(1,Math.hypot(y.x-x.x,y.y-x.y))*bend;let pt=t=>({x:(1-t)*(1-t)*x.x+2*(1-t)*t*mx+t*t*y.x,y:(1-t)*(1-t)*x.y+2*(1-t)*t*my+t*t*y.y});let travel=Math.min(1,Math.max(0,(age-(p.order-1)*.075)*2.7));g.save();g.lineCap='round';g.globalAlpha=Math.min(1,q*2)*.60;g.shadowColor='#42ffac';g.shadowBlur=15;g.strokeStyle='#50ffb0';g.lineWidth=2.5;g.beginPath();g.moveTo(x.x,x.y);g.quadraticCurveTo(mx,my,y.x,y.y);g.stroke();for(let j=9;j>=0;j--){let t=travel-j*.018;if(t<0)continue;let v=pt(t),alpha=(1-j/11)*Math.min(1,q*3);g.globalAlpha=alpha;g.fillStyle=j<2?'#eaffd4':'#50fbb0';g.shadowBlur=j<2?17:8;g.beginPath();g.arc(v.x,v.y,j<2?4.8:Math.max(.6,3.5-j*.3),0,TAU);g.fill()}g.restore()}
 // ARC 9.1: short-lived impact sparks and enemy disintegration; capped for tablet performance.
-for(const p of particles){if(!p.effect?.startsWith('vfx91'))continue;
+for(const p of particles){if(!p.effect?.startsWith('vfx91')||p.life>p.duration)continue;
  let q=Math.max(0,Math.min(1,p.life/p.duration)),age=1-q;
  g.save();g.globalAlpha=q*q;g.lineCap='round';
  if(p.effect==='vfx91death'){
@@ -2572,7 +2593,10 @@ for(const m of monsters){
  const center=monsterPosition(m);if(!underTunnel(center))paintAsteroid(m,center);
 }
 paintAsteroidFragments();
-for(let m of monsters){if(m.maw||m.asteroid)continue;let c=monsterPosition(m),covered=underTunnel(c);if(covered)continue;if(m.stageBoss==='prism'){paintPrism(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.stageBoss==='anvil'){paintAnvil(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.stageBoss==='gemini'){paintGemini(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.stageBoss==='nexus'){paintNexus(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.miniBoss){paintBastion(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.boss){paintTitan(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}
+for(let m of monsters){
+ if(m.maw||m.asteroid)continue;
+ if(m.segments){paintMillipede(m);continue}
+ let c=monsterPosition(m),covered=underTunnel(c);if(covered)continue;if(m.stageBoss==='prism'){paintPrism(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.stageBoss==='anvil'){paintAnvil(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.stageBoss==='gemini'){paintGemini(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.stageBoss==='nexus'){paintNexus(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.miniBoss){paintBastion(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}if(m.boss){paintTitan(m,c,portalScaleAt(m.progress,m.route?.jumps));continue;}
 g.save();g.translate(c.x,c.y);const recoil92=(m.hitFlash92||0)/.23;g.scale(portalScaleAt(m.progress,m.route?.jumps)*(1+.055*recoil92),portalScaleAt(m.progress,m.route?.jumps)*(1+.055*recoil92));if(recoil92>0&&!hasBodyArmor(m)){g.save();g.globalAlpha=.32*recoil92;g.strokeStyle=m.hitKick92<.5?'#74d8ff':'#ff9aaa';g.lineWidth=2;g.beginPath();g.arc(0,0,ENEMY_R+5+8*(1-recoil92),0,TAU);g.stroke();g.restore()}let parts=enemyGeometry(m,{x:0,y:0}); // local geometry, with the same rotation used by collisions
 paintEnemyInterior(m,parts);
 for(let part of parts){if(part.kind==='body')continue;g.strokeStyle=enemyPartColor(m,part.kind);g.lineWidth=part.kind==='armor'?(hasBodyArmor(m)?3:4):2.5;g.beginPath();part.points.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke()}
@@ -2703,6 +2727,7 @@ function asteroidHits(a,b,m,center){
 function geometricHits(a,b,m,c){
  if(isMagnetProtected(m))return [];
  if(m.asteroid)return asteroidHits(a,b,m,c);
+ if(m.segments)return millipedeHits(a,b,m);
  const hits=[],arcArmor=hasBodyArmor(m),scale=m.visualScale||1;
  for(const part of enemyGeometry(m,c)){
   const tolerance=part.kind==='body'?.001:arcArmor?1.5*scale:part.kind==='armor'?3.1:2.3;
@@ -2720,7 +2745,7 @@ function geometricHits(a,b,m,c){
 }
 function qualityVfx91(){const v=window.arcGraphicsQuality||window.graphicsQuality||localStorage.getItem('arcGraphicsQuality')||'normal';return /eco|éco|low/i.test(String(v))?0:/high|élev|eleve/i.test(String(v))?2:1}
 function spawnVfx91(x,y,effect,color,enemyType=0){window.arcAudio?.effect(effect==='vfx91death'?'death':'impact',enemyType,color);if(particles.length>240)return;particles.push({effect,x,y,color,enemyType,seed:Math.random()*TAU,life:effect==='vfx91death'?.65:.32,duration:effect==='vfx91death'?.65:.32})}
-function applyGeometricHit(hit,damage,penetrates=false){let m=hit.m;if(m.hp<=0||isMagnetProtected(m))return false;m.damageQuiet=0;m.hitFlash92=.23;m.hitKick92=(hit.kind==='armor'?.45:1);if(hit.kind==='rock'){damageEnemy(m,damage);spawnVfx91(hit.x,hit.y,'vfx91hit','#ffd0a4');return true}if(hit.kind==='armor'){let plates=ensureArmor(m);if(!plates[hit.index])return false;if(m.boss||m.miniBoss){m.plateHp[hit.index]-=damage;if(m.plateHp[hit.index]<=0)plates[hit.index]=false}else plates[hit.index]=false;m.armor=plates.filter(Boolean).length;spawnVfx91(hit.x,hit.y,'vfx91hit','#6dcfff');particles.push({x:hit.x,y:hit.y,life:.4,duration:.4,effect:'armor',angle:Math.random()*TAU})}else if(hit.kind==='body'){damageEnemy(m,damage);spawnVfx91(hit.x,hit.y,'vfx91hit',familyOf(m).color,m.type)}else{damageEnemy(m,damage*(hit.kind==='heart'?2.4:1));spawnVfx91(hit.x,hit.y,'vfx91hit',hit.kind==='heart'?'#ff5d75':'#ff8b9e');particles.push({x:hit.x,y:hit.y,life:hit.kind==='heart'?.65:.55,duration:hit.kind==='heart'?.65:.55,effect:hit.kind==='heart'?'heart':'arc',monsterId:m.id,partIndex:hit.index})}return true}
+function applyGeometricHit(hit,damage,penetrates=false){let m=hit.m;if(m.hp<=0||isMagnetProtected(m))return false;if(hit.kind==='segment')return damageMillipedeSegment(m,hit.index,damage)>0;m.damageQuiet=0;m.hitFlash92=.23;m.hitKick92=(hit.kind==='armor'?.45:1);if(hit.kind==='rock'){damageEnemy(m,damage);spawnVfx91(hit.x,hit.y,'vfx91hit','#ffd0a4');return true}if(hit.kind==='armor'){let plates=ensureArmor(m);if(!plates[hit.index])return false;if(m.boss||m.miniBoss){m.plateHp[hit.index]-=damage;if(m.plateHp[hit.index]<=0)plates[hit.index]=false}else plates[hit.index]=false;m.armor=plates.filter(Boolean).length;spawnVfx91(hit.x,hit.y,'vfx91hit','#6dcfff');particles.push({x:hit.x,y:hit.y,life:.4,duration:.4,effect:'armor',angle:Math.random()*TAU})}else if(hit.kind==='body'){damageEnemy(m,damage);spawnVfx91(hit.x,hit.y,'vfx91hit',familyOf(m).color,m.type)}else{damageEnemy(m,damage*(hit.kind==='heart'?2.4:1));spawnVfx91(hit.x,hit.y,'vfx91hit',hit.kind==='heart'?'#ff5d75':'#ff8b9e');particles.push({x:hit.x,y:hit.y,life:hit.kind==='heart'?.65:.55,duration:hit.kind==='heart'?.65:.55,effect:hit.kind==='heart'?'heart':'arc',monsterId:m.id,partIndex:hit.index})}return true}
 function explodeArea(s,x,y){spawnVfx91(x,y,'vfx91hit','#ff8acc');let radius=s.blast*C;particles.push({x,y,r:radius,life:.35,color:'#ff84c6',blast:true});for(let m of monsters){if(m.hp<=0||isMagnetProtected(m))continue;let c=monsterPosition(m);if(underTunnel(c))continue;let d=Math.hypot(c.x-x,c.y-y);if(d>radius+14)continue;let falloff=Math.max(.3,1-d/(radius+20));damageEnemy(m,s.damage*falloff,'area');particles.push({x:c.x,y:c.y,r:8,life:.35,color:'#ff8ac6'})}}
 const enemyProfiles=[
  {name:'Orb',hp:2.2,speed:1.95,spin:1.3,reward:10},
@@ -2906,6 +2931,7 @@ function colorStageEnemy(m,w,index){return setEnemyFamily(m,colorForIndex(colorP
 function familySpeed(m){return m.family==='red'&&m.hp>0&&m.hp<m.maxHp*.5?1.3:1}
 function damageEnemy(m,amount,source='normal'){
  if(m.hp<=0||m.escaped||isMagnetProtected(m)||!(amount>0))return 0;
+ if(m.segments)return damageMillipedeSegment(m,m.segments.findIndex(segment=>segment.hp>0),amount);
  const actual=amount*(m.family==='blue'&&source==='elink'?.6:1);m.hp-=actual;m.damageQuiet=0;return actual;
 }
 function advanceEnemyFamily(m,dt){
@@ -3306,7 +3332,10 @@ function stageOneSequence(w){
  return sequence;
 }
 function createStageOneEnemy(w,index){
- const spec=campaignWaveSpecs()[w-1],sequence=stageOneSequence(w),type=sequence[index];
+ const spec=campaignWaveSpecs()[w-1],sequence=stageOneSequence(w);
+ if(index===spec.millipedeAfter)return createMillipede();
+ if(index>spec.millipedeAfter)index--;
+ const type=sequence[index];
  const elite=(activeStage()===9&&w===15&&index>=sequence.length-8)||(activeStage()===6&&w===12&&index>=sequence.length-6)||(activeStage()===1&&w===8&&index>=sequence.length-3)||(activeStage()===4&&w===12&&index>=sequence.length-4),sprinter=w===7&&type===1&&index%4===2;
  if(activeStage()===8&&w===14&&index===sequence.length-4)return createPrism();
  if(activeStage()===7&&w===14&&index===sequence.length-3)return createAnvil();
@@ -3316,6 +3345,131 @@ function createStageOneEnemy(w,index){
  const difficulty=level===1?.82:level===3?1.18:1;
  const hp=(elite?(activeStage()===9?30:activeStage()===6?28:activeStage()===4?32:10.5):spec.hp[type])*difficulty;
  return colorStageEnemy({id:++monsterSerial,type,trait:elite?'bulwark':sprinter?'sprinter':'normal',progress:0,spin:0,hp,maxHp:hp,moveSpeed:spec.speed[type]*(sprinter?1.16:1)*(level===1?.94:level===3?1.06:1),spinSpeed:enemyProfiles[type].spin,reward:spec.reward[type],...fullArmor(type)},w,index);
+}
+function createMillipede(){
+ const difficulty=level===1?.82:level===3?1.18:1;
+ const segments=[32,24,22,20,18,16].map(baseHp=>({hp:baseHp*difficulty,maxHp:baseHp*difficulty,flash:0}));
+ const hp=segments.reduce((sum,segment)=>sum+segment.hp,0);
+ window.arcAudio?.effect('bossArrival');
+ $('waveReport').textContent='MILLIPEDE · Destroy all six segments · A breakthrough costs four core lives.';
+ return {id:++monsterSerial,stageBoss:'millipede',miniBoss:true,progress:0,hp,maxHp:hp,segments,moveSpeed:.76,reward:120};
+}
+function millipedeParts(m,progress=m.progress){
+ const parts=[];
+ for(const [index,segment] of m.segments.entries()){
+  const distance=progress-index*31;
+  if(distance<0)break;
+  const p=posAt(distance,m.route?.way);
+  parts.push({index,segment,distance,x:p.x,y:p.y,radius:index===0?21:16.5});
+ }
+ return parts;
+}
+function damageMillipedeSegment(m,index,amount){
+ const segment=m.segments[index];
+ if(!segment||segment.hp<=0||!(amount>0))return 0;
+ const damage=Math.min(segment.hp,amount);
+ segment.hp-=damage;
+ segment.flash=.16;
+ m.hp=m.segments.reduce((sum,part)=>sum+part.hp,0);
+ return damage;
+}
+function millipedeHits(a,b,m){
+ const dx=b.x-a.x,dy=b.y-a.y,lengthSquared=dx*dx+dy*dy,hits=[];
+ for(const part of millipedeParts(m)){
+  if(part.segment.hp<=0||underTunnel(part))continue;
+  const x=a.x-part.x,y=a.y-part.y,offset=x*x+y*y-part.radius**2;
+  let u=0;
+  if(offset>0){
+   const projection=x*dx+y*dy,discriminant=projection**2-lengthSquared*offset;
+   if(!lengthSquared||discriminant<0)continue;
+   u=(-projection-Math.sqrt(discriminant))/lengthSquared;
+   if(u<0||u>1)continue;
+  }
+  hits.push({u,x:a.x+dx*u,y:a.y+dy*u,kind:'segment',index:part.index,m});
+ }
+ return hits.sort((a,b)=>a.u-b.u);
+}
+function hitMillipedeWithBoomerang(projectile,leg,m){
+ const key=m.id+':'+leg.leg;
+ projectile.segmentHits??=new Map();
+ let visited=projectile.segmentHits.get(key);
+ if(!visited){visited=new Set();projectile.segmentHits.set(key,visited)}
+ if(visited.size>=2)return;
+ for(const hit of millipedeHits(leg.from,leg.to,m)){
+  if(visited.has(hit.index)||!applyGeometricHit(hit,projectile.damage,true))continue;
+  visited.add(hit.index);
+  particles.push({x:hit.x,y:hit.y,r:9,life:.35,color:'#ffd36e'});
+  if(visited.size>=2)break;
+ }
+}
+function shockMillipede(m,a,b,sp,dt){
+ const contactDt=Math.min(dt,m.eLinkActiveDt??dt);
+ if(contactDt<=0)return false;
+ const start=m.eLinkPreviousProgress??m.progress;
+ const samples=Math.max(1,Math.min(12,Math.ceil(Math.abs(m.progress-start)/6)));
+ const contacts=Array(m.segments.length).fill(0);
+ for(let i=1;i<=samples;i++){
+  const progress=start+(m.progress-start)*i/samples;
+  const close=[];
+  for(const part of millipedeParts(m,progress)){
+   if(part.segment.hp<=0||underTunnel(part))continue;
+   const distance=segmentClosest(a,b,part,part).dist;
+   if(distance<=part.radius+sp.width*C)close.push({index:part.index,distance});
+  }
+  close.sort((a,b)=>a.distance-b.distance);
+  for(const part of close.slice(0,2))contacts[part.index]++;
+ }
+ let active=false;
+ for(const [index,samplesHit] of contacts.entries()){
+  if(samplesHit>0&&damageMillipedeSegment(m,index,sp.damage*contactDt*samplesHit/samples))active=true;
+ }
+ return active;
+}
+function paintMillipede(m){
+ const parts=millipedeParts(m),portals=m.route?.jumps??jumpPairs;
+ g.save();g.lineCap='round';g.lineJoin='round';
+ for(let i=1;i<parts.length;i++){
+  const front=parts[i-1],back=parts[i];
+  if(portals.some(portal=>portal.at>=back.distance&&portal.at<front.distance))continue;
+  g.beginPath();g.moveTo(front.x,front.y);g.lineTo(back.x,back.y);
+  g.lineWidth=16;g.strokeStyle='#1a121b';g.stroke();
+  g.lineWidth=8;g.strokeStyle='#a65f48';g.stroke();
+ }
+ for(const part of parts.slice().reverse()){
+  if(underTunnel(part))continue;
+  const {segment,index,distance,radius}=part;
+  const before=posAt(distance-5,m.route?.way),after=posAt(distance+5,m.route?.way);
+  const bearing=Math.atan2(after.y-before.y,after.x-before.x);
+  const live=segment.hp>0,scale=portalScaleAt(distance,portals);
+  g.save();g.translate(part.x,part.y);g.scale(scale,scale);g.rotate(bearing);
+  g.lineWidth=2;g.strokeStyle=live?'#ffc48e':'#64505b';g.fillStyle=live?'#30232c':'#211b27';
+  g.shadowColor='#ff9c62';g.shadowBlur=live?(segment.flash>0?13:5):0;
+  g.beginPath();g.moveTo(radius,-radius*.39);g.lineTo(radius*.46,-radius*.86);
+  g.lineTo(-radius*.43,-radius*.90);g.lineTo(-radius,radius*-.46);
+  g.lineTo(-radius,radius*.46);g.lineTo(-radius*.43,radius*.90);
+  g.lineTo(radius*.46,radius*.86);g.lineTo(radius,radius*.39);g.closePath();g.fill();g.stroke();
+  g.shadowBlur=0;g.lineWidth=1.8;
+  for(const side of [-1,1]){
+   g.beginPath();g.moveTo(2,side*(radius*.54));g.lineTo(-7,side*radius);g.lineTo(-12,side*(radius+3));g.stroke();
+  }
+  if(live){
+   g.shadowBlur=10;g.fillStyle=segment.flash>0?'#fff0da':index===0?'#ffb375':'#ff8879';
+   g.beginPath();g.ellipse(index===0?3:0,0,index===0?8:6,4,0,0,TAU);g.fill();
+   if(index===0){g.fillStyle='#ffe8c7';for(const y of [-8,8]){g.beginPath();g.arc(13,y,2.1,0,TAU);g.fill()}}
+  }else{
+   g.strokeStyle='#916165';g.beginPath();g.moveTo(-9,-6);g.lineTo(-1,-2);g.lineTo(-3,3);g.lineTo(8,8);g.stroke();
+  }
+  g.restore();
+ }
+ g.restore();
+}
+function shatterMillipede(m){
+ window.arcAudio?.effect('death',2,'#ffab7d');
+ for(const part of millipedeParts(m)){
+  const duration=.65;
+  particles.push({effect:'vfx91death',x:part.x,y:part.y,color:'#ffab7d',enemyType:2,
+   seed:part.index*.87,duration,life:duration+part.index*.085});
+ }
 }
 function spawnWaveAsteroids(){
  while(asteroidSpawned<waveAsteroids.length&&elapsed+1e-9>=waveAsteroids[asteroidSpawned].at){
@@ -3571,7 +3725,7 @@ function beginTitanWarning(){
  window.arcAudio?.mode('bossIntro');$('waveReport').textContent=(isStageCampaign()&&activeStage()===10?'⚠ RIFT':'⚠ TITAN')+' APPROACHING · Final boss';
 }
 function freezeResistance(m){return m.boss?.22:m.stageBoss==='gemini'?.25:(m.stageBoss==='nexus'||m.stageBoss==='prism')?.35:m.miniBoss?.5:m.trait==='sprinter'?.80:1}
-function canGrapple(m){return !m.asteroid&&!m.pushMotion&&!m.pusherPending&&!m.boss&&!m.grapple&&!isMagnetProtected(m)&&!(m.grappleGuard>0)}
+function canGrapple(m){return !m.asteroid&&!m.segments&&!m.pushMotion&&!m.pusherPending&&!m.boss&&!m.grapple&&!isMagnetProtected(m)&&!(m.grappleGuard>0)}
 function advanceGrappleGuard(m,dt){if(!m.grapple)m.grappleGuard=Math.max(0,(m.grappleGuard||0)-dt)}
 function releaseGrapple(m){m.grapple=null;if(m.miniBoss)m.grappleGuard=3}
 function createTitan(){
@@ -3693,9 +3847,10 @@ function updateTitanHUD(){
  setText(banner.querySelector('strong'),isStageCampaign()&&activeStage()===10?'RIFT':'TITAN');
  if(titanEncounter==='warning')setText(banner.querySelector('small'),'ARRIVING IN '+Math.max(1,Math.ceil(titanCountdown)));
  const boss=bastion||monsters.find(m=>m.boss&&m.hp>0),hp=gemini?gemini.hp:boss?boss.hp:titanRemainingHp,maxHp=gemini?gemini.maxHp:bastion?bastion.maxHp:titanMaxHp;
- setText(hud.querySelector('strong'),gemini?'GEMINI · '+(gemini.frenzy?'LAST STAND':'TWIN CORE'):bastion?(bastion.stageBoss==='prism'?'PRISM · '+(bastion.phase===2?'REVERSE PULSE':'SHATTERED CORE'):bastion.stageBoss==='anvil'?'ANVIL · '+(bastion.phase===2?'IRON MARCH':'COPPER GUARDIAN'):bastion.stageBoss==='nexus'?'NEXUS · '+(bastion.phase===2?'OVERDRIVE':'SWARM CORE'):'BASTION · ARMORED GUARDIAN'):titanEncounter==='defeated'?(isStageCampaign()&&activeStage()===10?'RIFT DESTROYED':'TITAN DESTROYED'):(isStageCampaign()&&activeStage()===10?'RIFT':'TITAN')+' · PHASE '+(boss?.phase===2?'II':'I'));
- setText(hud.querySelector('small'),gemini?(gemini.alive+gemini.pending)+' / 2 guardians · '+Math.max(0,Math.ceil(hp))+' / '+Math.ceil(maxHp)+' HP':titanEncounter==='warning'?'Heavy signature approaching':Math.max(0,Math.ceil(hp))+' / '+maxHp+' HP'+(bastion?.grappleGuard>0?' · Grapple '+Math.ceil(bastion.grappleGuard)+'s':''));
+ setText(hud.querySelector('strong'),gemini?'GEMINI · '+(gemini.frenzy?'LAST STAND':'TWIN CORE'):bastion?(bastion.segments?'MILLIPEDE · MID-WAVE BOSS':bastion.stageBoss==='prism'?'PRISM · '+(bastion.phase===2?'REVERSE PULSE':'SHATTERED CORE'):bastion.stageBoss==='anvil'?'ANVIL · '+(bastion.phase===2?'IRON MARCH':'COPPER GUARDIAN'):bastion.stageBoss==='nexus'?'NEXUS · '+(bastion.phase===2?'OVERDRIVE':'SWARM CORE'):'BASTION · ARMORED GUARDIAN'):titanEncounter==='defeated'?(isStageCampaign()&&activeStage()===10?'RIFT DESTROYED':'TITAN DESTROYED'):(isStageCampaign()&&activeStage()===10?'RIFT':'TITAN')+' · PHASE '+(boss?.phase===2?'II':'I'));
+ setText(hud.querySelector('small'),gemini?(gemini.alive+gemini.pending)+' / 2 guardians · '+Math.max(0,Math.ceil(hp))+' / '+Math.ceil(maxHp)+' HP':titanEncounter==='warning'?'Heavy signature approaching':Math.max(0,Math.ceil(hp))+' / '+Math.ceil(maxHp)+' HP'+(boss?.segments?' · '+boss.segments.filter(segment=>segment.hp>0).length+'/6 segments':bastion?.grappleGuard>0?' · Grapple '+Math.ceil(bastion.grappleGuard)+'s':''));
  hud.querySelector('.titan-health-fill').style.width=(100*Math.max(0,hp)/Math.max(1,maxHp))+'%';hud.classList.toggle('phase-two',gemini?gemini.frenzy:boss?.phase===2);
+ hud.classList.toggle('millipede',!!boss?.segments);
 }
 function mountTitanHUD(){
  const frame=document.querySelector('.battle-frame');if(!frame)return;
@@ -3708,7 +3863,7 @@ document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(mountTita
 function waveKind(i,w){if(isFreePlay())return freeEnemyType(i);if(isStageCampaign())return stageOneSequence(w)[i]??0;if(w===1)return i%4===3?1:0;if(w===2)return i%5===4?1:0;if(w===3)return i%11===10?2:i%3===2?1:0;if(w===4)return i===4||i===9||i===14?2:(i===2||i===5||i===7||i===11||i===13)?1:0;if(w===5)return [5,10,15].includes(i)?2:[1,3,6,8,11,13,14].includes(i)?1:0;if(w===6||w===8)return i%7===0?2:i%4===0?0:1;if(w===7||w===9)return i%3===0?2:i%3===1?1:0;if(w===10)return i%4===0?2:i%4===1?1:0;return (i*7+w*3)%10 < Math.min(6,2+w)?2:(i+w)%2}
 
 let CAMPAIGN_WAVES=playMode==='campaign'?8:20; // Campagne complète pour tester toutes les technologies
-function waveComposition(w){if(isFreePlay()){const counts=[0,0,0];for(let i=0;i<freeMap().count;i++)counts[freeEnemyType(i)]++;return {total:freeMap().count,counts}}if(isStageCampaign()){const counts=[...campaignWaveSpecs()[Math.max(0,Math.min(campaignWaveSpecs().length-1,w-1))].counts];return {total:counts.reduce((a,b)=>a+b,0),counts}}let total=w===1?12:w===2?16:w===3?22:w===4?15:w===5?16:Math.min(46,16+(w-5)*2+(w>=11?Math.floor((w-10)*.9):0));if(w===10)total*=2;const counts=[0,0,0];for(let i=0;i<total;i++)counts[waveKind(i,w)]++;return {total,counts}}
+function waveComposition(w){if(isFreePlay()){const counts=[0,0,0];for(let i=0;i<freeMap().count;i++)counts[freeEnemyType(i)]++;return {total:freeMap().count,counts}}if(isStageCampaign()){const spec=campaignWaveSpecs()[Math.max(0,Math.min(campaignWaveSpecs().length-1,w-1))],counts=[...spec.counts];return {total:counts.reduce((a,b)=>a+b,0)+Number(spec.millipedeAfter!==undefined),counts}}let total=w===1?12:w===2?16:w===3?22:w===4?15:w===5?16:Math.min(46,16+(w-5)*2+(w>=11?Math.floor((w-10)*.9):0));if(w===10)total*=2;const counts=[0,0,0];for(let i=0;i<total;i++)counts[waveKind(i,w)]++;return {total,counts}}
 function waveTheme(w){if(isFreePlay())return freeMap().name+' · '+colorWaveLabel(w);if(isStageCampaign()){const spec=campaignWaveSpecs()[Math.max(0,Math.min(campaignWaveSpecs().length-1,w-1))];return (spec.surge?'SURGE · ':'')+spec.name+(colorWaveLabel(w)?' · '+colorWaveLabel(w):'')}if(w===20)return 'TITAN · Final boss';return w<=2?'Introduction':w===3?'⚡ Fast Trions · 🛡 Reinforced Hexions':w===4?'Reinforced armor':w===5?'Mixed formation':w===6?'⚡ Fast, freeze-resistant enemies':w===7?'🛡️ Heavy-armored Hexions':w===8?'🌪️ Accelerated swarm':w===9?'⚔️ Specialized mixed formation':w===10?'SURGE · Elite I':w<=14?'Armored reinforcements':w<=18?'Mixed assaults':'👑 Final elite assault'}
 function tacticalTrait(w,i,type){
  if(w===3)return type===1&&i%3===2?'sprinter':type===2?'bulwark':'normal';
@@ -3753,8 +3908,8 @@ const pathRevealBanner=document.createElement('div');pathRevealBanner.id='pathRe
 let waveBannerExitTimer=null;
 function renderWaveCountdown(){
  const free=isFreePlay(),spec=free?freeMap():isStageCampaign()?campaignWaveSpecs()[waveNumber-1]:null,colors=colorWaveLabel(waveNumber);
- waveBanner.querySelector('.wave-palette').textContent=(spec?.asteroids?.length||spec?.rocks)?
-  (colors?colors+' · ':'')+'ASTEROID COVER':colors||'Standard units';
+ const special=spec?.millipedeAfter!==undefined?'MILLIPEDE INCOMING':(spec?.asteroids?.length||spec?.rocks)?'ASTEROID COVER':'';
+ waveBanner.querySelector('.wave-palette').textContent=[colors,special].filter(Boolean).join(' · ')||'Standard units';
  waveBanner.querySelector('.wave-main').textContent=free?'STREAM INCOMING':(spec?.surge||(!spec&&waveNumber===10))?'SURGE INCOMING':'NEXT WAVE';const active=autoWaveCountdown>=0&&!playing&&lives>0&&waveNumber<=CAMPAIGN_WAVES;
  if(active){if(waveBannerExitTimer){clearTimeout(waveBannerExitTimer);waveBannerExitTimer=null}waveBanner.classList.remove('exiting');waveBanner.classList.add('visible');const sec=Math.max(1,Math.ceil(autoWaveCountdown));if(sec!==autoWaveLastShown){if(autoWaveLastShown===-1)window.arcAudio?.mode('alert');waveBanner.querySelector('.wave-number').textContent=String(waveNumber).padStart(2,'0');waveBanner.querySelector('.wave-sec').textContent=`IN ${sec} S`;autoWaveLastShown=sec}waveBanner.classList.toggle('is-paused',paused);}
  else if(waveBanner.classList.contains('visible')){waveBanner.classList.remove('visible');waveBanner.classList.add('exiting');waveBannerExitTimer=setTimeout(()=>{waveBanner.classList.remove('exiting');waveBannerExitTimer=null},300)}
@@ -3793,7 +3948,7 @@ prepareMaw(dt);
 prepareMagnetar(dt);
 preparePusher(dt);
 for(const m of monsters)advanceGrappleGuard(m,dt);
-const freezeFactors=new Map();for(let t of towers){if(t.type!=='freeze')continue;let tc=ctr(t),sp=towerSpec(t);let eligible=monsters.filter(m=>!m.asteroid&&m.hp>0&&!isMagnetProtected(m)&&!underTunnel(monsterPosition(m))&&Math.hypot(monsterPosition(m).x-tc.x,monsterPosition(m).y-tc.y)<=sp.range*C);eligible=sortTargets(eligible,t,tc).slice(0,sp.capacity);t.freezeTargets=eligible.map(m=>m.id);for(let m of eligible){let resistance=freezeResistance(m);let effectiveSlow=1-(1-sp.slow)*resistance;freezeFactors.set(m.id,Math.min(freezeFactors.get(m.id)??1,effectiveSlow))}}
+const freezeFactors=new Map();for(let t of towers){if(t.type!=='freeze')continue;let tc=ctr(t),sp=towerSpec(t);let eligible=monsters.filter(m=>!m.asteroid&&m.hp>0&&!isMagnetProtected(m)&&aimPointInRange(m,tc,sp.range*C));eligible=sortTargets(eligible,t,tc).slice(0,sp.capacity);t.freezeTargets=eligible.map(m=>m.id);for(let m of eligible){let resistance=freezeResistance(m);let effectiveSlow=1-(1-sp.slow)*resistance;freezeFactors.set(m.id,Math.min(freezeFactors.get(m.id)??1,effectiveSlow))}}
 // Capture targets without teleporting them or skipping the original path.
 for(let t of towers){if(t.type!=='grapple')continue;const sp=towerSpec(t),tc=ctr(t);
  t.cool=(t.cool||0)-dt;
@@ -3809,6 +3964,13 @@ for(let t of towers){if(t.type!=='grapple')continue;const sp=towerSpec(t),tc=ctr
  }
 }
 for(let m of monsters){
+ if(m.segments){
+  const movementDt=m.spawnAge===undefined?dt:Math.min(dt,m.spawnAge);delete m.spawnAge;
+  m.eLinkPreviousProgress=m.progress;m.eLinkActiveDt=movementDt;
+  m.progress+=C*m.moveSpeed*movementDt*(freezeFactors.get(m.id)??1);
+  for(const segment of m.segments)segment.flash=Math.max(0,segment.flash-dt);
+  continue;
+ }
  if(m.asteroid){
   const movementDt=m.spawnAge===undefined?dt:Math.min(dt,m.spawnAge);delete m.spawnAge;
   m.eLinkPrevious=monsterPosition(m);m.eLinkPreviousProgress=m.progress;m.eLinkActiveDt=movementDt;
@@ -3860,13 +4022,13 @@ if(t.type==='boom'){
   if(t.cool<=0&&launchBoomSalve(t,tc,sp))t.cool=sp.rate
   continue;
 }
-let targets=monsters.filter(m=>m.hp>0&&!isMagnetProtected(m)&&!underTunnel(monsterPosition(m))&&Math.hypot(monsterPosition(m).x-tc.x, monsterPosition(m).y-tc.y)<=C*sp.range);
+let targets=monsters.filter(m=>m.hp>0&&!isMagnetProtected(m)&&aimPointInRange(m,tc,sp.range*C));
 targets=sortTargets(targets,t,tc);
 const screen=targets.find(m=>m.asteroid);
 if(screen&&t.asteroidTarget!==screen.id)screen.targetFlash=.28;
 t.asteroidTarget=screen?.id;
 t.targetLocked=targets.length>0;
-if(targets.length){let target=screen||targets[0],mc=monsterPosition(target);t.targetAngle=Math.atan2(mc.y-tc.y,mc.x-tc.x)+Math.PI/2;t.angle=t.targetAngle;
+if(targets.length){let target=screen||targets[0],mc=aimPointInRange(target,tc,sp.range*C);t.targetAngle=Math.atan2(mc.y-tc.y,mc.x-tc.x)+Math.PI/2;t.angle=t.targetAngle;
 if(t.cool<=0){window.arcAudio?.effect('shot',t.type);let dx=mc.x-tc.x,dy=mc.y-tc.y,d=Math.hypot(dx,dy)||1;shots.push({blast:t.type==='area'?sp.blast:0,x:tc.x,y:tc.y,vx:dx/d*sp.velocity,vy:dy/d*sp.velocity,life:1.5,damage:sp.damage,type:t.type,penetrations:t.type==='pierce'?sp.penetrations:0,hitIds:new Set()});t.cool=sp.rate}}}
 // Split at the turning point, including the final segment back to the tower.
 advanceBoomerangs(dt);
@@ -3875,7 +4037,7 @@ for(let s of shots){let px=s.x,py=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;
 const segmentHit=(cx,cy,r)=>{let dx=s.x-px,dy=s.y-py,len2=dx*dx+dy*dy;let u=len2?Math.max(0,Math.min(1,((cx-px)*dx+(cy-py)*dy)/len2)):0;let hx=px+u*dx,hy=py+u*dy;return Math.hypot(hx-cx,hy-cy)<=r?{u,x:hx,y:hy}:null};
 let impacts=[];
 for(let i of tunnels){let c=ctr(path[i]),hit=segmentHit(c.x,c.y,C*.43);if(hit)impacts.push({...hit,kind:'roof'})}
-for(let m of monsters){if(m.hp<=0||isMagnetProtected(m)||s.hitIds.has(m.id))continue;let c=monsterPosition(m);if(underTunnel(c))continue;if(Math.min(Math.hypot(px-c.x,py-c.y),Math.hypot(s.x-c.x,s.y-c.y))>80&&Math.hypot(s.x-px,s.y-py)<40)continue;for(let hit of geometricHits({x:px,y:py},{x:s.x,y:s.y},m,c))impacts.push(hit)}
+for(let m of monsters){if(m.hp<=0||isMagnetProtected(m)||s.hitIds.has(m.id))continue;let c=monsterPosition(m);if(!m.segments&&(underTunnel(c)||Math.min(Math.hypot(px-c.x,py-c.y),Math.hypot(s.x-c.x,s.y-c.y))>80&&Math.hypot(s.x-px,s.y-py)<40))continue;for(let hit of geometricHits({x:px,y:py},{x:s.x,y:s.y},m,c))impacts.push(hit)}
 impacts.sort((a,b)=>a.u-b.u || Number(b.kind==='roof')-Number(a.kind==='roof'));
 for(let hit of impacts){if(s.life<=0)break;if(hit.kind==='roof'){s.life=0;particles.push({x:hit.x,y:hit.y,r:5,life:.35,color:'#b897ff'});break}
 if(hit.m.hp<=0||s.hitIds.has(hit.m.id))continue;
@@ -3897,16 +4059,16 @@ if(s.type==='pierce'&&hit.kind==='armor'){
 }
 if(!applyGeometricHit(hit,s.damage,false))continue;
 s.hitIds.add(hit.m.id);
-if(s.type==='pierce'&&!s.reflected&&!hit.m.asteroid){
+if(s.type==='pierce'&&!s.reflected&&!hit.m.asteroid&&!hit.m.segments){
   const magnetic=(m)=>particles.push({effect:'magnet',monsterId:m.id,life:1.15,duration:1.15});
   magnetic(hit.m);
   let source=hit.m,remaining=s.penetrations,chainDamage=s.damage;
   while(remaining-->0){
     const origin=monsterPosition(source);
-    const choices=monsters.filter(m=>m.hp>0&&!isMagnetProtected(m)&&!s.hitIds.has(m.id)&&!underTunnel(monsterPosition(m))&&Math.hypot(monsterPosition(m).x-origin.x,monsterPosition(m).y-origin.y)<=C*2.65);
+    const choices=monsters.filter(m=>m.hp>0&&!isMagnetProtected(m)&&!s.hitIds.has(m.id)&&aimPointInRange(m,origin,C*2.65));
     choices.sort((a,b)=>distanceToTarget(a,origin)-distanceToTarget(b,origin));
     if(!choices.length)break;
-    const next=choices[0],destination=monsterPosition(next);
+    const next=choices[0],destination=aimPointInRange(next,origin,C*2.65);
     const hits=geometricHits(origin,destination,next,destination);
     const strike=hits[0];
     if(!strike)break;
@@ -3914,8 +4076,8 @@ if(s.type==='pierce'&&!s.reflected&&!hit.m.asteroid){
     chainDamage*=.80;
     if(!applyGeometricHit(strike,chainDamage,false))break;
     s.hitIds.add(next.id);
-    particles.push({effect:'magnetLink',from:source.id,to:next.id,life:1.35,duration:1.35,order:s.penetrations-remaining});
-    if(next.asteroid)break;
+    particles.push({effect:'magnetLink',from:source.id,to:next.id,toPoint:next.segments?destination:null,life:1.35,duration:1.35,order:s.penetrations-remaining});
+    if(next.asteroid||next.segments)break;
     magnetic(next);source=next;
   }
 }
@@ -3923,7 +4085,7 @@ s.life=0;break;
 }}
 
 shots=shots.filter(s=>s.life>0);particles.forEach(p=>p.life-=dt);particles=particles.filter(p=>p.life>0);
-updateGeminiEncounter();for(const m of monsters){if(m.boss&&m.hp>0)updateTitanPhase(m);if(m.stageBoss==='nexus')updateNexusPhase(m);if(m.stageBoss==='anvil')updateAnvilPhase(m);if(m.stageBoss==='prism')updatePrismPhase(m);}let dead=monsters.filter(m=>m.hp<=0);const fallenEnemies=dead.filter(m=>!m.asteroid);const offspring=fallenEnemies.flatMap(fissionChildren);fissionSpawned+=offspring.length;if(dead.length){for(const m of dead){if(m.asteroid){shatterAsteroid(m,monsterPosition(m));continue}if(m.boss)finishTitan(m);const c=monsterPosition(m);spawnVfx91(c.x,c.y,'vfx91death',hasBodyArmor(m)?familyOf(m).color:null,m.type)}kills+=fallenEnemies.length;energy+=fallenEnemies.reduce((sum,m)=>sum+(m.reward??12),0);update()}monsters=monsters.filter(m=>m.hp>0).concat(offspring);if(waveSpawned>=waveTotal&&!monsters.some(m=>!m.asteroid)&&!titanBlocksCompletion()&&!particles.some(p=>p.effect==='vfx91death'&&p.color)){playing=false;monsters=[];waveFinished=true;lastWaveReport=`📊 Wave ${waveNumber} (${waveTheme(waveNumber)}) : ${kills-waveStartKills} eliminated · ${waveTotal} arrivals${fissionSpawned?' + '+fissionSpawned+' offspring':''} · ${escaped-waveStartEscaped} escaped · ${lives} lives remaining · Exploration ${Math.round(discoveredPercent())} % (+${Math.max(0,Math.round(discoveredPercent()-waveStartDiscovery))} pts) · ${energy} ⚡ available.`;$('waveReport').textContent=lastWaveReport;if(lives>0){if(isStageCampaign())unlockCampaignTechnologies(waveNumber);if(waveNumber>=CAMPAIGN_WAVES){endCampaign(true);waveNumber++}else{energy+=Math.max(25,Math.round(20+waveNumber*4));waveNumber++;autoWaveCountdown=AUTO_WAVE_SECONDS;autoWaveLastShown=-1;placing=false;placementHover=null;boomHover=null;modeButtons();renderWaveCountdown()}}update()}if(lives<=0){playing=false;endCampaign(false);$('waveReport').textContent=`💔 Core destroyed during wave ${waveNumber} : ${kills-waveStartKills} eliminated, ${escaped-waveStartEscaped} escaped.`;update()}}draw();if(!window.__arcLabManual)requestAnimationFrame(animate)}
+updateGeminiEncounter();for(const m of monsters){if(m.boss&&m.hp>0)updateTitanPhase(m);if(m.stageBoss==='nexus')updateNexusPhase(m);if(m.stageBoss==='anvil')updateAnvilPhase(m);if(m.stageBoss==='prism')updatePrismPhase(m);}let dead=monsters.filter(m=>m.hp<=0);const fallenEnemies=dead.filter(m=>!m.asteroid);const offspring=fallenEnemies.flatMap(fissionChildren);fissionSpawned+=offspring.length;if(dead.length){for(const m of dead){if(m.asteroid){shatterAsteroid(m,monsterPosition(m));continue}if(m.segments){shatterMillipede(m);continue}if(m.boss)finishTitan(m);const c=monsterPosition(m);spawnVfx91(c.x,c.y,'vfx91death',hasBodyArmor(m)?familyOf(m).color:null,m.type)}kills+=fallenEnemies.length;energy+=fallenEnemies.reduce((sum,m)=>sum+(m.reward??12),0);update()}monsters=monsters.filter(m=>m.hp>0).concat(offspring);if(waveSpawned>=waveTotal&&!monsters.some(m=>!m.asteroid)&&!titanBlocksCompletion()&&!particles.some(p=>p.effect==='vfx91death'&&p.color)){playing=false;monsters=[];waveFinished=true;lastWaveReport=`📊 Wave ${waveNumber} (${waveTheme(waveNumber)}) : ${kills-waveStartKills} eliminated · ${waveTotal} arrivals${fissionSpawned?' + '+fissionSpawned+' offspring':''} · ${escaped-waveStartEscaped} escaped · ${lives} lives remaining · Exploration ${Math.round(discoveredPercent())} % (+${Math.max(0,Math.round(discoveredPercent()-waveStartDiscovery))} pts) · ${energy} ⚡ available.`;$('waveReport').textContent=lastWaveReport;if(lives>0){if(isStageCampaign())unlockCampaignTechnologies(waveNumber);if(waveNumber>=CAMPAIGN_WAVES){endCampaign(true);waveNumber++}else{energy+=Math.max(25,Math.round(20+waveNumber*4));waveNumber++;autoWaveCountdown=AUTO_WAVE_SECONDS;autoWaveLastShown=-1;placing=false;placementHover=null;boomHover=null;modeButtons();renderWaveCountdown()}}update()}if(lives<=0){playing=false;endCampaign(false);$('waveReport').textContent=`💔 Core destroyed during wave ${waveNumber} : ${kills-waveStartKills} eliminated, ${escaped-waveStartEscaped} escaped.`;update()}}draw();if(!window.__arcLabManual)requestAnimationFrame(animate)}
 window.arcAppState=()=>({busy:(!firstWaveStarted&&towers.length>0)||(firstWaveStarted&&lives>0&&waveNumber<=CAMPAIGN_WAVES),paused,mode:playMode});
 window.arcAppPrepareUpdate=()=>{if(window.arcAppState().busy)return false;window.arcAppUpdating=true;return true};
 window.arcAppCancelUpdate=()=>{window.arcAppUpdating=false};

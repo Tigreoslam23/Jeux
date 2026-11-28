@@ -44,7 +44,7 @@ function game(search=''){
  drop:dropTower,free:()=>{const cells=[];for(let y=GRID_MIN;y<=GRID_MAX_Y;y++)for(let x=GRID_MIN;x<=GRID_MAX_X;x++)if(freeConstructionCell(x,y))cells.push({x,y});return cells},
  upgrade:t=>{const p=campaignUpgradeCost(t);if(energy<p)return false;energy-=p;t.lv++;return true},
  elinks:advanceELinks,geometry:geometricHits,boomerang:launchBoomSalve,rebuild:build,
- escapes:resolveEscapes,shards:()=>particles.filter(p=>p.effect==='asteroidFragment'),advanceBoomerangs,canMawCapture,canGrapple,canMagnetCapture,canPusherTarget,
+ escapes:resolveEscapes,millipedeParts,aimPointInRange,hitSegment:applyGeometricHit,shards:()=>particles.filter(p=>p.effect==='asteroidFragment'),advanceBoomerangs,canMawCapture,canGrapple,canMagnetCapture,canPusherTarget,
  routeLink:()=>routeLink.links[0],linkCycle:()=>routeLink,linkOpening:routeLinkOpening,pathPoint:posAt,clock:()=>terrainClock,
  setClock:t=>{terrainClock=t},directDamage:damageEnemy,
  suppressSpawns:()=>{waveDelay=99999},
@@ -478,6 +478,70 @@ check('every entry has an independent active Link and escapes at its own finish 
  for(const enemy of enemies){delete enemy.routeLinkTransit;enemy.progress=enemy.route.way.at(-1).dist}
  assert.equal(s.escapes(),routes.length);
  assert.equal(s.state().lives,20-routes.length);
+});
+check('the Millipede arrives after 18 regular enemies and remains one boss after losing its head',()=>{
+ const s=game();s.loadStage(6);s.setSpeed(4);s.launch(6);
+ assert.equal(s.data().waveTotal,37);
+ for(let i=0;i<150&&!s.monsters().some(m=>m.segments);i++)s.frame();
+ const boss=s.monsters().find(m=>m.segments);
+ assert(boss);assert.equal(s.data().waveSpawned,19);
+ assert.equal(s.monsters().filter(m=>m.id<boss.id).length,18);
+ assert.equal(boss.hp,132);
+ assert.equal(s.canMawCapture(boss),false);assert.equal(s.canGrapple(boss),false);
+ assert.equal(s.canMagnetCapture(boss),false);assert.equal(s.canPusherTarget(boss),false);
+ for(let i=0;i<25;i++)s.frame();
+ const full=s.millipedeParts(boss);
+ assert.equal(full.length,6);
+ assert(full.every((part,index)=>Math.abs(boss.progress-part.distance-31*index)<1e-7));
+ const before=s.state(),oldProgress=boss.progress;
+ assert(s.hitSegment({kind:'segment',m:boss,index:0},1000));s.frame();
+ assert.equal(boss.segments[0].hp,0);
+ assert.equal(boss.hp,100);
+ assert(s.monsters().includes(boss)&&boss.progress>oldProgress);
+ assert.equal(s.state().kills,before.kills);
+ s.render();
+ for(let i=1;i<boss.segments.length;i++)assert(s.hitSegment({kind:'segment',m:boss,index:i},1000));
+ assert.equal(boss.hp,0);s.frame();
+ assert(!s.monsters().includes(boss));
+ assert.equal(s.state().kills,before.kills+1);assert.equal(s.state().energy,before.energy+120);
+ assert.equal(s.deathEffects().filter(p=>p.color==='#ffab7d').length,6);
+ const delays=s.deathEffects().filter(p=>p.color==='#ffab7d').map(p=>p.life-p.duration);
+ assert(delays.every((delay,i)=>i===0||delay>delays[i-1]));
+ s.render();
+});
+check('Millipede segments can be aimed at behind the head and lose four lives only once at the core',()=>{
+ const s=game();s.loadStage(6);s.launch(6);s.suppressSpawns();
+ const boss=s.stageEnemy(6,18);
+ s.route([{x:80,y:100},{x:980,y:100}]);s.blocked(()=>false);
+ boss.progress=280;
+ const tail=s.millipedeParts(boss).at(-1);
+ assert.equal(s.aimPointInRange(boss,tail,1).index,5);
+ const [hit]=s.geometry({x:tail.x-40,y:tail.y},{x:tail.x+5,y:tail.y},boss,{x:360,y:100});
+ assert.equal(hit.index,5);assert(s.hitSegment(hit,6));assert.equal(boss.segments[5].hp,10);
+ boss.progress=s.path().at(-1).dist;s.setup([boss],[]);
+ assert.equal(s.escapes(),1);assert.equal(s.state().lives,16);assert.equal(s.escapes(),0);
+});
+check('Boomerang hits at most two distinct Millipede segments per leg and one E-Link hits two at a time',()=>{
+ const s=game();s.loadStage(6);s.launch(6);s.suppressSpawns();
+ const tower={x:4,y:4,type:'boom',lv:5,cool:0,angle:0};
+ const center=s.center(tower);
+ s.route([center,{x:center.x+600,y:center.y}]);s.blocked(()=>false);
+ const boss=s.stageEnemy(6,18);
+ boss.progress=230;
+ s.setup([boss],[tower]);
+ const active=()=>boss.segments.filter(segment=>segment.hp<segment.maxHp).length;
+ const spec=s.spec(tower);
+ assert(s.boomerang(tower,center,spec));
+ s.advanceBoomerangs(.12);s.advanceBoomerangs(.14);
+ assert.equal(active(),2);
+ s.advanceBoomerangs(.3);
+ assert.equal(active(),4);
+ for(const segment of boss.segments)segment.hp=segment.maxHp;
+ boss.hp=boss.maxHp;
+ s.setup([boss],[{...tower,type:'elink',end:{x:9,y:4}}]);
+ s.elinks(.2);
+ assert.equal(active(),2);
+ assert(Math.abs(boss.hp-boss.segments.reduce((sum,segment)=>sum+segment.hp,0))<1e-9);
 });
 console.log(checks+' Free Play checks passed');
 
