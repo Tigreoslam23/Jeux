@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.66.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.66.1**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Meteor Storm sky (9.66.1)
+
+Campaign 03 has an animated nebula and a layered star field behind the islands. Reduced motion displays a static sky.
 
 ## Meteor Storm (9.66.0)
 
