@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.66.1**.
+Standalone HTML/JavaScript tower defense. Current version: **9.66.2**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Meteor Storm terrain (9.66.2)
+
+The five stages now have 7, 8, 9, 10 and 11 islands respectively. Each island has a distinct irregular stone silhouette and marked tower pads. The asteroid paths keep clearance around the rocky outlines.
 
 ## Meteor Storm sky (9.66.1)
 

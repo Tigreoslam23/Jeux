@@ -550,11 +550,28 @@ check('Meteor Storm sends only asteroids upward, deflects clear of every island 
  const s=game(),totals=[50,100,170,255,350];
  for(const [stage,total] of totals.entries()){
   s.loadMeteor(stage+1);const cfg=s.meteorSpec(),islands=s.islands();
+  assert.equal(islands.length,stage+7);
   assert.equal(cfg.limit,10*(stage+1));assert.equal(cfg.waves.length,stage+4);
   assert.equal(cfg.waves.reduce((a,b)=>a+b,0),total);
   assert(cfg.waves.every((n,i)=>i===0||n>cfg.waves[i-1]));
   assert.equal(s.free().length,islands.reduce((sum,i)=>sum+i.pads.length,0));
-  for(const i of islands)for(const pad of i.pads)assert(s.snap(pad.x,pad.y));
+  for(const island of islands){
+   const {outline}=island;
+   assert(outline.length>=12);
+   for(const pad of island.pads){
+    assert(s.snap(pad.x,pad.y));
+    // The entire visible build marker should sit on the rock.
+    for(let sample=0;sample<16;sample++){
+     const angle=sample*Math.PI/8,x=pad.x+18*Math.cos(angle),y=pad.y+18*Math.sin(angle);
+     let inside=false;
+     for(const [index,a] of outline.entries()){
+      const b=outline[(index+1)%outline.length];
+      if((a.y>y)!==(b.y>y)&&x<a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y))inside=!inside;
+     }
+     assert(inside,'build marker extends past the island silhouette');
+    }
+   }
+  }
   assert(!s.snap(40,40));
   let left=Infinity,right=0;
   for(let wave=1;wave<=cfg.waves.length;wave++){
