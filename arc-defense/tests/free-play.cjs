@@ -25,7 +25,10 @@ function game(search=''){
  reveal:(age=1000)=>{revealSweepStart=1;last=age-49;animate(age+1)},exploration:discoveredPercent,
  revealByMonsters:()=>traceVisits.fill(TRACE_REQUIRED),shots:()=>shots,best:()=>freeBest(freeMapNumber),campaignSave:()=>JSON.stringify(campaignProgress),
  fx:paintLoopCircuitEffects,start:startFreeMap,rows:()=>nodes.get('endSummary')?.children,render:()=>{draw=realDraw;try{draw()}finally{draw=()=>{}}},
- scenic:buildExoticRoute,featurePads:scenicBoostPads,lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
+ scenic:buildExoticRoute,featurePads:scenicBoostPads,
+ loadMeteor:id=>{meteorStage=id;playMode='meteor';build()}, meteorSpec,createMeteor,
+ islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
+lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
 
  reset:()=>{campaignStageNumber=6;unlockCampaignTechnologies(8);build();playing=true;waveNumber=1;paused=false;waveSpawned=0;waveTotal=999;waveDelay=99999;autoWaveCountdown=-1;waveIntroStart=revealSweepStart=0;},
  setup:(ms,ts)=>{monsters=ms;towers=ts;},
@@ -542,6 +545,69 @@ check('Boomerang hits at most two distinct Millipede segments per leg and one E-
  s.elinks(.2);
  assert.equal(active(),2);
  assert(Math.abs(boss.hp-boss.segments.reduce((sum,segment)=>sum+segment.hp,0))<1e-9);
+});
+check('Meteor Storm sends only asteroids upward, deflects clear of every island and reserves pads for construction',()=>{
+ const s=game(),totals=[50,100,170,255,350];
+ for(const [stage,total] of totals.entries()){
+  s.loadMeteor(stage+1);const cfg=s.meteorSpec(),islands=s.islands();
+  assert.equal(cfg.limit,10*(stage+1));assert.equal(cfg.waves.length,stage+4);
+  assert.equal(cfg.waves.reduce((a,b)=>a+b,0),total);
+  assert(cfg.waves.every((n,i)=>i===0||n>cfg.waves[i-1]));
+  assert.equal(s.free().length,islands.reduce((sum,i)=>sum+i.pads.length,0));
+  for(const i of islands)for(const pad of i.pads)assert(s.snap(pad.x,pad.y));
+  assert(!s.snap(40,40));
+  let left=Infinity,right=0;
+  for(let wave=1;wave<=cfg.waves.length;wave++){
+   s.loadMeteor(stage+1);s.launch(wave);
+   for(let n=0;n<cfg.waves[wave-1];n++){
+    const m=s.createMeteor(n),points=m.route.way,r=m.meteor.radius;
+    assert(m.asteroid&&!m.boss);
+    assert(points[0].x>1120&&points.at(-1).x<0);
+    left=Math.min(left,points[0].y);right=Math.max(right,points[0].y);
+    for(let i=1;i<points.length;i++){
+     const p=points[i],prev=points[i-1];
+     assert(p.x<=prev.x&&p.dist>prev.dist&&Number.isFinite(p.y));
+     for(const t of [0,.25,.5,.75,1]){
+      const x=prev.x+(p.x-prev.x)*t,y=prev.y+(p.y-prev.y)*t;
+      assert(islands.every(block=>x<=block.left-r||x>=block.right+r||y<=block.low-r||y>=block.high+r),'meteor entered an island');
+     }
+    }
+   }
+  }
+  assert(left<100&&right>575);
+  s.setSpeed(4);for(let i=0;i<36;i++)s.frame();
+  assert(s.monsters().length>0&&s.monsters().every(m=>m.meteor));
+  s.render();
+ }
+});
+check('Meteor Storm survives exactly its leak allowance and fails at the next asteroid',()=>{
+ const s=game();
+ for(let id=1;id<=5;id++){
+  s.loadMeteor(id);s.launch();s.suppressSpawns();
+  const limit=s.meteorSpec().limit;
+  function atExit(index){const m=s.createMeteor(index);m.progress=m.route.way.at(-1).dist;return m}
+  s.setup(Array.from({length:limit},(_,i)=>atExit(i)),[]);
+  s.frame();assert.equal(s.state().escaped,limit);assert.equal(s.state().lives,1);assert(s.state().playing);
+  s.setup([atExit(0),atExit(1)],[]);s.frame();
+  assert.equal(s.state().escaped,limit+1);assert.equal(s.state().lives,0);assert.equal(s.title(),'LEAK LIMIT EXCEEDED');
+  assert.equal(s.meteorRecord(id),null);
+ }
+});
+check('a completed Meteor run counts destroyed asteroids, unlocks the next stage and keeps the record local',()=>{
+ const s=game();s.loadMeteor(1);s.setSpeed(4);s.launch();
+ assert(!s.canPlayMeteorStage(2));const originalCampaign=s.campaignSave();
+ let total=0,clear=0;
+ for(let wave=1;wave<=4;wave++){
+  if(wave>1)s.launch(wave);
+  for(let frame=0;s.state().playing&&frame<250;frame++){s.killAll();s.frame()}
+  assert(!s.state().playing);
+  total+=s.data().waveSpawned;
+  clear=s.state().kills;
+ }
+ assert.equal(total,50);assert.equal(clear,50);
+ assert.equal(s.title(),'SHOWER SURVIVED');assert(s.canPlayMeteorStage(2));
+ assert.equal(s.meteorRecord(1).escaped,0);
+ assert.equal(s.state().escaped,0);assert.equal(s.campaignSave(),originalCampaign);
 });
 console.log(checks+' Free Play checks passed');
 

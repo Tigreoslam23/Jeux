@@ -1,11 +1,15 @@
 (function(root){
  'use strict';
  const types=['pusher','maw','precision','rapid','pierce','freeze','area','elink','boom','grapple'];
- const keys=['arc_campaign_v1','arc_defense_v1_best',...Array.from({length:15},(_,i)=>'arc_free_v1_'+(i+1)),'arcAudioV912','arc_arena_theme','arc-graphics-quality'];
+ const keys=['arc_campaign_v1','arc_defense_v1_best',...Array.from({length:5},(_,i)=>'arc_meteor_v1_'+(i+1)),...Array.from({length:15},(_,i)=>'arc_free_v1_'+(i+1)),'arcAudioV912','arc_arena_theme','arc-graphics-quality'];
  const integer=(v,min=0,max=10000000)=>Number.isInteger(v)&&v>=min&&v<=max;
  const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  function valid(key,v){
   if(key==='arc_campaign_v1')return plain(v)&&v.version===1&&Array.isArray(v.unlocked)&&v.unlocked.every(t=>types.includes(t))&&plain(v.cleared)&&plain(v.best)&&Object.entries(v.cleared).every(([id,b])=>integer(+id,1,10)&&b===true)&&Object.entries(v.best).every(([id,b])=>integer(+id,1,10)&&plain(b)&&integer(b.stars,1,3)&&integer(b.lives,1,20)&&integer(b.kills)&&integer(b.energy)&&integer(b.level,1,3));
+  if(key.startsWith('arc_meteor_v1_')){
+   const stage=Number(key.slice('arc_meteor_v1_'.length));
+   return integer(stage,1,5)&&plain(v)&&integer(v.escaped,0,stage*10);
+  }
   if(key.startsWith('arc_free_v1_'))return plain(v)&&typeof v.won==='boolean'&&integer(v.kills)&&integer(v.lives,0,20)&&integer(v.count,1,100000)&&integer(v.offspring??0,0,v.count*2)&&v.kills<=v.count+(v.offspring||0);
   if(key==='arc_defense_v1_best')return plain(v)&&typeof v.won==='boolean'&&integer(v.wave,1,20)&&integer(v.lives,0,20)&&integer(v.kills)&&integer(v.energy)&&integer(+v.level,1,3);
   if(key==='arcAudioV912')return plain(v)&&typeof v.enabled==='boolean'&&Number.isFinite(v.music)&&v.music>=0&&v.music<=1&&Number.isFinite(v.fx)&&v.fx>=0&&v.fx<=1;
@@ -21,6 +25,7 @@
  function better(a,b,fields){if(!a)return b;for(const field of fields){const x=Number(a[field]),y=Number(b[field]);if(x!==y)return y>x?b:a}return a}
  function merge(current,incoming){const data={...current};for(const [key,value] of Object.entries(incoming)){
   const old=current[key];if(key==='arc_campaign_v1'&&old){const best={...old.best};for(const [id,b] of Object.entries(value.best))best[id]=better(best[id],b,['stars','lives','level','kills']);data[key]={version:1,unlocked:[...new Set([...old.unlocked,...value.unlocked])],cleared:{...old.cleared,...value.cleared},best}}
+  else if(key.startsWith('arc_meteor_v1_'))data[key]=old&&old.escaped<=value.escaped?old:value;
   else if(key.startsWith('arc_free_v1_'))data[key]=better(old,value,['won','kills','lives']);
   else if(key==='arc_defense_v1_best')data[key]=better(old,value,['won','wave','lives','kills']);else data[key]=value;
  }return data}

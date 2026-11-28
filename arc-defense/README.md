@@ -1,8 +1,20 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.65.1**.
+Standalone HTML/JavaScript tower defense. Current version: **9.66.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Meteor Storm (9.66.0)
+
+Campaign 03 is available from the campaign picker. Asteroids rise from the lower edge across the portrait board. They glide around luminous islands, and the marked pads are the only construction sites. Precision, Rapid, Ricochet, Freezer, E-Link and Boomerang are available from the beginning. The counter shows passed asteroids against the stage limit. The first asteroid beyond the limit ends the run. Survive all showers to open the next stage.
+
+| Stage | Waves | Asteroids | Allowed |
+| --- | ---: | ---: | ---: |
+| First Shower | 4 | 50 | 10 |
+| Stone Channels | 5 | 100 | 20 |
+| Split Sky | 6 | 170 | 30 |
+| Crosswind | 7 | 255 | 40 |
+| Meteor Storm | 8 | 350 | 50 |
 
 ## Millipede mid-wave boss (9.65.1)
 
