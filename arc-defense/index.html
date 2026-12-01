@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARC DEFENSE · 9.67.0</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARC DEFENSE · 9.68.0</title>
 <style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#071020;color:#eaf7ff;font:15px system-ui,Arial}header,main{max-width:1200px;margin:auto;padding:12px 16px}h1{margin:0;color:#8cdeff;font-size:clamp(22px,4vw,32px)}small,.hint{color:#aac4d5}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}button,select,input{font:inherit;color:#e9faff;background:#15314c;border:1px solid #497c9d;border-radius:9px;padding:9px 12px}button{cursor:pointer}button:hover{background:#285674}input{width:125px}canvas{width:100%;height:auto;display:block;background:#091527;border:1px solid #36536d;border-radius:13px;touch-action:manipulation}.info{padding:12px;background:#10263c;border-radius:10px;margin:12px 0;line-height:1.6}.key{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:13px}.hint{line-height:1.6}.upgrade{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;background:#10263c;border:1px solid #315977;border-radius:12px;margin:12px 0}.upgrade button:disabled{opacity:.4;cursor:not-allowed}.upgrade strong{color:#8defff}
 /* One-time path discovery ribbon: independent from NEXT WAVE. */
 #pathRevealBanner{position:absolute;z-index:48;top:42%;left:50%;width:min(96%,630px);box-sizing:border-box;transform:translate(-155%,-50%) skewX(-12deg);padding:13px 10px;text-align:center;pointer-events:none;opacity:0;color:#ffe89a;background:linear-gradient(100deg,rgba(30,22,58,.92),rgba(105,63,143,.93),rgba(30,22,58,.92));border-top:1px solid rgba(255,215,90,.7);border-bottom:1px solid rgba(255,215,90,.7);box-shadow:0 0 30px rgba(151,77,231,.4);font:italic 900 clamp(16px,3vw,32px)/1.2 system-ui,sans-serif;letter-spacing:.13em;text-shadow:0 0 13px rgba(255,214,77,.6)}
@@ -850,7 +850,7 @@ body[data-game-mode="meteor"] #towerDock button.tech-locked::before{content:"�
 @media(max-width:420px){.campaign-map-panel{padding:15px}.campaign-map-intro{font-size:11px}.campaign-stage{gap:8px;padding:9px}.campaign-stage-number{width:29px;height:29px;font-size:11px}.campaign-stage strong{font-size:10px}.campaign-stage small{font-size:9px}.campaign-stage button{font-size:10px;padding:5px;max-width:80px}.campaign-map-panel h2{font-size:27px}}
 </style>
 <meta name="theme-color" content="#071020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARC DEFENSE"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><style id="evolution-guide-style">.evolution-guide{margin:14px 0;padding:12px;border:1px solid #456782;border-radius:15px;background:#0b1b2d;color:#c2dcea;font:14px/1.5 system-ui}.evolution-guide a{color:#8cdeff}.evolution-guide summary{cursor:pointer;color:#e8f8ff;font-weight:700;font-size:16px}.evolution-guide p{margin:10px 0}.evolution-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.evolution-guide-card{padding:10px;border:1px solid #355168;border-radius:12px;background:#102337}.evolution-guide-card strong,.evolution-guide-card span{display:block}.evolution-guide-card strong{margin-bottom:4px}.wave-palette{max-width:94%;margin:6px auto;color:#e1d6ff;font:700 clamp(10px,2.8vw,15px)/1.4 system-ui;letter-spacing:.02em}.evolution-map-colors{font:13px/1.5 system-ui!important;margin:8px 0!important}#evolutionOptionsGuide .evolution-guide-grid{grid-template-columns:1fr}#evolutionOptionsGuide{max-height:55dvh;overflow:auto}</style></head>
-<body><header><h1>ARC DEFENSE · VERSION 9.67.0</h1><small>First Contact · Rupture · Meteor Storm · Orbital Siege</small></header><main><div class="controls"><button id="towerMode">🎯 Precision (80 ⚡)</button><button id="rapidMode">🟠 Rapid (90 ⚡)</button><button id="pierceMode">🟢 Ricochet (125 ⚡)</button><button id="elinkMode">🟣 E-Link (200 ⚡)</button><button id="areaMode">🧲 Magnetar (180 ⚡)</button><button id="freezeMode">❄️ Freezer (135 ⚡)</button><button id="boomMode">🪃 Boomerang (175 ⚡)</button><button id="grappleMode">🪝 Grapple (155 ⚡)</button><button id="mawMode">◉ Maw (220 ⚡)</button><button id="pusherMode">≫ Repulsor (0/2 · 180 ⚡)</button><button id="recommend">🧭 Compare coverage</button><button id="heatmap">🗺️ Analyze placements</button><label>Tower analysis <select id="analysisType"><option value="precision">🎯 Cyan</option><option value="rapid">🟠 Rapid</option><option value="pierce">🟢 Ricochet</option><option value="area">🧲 Magnetar</option><option value="freeze">❄️ Freezer</option><option value="boom">🪃 Boomerang</option><option value="grapple">🪝 Grapple</option><option value="maw">◉ Maw</option><option value="pusher">≫ Repulsor</option></select></label><label>Analysis level <select id="analysisLevel"><option value="1">Lvl 1</option><option value="2" selected>Lvl 2</option><option value="3">Lvl 3</option><option value="4">Lvl 4</option><option value="5">Lvl 5</option></select></label><button id="new">⟳ Replay stage</button><button id="wave">▶ Wave 1</button><button id="pause">⏸ Pause</button><button id="reset">↺ Restart</button><label>Lvl <select id="level"><option value="1">1 — beginner</option><option value="2" selected>2 — intermediate</option><option value="3">3 — advanced</option></select></label><label>Speed <select id="speed"><option value=".5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Seed <input id="seed" type="number" value="20261104"></label><button id="seedbtn">↻ Regenerate</button></div><div class="info" style="border:1px solid #426c82">🧠 <strong>Tactical challenges :</strong> from wave 6 onward, some enemies move faster, resist freezing or gain stronger armor. Difficulty rises gradually across 20 waves. Read the challenge before each wave and adapt your defenses. Intermediate difficulty is selected by default.</div><details class="advanced"><summary>📖 How to play</summary><p>Build towers on free cells, start a wave, then upgrade your towers with the energy you earn. Protect the core through 20 waves. Each new map has a different seed. Select a built tower to upgrade it. Wormholes transport enemies. A red Route Link sends up to five enemies farther along the route toward the core. They travel 50% faster and are immune to towers until they exit. Freezer slows movement; E-Link slows rotation. Towers reach their maximum level at Lvl 5.</p></details><div id="bestRecord" class="info" aria-live="polite"></div><div class="campaign-hud"><strong id="campaignStage">🌊 Wave 1 / 20</strong><div class="campaign-progress"><div id="campaignBar"></div></div><span id="campaignEnemies">Next wave : 12 units</span><span class="campaign-tip">Goal: protect the core through wave 20</span></div><div id="pathDiscovery" class="path-discovery" aria-label="Path exploration"><span>⌁ PATH EXPLORED</span><div class="discovery-meter"><div class="discovery-fill" id="discoveryFill"></div></div><strong id="discoveryPercent">0 %</strong><span id="discoveryNext" class="discovery-next" aria-live="polite">❄ Freezer at 25%</span></div><div id="towerDock" class="tower-dock" aria-label="Choose a tower"><button type="button" data-tower="towerMode" aria-label="Select Precision"><span class="tower-glyph">◈</span><span>Precision</span><span class="tower-price">80 ⚡</span></button><button type="button" data-tower="rapidMode" aria-label="Select Rapid"><span class="tower-glyph">✦</span><span>Rapid</span><span class="tower-price">90 ⚡</span></button><button type="button" data-tower="pierceMode" aria-label="Select Ricochet"><span class="tower-glyph"><svg viewBox="0 0 54 42" width="34" height="28" aria-hidden="true"><path d="M5 34 Q27 -5 50 32" fill="none" stroke="#68ffab" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="10" cy="27" rx="8" ry="6" fill="#54e8a0"/><ellipse cx="27" cy="11" rx="6" ry="4.5" fill="#65f6b1"/><ellipse cx="44" cy="24" rx="4" ry="3" fill="#a1ffd0"/></svg></span><span>Ricochet</span><span class="tower-price">125 ⚡</span></button><button type="button" data-tower="elinkMode" aria-label="Select E-Link"><span class="tower-glyph">⚡</span><span>E-Link</span><span class="tower-price">200 ⚡</span></button><button type="button" data-tower="areaMode" aria-label="Select Magnetar"><span class="tower-glyph">∞</span><span>Magnetar</span><span class="tower-price">180 ⚡</span></button><button type="button" data-tower="freezeMode" aria-label="Select Freezer"><span class="tower-glyph">❄</span><span>Freezer</span><span class="tower-price">135 ⚡</span></button><button type="button" data-tower="boomMode" aria-label="Select Boomerang"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M8 7 L32 21 L8 35 L17 21 Z" fill="#14393c" stroke="#55e5cb" stroke-width="2.7" stroke-linejoin="round"/></svg></span><span>Boomerang</span><span class="tower-price">175 ⚡</span></button><button type="button" data-tower="grappleMode" aria-label="Select Grapple"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M21 4 L21 20" stroke="#ffd58c" stroke-width="3" stroke-linecap="round"/><path d="M21 20 L21 33 M21 23 C14 32 8 30 6 24 M21 23 C28 32 34 30 36 24" fill="none" stroke="#ffd58c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24 L4 28 M36 24 L38 28 M21 33 L17 29 M21 33 L25 29" fill="none" stroke="#fff1bd" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Grapple</span><span class="tower-price">155 ⚡</span></button><button type="button" data-tower="mawMode" aria-label="Select Maw: swallows one enemy, 220 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="36" height="34" rx="10" fill="#301b25" stroke="#ff998b" stroke-width="2"/><path d="M8 12h26v7l-4-4-5 5-4-5-5 5-4-5-4 4zm0 18h26v-7l-4 4-5-5-4 5-5-5-4 5-4-4z" fill="#f2c6bb"/></svg></span><span>Maw</span><span class="tower-price">220 ⚡</span></button><button type="button" data-tower="pusherMode" aria-label="Select Repulsor: repulsive arcs push up to five enemies backwards, maximum two towers, 180 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="7" width="32" height="29" rx="7" fill="#25313d" stroke="#f0f7ff" stroke-width="2"/><path d="M10 13Q21 2 32 13M14 19Q21 12 28 19M18 25Q21 22 24 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="30" r="2.4" fill="#fff"/></svg></span><span>Repulsor 0/2</span><span class="tower-price">180 ⚡</span></button></div><div id="gameActions" class="game-actions"></div><div id="gameToolbar" class="game-toolbar"></div><div class="battle-frame"><canvas id="portraitBoard" width="675" height="1120" aria-label="Interactive portrait game board"></canvas><canvas id="board" width="1120" height="675" aria-hidden="true"></canvas></div><div class="key"><span>🟧 Path</span><span>🟩 Buildable</span><span>🌀 Wormhole</span><span>🔴 Enemy core</span><span>🎯 Precision cyan</span><span>🟠 Rapid orange</span><span>🟢 Magnetic Ricochet</span><span>🟣 Purple E-Link</span><span>💗 Magnetar · armor stripping</span><span>❄️ Evolving Freezer</span><span>🪃 Boomerang</span><span>🪝 Grapple : temporary capture</span><span>◉ Maw : swallows one enemy</span><span>≫ Repulsor : repulsive arcs · 5 targets · 2 max</span><span>⚡ Energy : <b id="energy">340</b></span><span>🏆 Kills : <b id="kills">0</b></span><span>◈ Core : <b id="lives">20</b></span><span>🌊 Wave : <b id="waveNum">1</b></span><span>👾 Remaining : <b id="remaining">0</b></span></div><div class="upgrade"><strong id="towerTitle">🎯 Select a tower</strong><span id="towerStats">Tower stats will appear here.</span><button id="upgrade" disabled>⬆ Upgrade</button><button id="rotateBoom" style="display:none">↻ Rotate Boomerang +90°</button></div><div id="info" class="info" aria-live="polite"></div><details class="advanced"><summary>🔬 Laboratory and analysis (optional)</summary><div id="placementReport" class="info" aria-live="polite">📍 Analysis off: enable the placement map to compare tower coverage.</div><div id="recommendReport" class="info" aria-live="polite">🧭 Compare tower families on the current map, accounting for occupied cells and your energy.</div><div id="strategyReport" class="info" aria-live="polite">🔬 Select a free cell to compare its coverage with your existing towers.</div><section id="labResults" class="info">Earlier laboratory trials were exploratory. The full 20-wave campaign still needs complete validation.</section><div id="waveReport" class="info" aria-live="polite" style="border:1px solid #426c82;border-radius:10px;padding:10px 14px;margin-top:8px;color:#e6f8ff">📊 Report: start a wave to see enemies eliminated and escaped.</div><p class="hint">Choose a tower, then a free cell. Select a built tower to inspect its range and upgrade it up to Lvl 5. Ricochet chains nearby enemies with green magnetic bounces, starting at five bounces and gaining one per upgrade without hitting the same enemy twice. Freezer slows up to 3, 5, 7, 9 or 11 enemies without affecting rotation. Its pylons, reinforcements and core evolve with each level. Cyan links only appear toward affected enemies outside tunnels. Armor hits do not consume a boomerang pass, and tunnels also protect enemies from rotation elinkion. Restart resets the game. Boomerang sends one projectile in a straight line through enemies, then returns along the same axis. Each enemy can be damaged once outbound and once on return. Its aim is locked for the whole flight. Inner arc and core damage rules still apply; enemies in tunnels remain protected. Higher levels increase range, speed and damage. Magnetar binds up to 2 armored enemies at level 1 and adds one target per level. Each violet loop removes its target’s armor after 1 second without reducing HP. The tower recharges for 2 seconds. Bound enemies keep moving and are protected from other towers. Teleportation preserves enemy progress and has visual entrance and exit effects. Placement analysis shows the share of the discovered path within theoretical range; it does not predict eliminations. The strategy panel also compares combined coverage with existing towers. Early waves introduce Orbs, Trions and Hexions. Completing waves grants bonus energy. E-Link slows enemy rotation without slowing movement or dealing damage. Projectiles aim at the enemy core without leading the target and can miss. Every cell belongs to either the path or a construction area. The path is generated from a seed; tunnels follow their segment direction. <strong>Turns v0.8:</strong> the detour follows an oriented curve without a U-turn. Modules remain experimental and their footprints may be refined.</p></details></main><div id="dragGhost" class="drag-ghost" aria-hidden="true"></div><div id="towerContext" class="tower-context" role="dialog" aria-label="Tower actions"><h3 id="contextTitle">Tower</h3><p id="contextStats"></p><div class="context-buttons"><button id="contextUpgrade">⬆<br>Upgrade</button><button id="contextSell">◇<br>Sell</button><button id="contextCancel">✕<br>Close</button><button id="contextTarget" title="Change target priority">🎯<br>Target</button></div><div style="text-align:center;margin-top:10px"><button id="contextRotate" style="display:none">↻ Rotate Boomerang</button></div></div><div class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endDescription"><div class="end-panel"><h2 id="endTitle">Campaign complete</h2><p id="endDescription"></p><p id="endRecord" hidden></p><dl id="endSummary" aria-label="Run summary"></dl><p id="endTip"></p><div class="end-actions"><button id="endRestart">↺ Retry this map</button><button id="endNew">⟳ New map</button></div></div></div>
+<body><header><h1>ARC DEFENSE · VERSION 9.68.0</h1><small>First Contact · Rupture · Meteor Storm · Orbital Siege</small></header><main><div class="controls"><button id="towerMode">🎯 Precision (80 ⚡)</button><button id="rapidMode">🟠 Rapid (90 ⚡)</button><button id="pierceMode">🟢 Ricochet (125 ⚡)</button><button id="elinkMode">🟣 E-Link (200 ⚡)</button><button id="areaMode">🧲 Magnetar (180 ⚡)</button><button id="freezeMode">❄️ Freezer (135 ⚡)</button><button id="boomMode">🪃 Boomerang (175 ⚡)</button><button id="grappleMode">🪝 Grapple (155 ⚡)</button><button id="mawMode">◉ Maw (220 ⚡)</button><button id="pusherMode">≫ Repulsor (0/2 · 180 ⚡)</button><button id="recommend">🧭 Compare coverage</button><button id="heatmap">🗺️ Analyze placements</button><label>Tower analysis <select id="analysisType"><option value="precision">🎯 Cyan</option><option value="rapid">🟠 Rapid</option><option value="pierce">🟢 Ricochet</option><option value="area">🧲 Magnetar</option><option value="freeze">❄️ Freezer</option><option value="boom">🪃 Boomerang</option><option value="grapple">🪝 Grapple</option><option value="maw">◉ Maw</option><option value="pusher">≫ Repulsor</option></select></label><label>Analysis level <select id="analysisLevel"><option value="1">Lvl 1</option><option value="2" selected>Lvl 2</option><option value="3">Lvl 3</option><option value="4">Lvl 4</option><option value="5">Lvl 5</option></select></label><button id="new">⟳ Replay stage</button><button id="wave">▶ Wave 1</button><button id="pause">⏸ Pause</button><button id="reset">↺ Restart</button><label>Lvl <select id="level"><option value="1">1 — beginner</option><option value="2" selected>2 — intermediate</option><option value="3">3 — advanced</option></select></label><label>Speed <select id="speed"><option value=".5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Seed <input id="seed" type="number" value="20261104"></label><button id="seedbtn">↻ Regenerate</button></div><div class="info" style="border:1px solid #426c82">🧠 <strong>Tactical challenges :</strong> from wave 6 onward, some enemies move faster, resist freezing or gain stronger armor. Difficulty rises gradually across 20 waves. Read the challenge before each wave and adapt your defenses. Intermediate difficulty is selected by default.</div><details class="advanced"><summary>📖 How to play</summary><p>Build towers on free cells, start a wave, then upgrade your towers with the energy you earn. Protect the core through 20 waves. Each new map has a different seed. Select a built tower to upgrade it. Wormholes transport enemies. A red Route Link sends up to five enemies farther along the route toward the core. They travel 50% faster and are immune to towers until they exit. Freezer slows movement; E-Link slows rotation. Towers reach their maximum level at Lvl 5.</p></details><div id="bestRecord" class="info" aria-live="polite"></div><div class="campaign-hud"><strong id="campaignStage">🌊 Wave 1 / 20</strong><div class="campaign-progress"><div id="campaignBar"></div></div><span id="campaignEnemies">Next wave : 12 units</span><span class="campaign-tip">Goal: protect the core through wave 20</span></div><div id="pathDiscovery" class="path-discovery" aria-label="Path exploration"><span>⌁ PATH EXPLORED</span><div class="discovery-meter"><div class="discovery-fill" id="discoveryFill"></div></div><strong id="discoveryPercent">0 %</strong><span id="discoveryNext" class="discovery-next" aria-live="polite">❄ Freezer at 25%</span></div><div id="towerDock" class="tower-dock" aria-label="Choose a tower"><button type="button" data-tower="towerMode" aria-label="Select Precision"><span class="tower-glyph">◈</span><span>Precision</span><span class="tower-price">80 ⚡</span></button><button type="button" data-tower="rapidMode" aria-label="Select Rapid"><span class="tower-glyph">✦</span><span>Rapid</span><span class="tower-price">90 ⚡</span></button><button type="button" data-tower="pierceMode" aria-label="Select Ricochet"><span class="tower-glyph"><svg viewBox="0 0 54 42" width="34" height="28" aria-hidden="true"><path d="M5 34 Q27 -5 50 32" fill="none" stroke="#68ffab" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="10" cy="27" rx="8" ry="6" fill="#54e8a0"/><ellipse cx="27" cy="11" rx="6" ry="4.5" fill="#65f6b1"/><ellipse cx="44" cy="24" rx="4" ry="3" fill="#a1ffd0"/></svg></span><span>Ricochet</span><span class="tower-price">125 ⚡</span></button><button type="button" data-tower="elinkMode" aria-label="Select E-Link"><span class="tower-glyph">⚡</span><span>E-Link</span><span class="tower-price">200 ⚡</span></button><button type="button" data-tower="areaMode" aria-label="Select Magnetar"><span class="tower-glyph">∞</span><span>Magnetar</span><span class="tower-price">180 ⚡</span></button><button type="button" data-tower="freezeMode" aria-label="Select Freezer"><span class="tower-glyph">❄</span><span>Freezer</span><span class="tower-price">135 ⚡</span></button><button type="button" data-tower="boomMode" aria-label="Select Boomerang"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M8 7 L32 21 L8 35 L17 21 Z" fill="#14393c" stroke="#55e5cb" stroke-width="2.7" stroke-linejoin="round"/></svg></span><span>Boomerang</span><span class="tower-price">175 ⚡</span></button><button type="button" data-tower="grappleMode" aria-label="Select Grapple"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M21 4 L21 20" stroke="#ffd58c" stroke-width="3" stroke-linecap="round"/><path d="M21 20 L21 33 M21 23 C14 32 8 30 6 24 M21 23 C28 32 34 30 36 24" fill="none" stroke="#ffd58c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24 L4 28 M36 24 L38 28 M21 33 L17 29 M21 33 L25 29" fill="none" stroke="#fff1bd" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Grapple</span><span class="tower-price">155 ⚡</span></button><button type="button" data-tower="mawMode" aria-label="Select Maw: swallows one enemy, 220 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="36" height="34" rx="10" fill="#301b25" stroke="#ff998b" stroke-width="2"/><path d="M8 12h26v7l-4-4-5 5-4-5-5 5-4-5-4 4zm0 18h26v-7l-4 4-5-5-4 5-5-5-4 5-4-4z" fill="#f2c6bb"/></svg></span><span>Maw</span><span class="tower-price">220 ⚡</span></button><button type="button" data-tower="pusherMode" aria-label="Select Repulsor: repulsive arcs push up to five enemies backwards, maximum two towers, 180 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="7" width="32" height="29" rx="7" fill="#25313d" stroke="#f0f7ff" stroke-width="2"/><path d="M10 13Q21 2 32 13M14 19Q21 12 28 19M18 25Q21 22 24 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="30" r="2.4" fill="#fff"/></svg></span><span>Repulsor 0/2</span><span class="tower-price">180 ⚡</span></button></div><div id="gameActions" class="game-actions"></div><div id="gameToolbar" class="game-toolbar"></div><div class="battle-frame"><canvas id="portraitBoard" width="675" height="1120" aria-label="Interactive portrait game board"></canvas><canvas id="board" width="1120" height="675" aria-hidden="true"></canvas></div><div class="key"><span>🟧 Path</span><span>🟩 Buildable</span><span>🌀 Wormhole</span><span>🔴 Enemy core</span><span>🎯 Precision cyan</span><span>🟠 Rapid orange</span><span>🟢 Magnetic Ricochet</span><span>🟣 Purple E-Link</span><span>💗 Magnetar · armor stripping</span><span>❄️ Evolving Freezer</span><span>🪃 Boomerang</span><span>🪝 Grapple : temporary capture</span><span>◉ Maw : swallows one enemy</span><span>≫ Repulsor : repulsive arcs · 5 targets · 2 max</span><span>⚡ Energy : <b id="energy">340</b></span><span>🏆 Kills : <b id="kills">0</b></span><span>◈ Core : <b id="lives">20</b></span><span>🌊 Wave : <b id="waveNum">1</b></span><span>👾 Remaining : <b id="remaining">0</b></span></div><div class="upgrade"><strong id="towerTitle">🎯 Select a tower</strong><span id="towerStats">Tower stats will appear here.</span><button id="upgrade" disabled>⬆ Upgrade</button><button id="rotateBoom" style="display:none">↻ Rotate Boomerang +90°</button></div><div id="info" class="info" aria-live="polite"></div><details class="advanced"><summary>🔬 Laboratory and analysis (optional)</summary><div id="placementReport" class="info" aria-live="polite">📍 Analysis off: enable the placement map to compare tower coverage.</div><div id="recommendReport" class="info" aria-live="polite">🧭 Compare tower families on the current map, accounting for occupied cells and your energy.</div><div id="strategyReport" class="info" aria-live="polite">🔬 Select a free cell to compare its coverage with your existing towers.</div><section id="labResults" class="info">Earlier laboratory trials were exploratory. The full 20-wave campaign still needs complete validation.</section><div id="waveReport" class="info" aria-live="polite" style="border:1px solid #426c82;border-radius:10px;padding:10px 14px;margin-top:8px;color:#e6f8ff">📊 Report: start a wave to see enemies eliminated and escaped.</div><p class="hint">Choose a tower, then a free cell. Select a built tower to inspect its range and upgrade it up to Lvl 5. Ricochet chains nearby enemies with green magnetic bounces, starting at five bounces and gaining one per upgrade without hitting the same enemy twice. Freezer slows up to 3, 5, 7, 9 or 11 enemies without affecting rotation. Its pylons, reinforcements and core evolve with each level. Cyan links only appear toward affected enemies outside tunnels. Armor hits do not consume a boomerang pass, and tunnels also protect enemies from rotation elinkion. Restart resets the game. Boomerang sends one projectile in a straight line through enemies, then returns along the same axis. Each enemy can be damaged once outbound and once on return. Its aim is locked for the whole flight. Inner arc and core damage rules still apply; enemies in tunnels remain protected. Higher levels increase range, speed and damage. Magnetar binds up to 2 armored enemies at level 1 and adds one target per level. Each violet loop removes its target’s armor after 1 second without reducing HP. The tower recharges for 2 seconds. Bound enemies keep moving and are protected from other towers. Teleportation preserves enemy progress and has visual entrance and exit effects. Placement analysis shows the share of the discovered path within theoretical range; it does not predict eliminations. The strategy panel also compares combined coverage with existing towers. Early waves introduce Orbs, Trions and Hexions. Completing waves grants bonus energy. E-Link slows enemy rotation without slowing movement or dealing damage. Projectiles aim at the enemy core without leading the target and can miss. Every cell belongs to either the path or a construction area. The path is generated from a seed; tunnels follow their segment direction. <strong>Turns v0.8:</strong> the detour follows an oriented curve without a U-turn. Modules remain experimental and their footprints may be refined.</p></details></main><div id="dragGhost" class="drag-ghost" aria-hidden="true"></div><div id="towerContext" class="tower-context" role="dialog" aria-label="Tower actions"><h3 id="contextTitle">Tower</h3><p id="contextStats"></p><div class="context-buttons"><button id="contextUpgrade">⬆<br>Upgrade</button><button id="contextSell">◇<br>Sell</button><button id="contextCancel">✕<br>Close</button><button id="contextTarget" title="Change target priority">🎯<br>Target</button></div><div style="text-align:center;margin-top:10px"><button id="contextRotate" style="display:none">↻ Rotate Boomerang</button></div></div><div class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endDescription"><div class="end-panel"><h2 id="endTitle">Campaign complete</h2><p id="endDescription"></p><p id="endRecord" hidden></p><dl id="endSummary" aria-label="Run summary"></dl><p id="endTip"></p><div class="end-actions"><button id="endRestart">↺ Retry this map</button><button id="endNew">⟳ New map</button></div></div></div>
 <script>(()=>{'use strict';
 const cv=document.getElementById('board'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
 const portraitBoard=document.getElementById('portraitBoard'),pg=portraitBoard.getContext('2d');
@@ -1196,43 +1196,75 @@ function mountMeteorPicker(panel,overview,classic){
  for(let stage=1;stage<=METEOR_STAGES.length;stage++)$('meteorPlay'+stage).onclick=()=>startMeteorStage(stage);
 }
 
-const ORBITAL_WAVES=[
- {counts:[8,0,0],rocks:7,gap:1.55,hp:[2.2,0,0]},
- {counts:[8,4,0],rocks:10,gap:1.37,hp:[2.8,4.2,0]},
- {counts:[7,5,3],rocks:13,gap:1.21,hp:[3.4,5.2,7.0]},
- {counts:[8,7,5],rocks:17,gap:1.04,hp:[4.1,6.1,8.5]}
-];
-const ORBITAL_BUDGET=760,ORBITAL_RECORD='arc_orbital_v1_1';
-const ORBITAL_ROCKS=ORBITAL_WAVES.reduce((sum,wave)=>sum+wave.rocks,0);
-const ORBITAL_ENEMIES=ORBITAL_WAVES.map(wave=>orbitalSequence(wave.counts));
-const ORBIT_CENTER={x:560,y:337.5},ORBIT_RX=412,ORBIT_RY=232,ORBIT_STEPS=192;
-let orbitalTrack=null,orbitalLayer=null,orbitalGateOpen=false,orbitalRocksDestroyed=0;
+const ORBITAL_STAGES=[
+ {name:'The Ring',pattern:'Single ellipse',budget:760,color:'#948df7',lanes:[{rx:412,ry:232}],
+  waves:[
+   [[8,0,0],7,1.55,[2.2,0,0]],[[8,4,0],10,1.37,[2.8,4.2,0]],
+   [[7,5,3],13,1.21,[3.4,5.2,7]],[[8,7,5],17,1.04,[4.1,6.1,8.5]]
+  ]},
+ {name:'Twin Orbits',pattern:'Mirrored lanes · alternating cover',budget:1290,color:'#71d3ec',
+  lanes:[{rx:358,ry:100,y:-146,phase:Math.PI/2,reverse:true},{rx:358,ry:100,y:146,phase:-Math.PI/2}],
+  waves:[
+   [[12,4,0],12,1.16,[3.1,4.4,0]],[[12,6,2],16,1.04,[3.5,4.9,6.7]],
+   [[12,8,4],20,.95,[4,5.5,7.4]],[[10,11,7],25,.89,[4.4,6,8.2]],
+   [[12,14,8],30,.80,[4.9,6.6,9.1]]
+  ]},
+ {name:'Rosette',pattern:'Four petals · rotating formations',budget:1640,color:'#de95ef',
+  lanes:[45,135,225,315].map(angle=>({petal:angle,width:.24})),
+  waves:[
+   [[12,6,2],16,1.03,[3.5,4.9,6.6]],[[12,9,5],22,.92,[4,5.5,7.4]],
+   [[12,13,7],29,.85,[4.5,6.1,8.2]],[[13,15,10],36,.77,[5,6.7,9]],
+   [[15,18,11],44,.70,[5.6,7.4,9.9]]
+  ]},
+ {name:'Eclipse',pattern:'Concentric orbits · faster inner rocks',budget:1910,color:'#a697ff',
+  lanes:[{rx:415,ry:238,phase:Math.PI},{rx:250,ry:139,reverse:true,rockSpeed:1.26}],
+  waves:[
+   [[13,7,4],20,.95,[3.9,5.3,7.2]],[[13,11,7],27,.86,[4.4,5.9,8]],
+   [[14,14,9],34,.78,[4.9,6.5,8.8]],[[15,17,11],42,.72,[5.4,7.2,9.6]],
+   [[17,19,13],50,.66,[5.9,7.8,10.4]],[[18,22,16],59,.62,[6.5,8.5,11.3]]
+  ]},
+ {name:'Crown',pattern:'Six petals · asteroid trains',budget:2440,color:'#f3b67d',
+  lanes:[0,60,120,180,240,300].map(angle=>({petal:angle,width:.18})),
+  waves:[
+   [[14,9,5],24,.86,[4.2,5.8,7.6]],[[16,12,8],34,.78,[4.7,6.4,8.4]],
+   [[16,17,11],44,.72,[5.2,7,9.3]],[[17,20,13],55,.66,[5.7,7.7,10.2]],
+   [[18,24,16],66,.60,[6.3,8.4,11.1]],[[20,29,19],78,.55,[7,9.2,12.1]]
+  ]}
+].map(stage=>{
+ const waves=stage.waves.map(([counts,rocks,gap,hp])=>({counts,rocks,gap,hp,sequence:orbitalSequence(counts)}));
+ return {...stage,waves,rocks:waves.reduce((sum,wave)=>sum+wave.rocks,0)};
+});
+const ORBIT_CENTER={x:560,y:337.5},ORBIT_STEPS=192;
+let orbitalStage=1,orbitalTracks=[],orbitalLayer=null,orbitalOpenGates=new Set(),orbitalRocksDestroyed=0;
 function isOrbital(){return playMode==='orbital'}
-function orbitalWave(w){return ORBITAL_WAVES[w-1]}
-function orbitalPoint(angle){return {x:ORBIT_CENTER.x+ORBIT_RX*Math.cos(angle),y:ORBIT_CENTER.y+ORBIT_RY*Math.sin(angle)}}
-function buildOrbitalTrack(){
+function orbitalSpec(){return ORBITAL_STAGES[orbitalStage-1]}
+function orbitalWave(w){return orbitalSpec().waves[w-1]}
+function orbitalPoint(lane,t){
+ if(lane.petal===undefined){
+  const angle=(lane.phase??0)+(lane.reverse?-t:t);
+  return {x:ORBIT_CENTER.x+lane.rx*Math.cos(angle),y:ORBIT_CENTER.y+(lane.y??0)+lane.ry*Math.sin(angle)};
+ }
+ const angle=lane.petal*Math.PI/180,bulge=Math.sin(t/2);
+ const radial=.34+.66*bulge**1.25,side=lane.width*Math.sin(t)*(.42+.58*bulge);
+ return {x:ORBIT_CENTER.x+412*(radial*Math.cos(angle)-side*Math.sin(angle)),
+  y:ORBIT_CENTER.y+245*(radial*Math.sin(angle)+side*Math.cos(angle))};
+}
+function buildOrbitalTrack(lane,index){
  const loop=[];
  function append(points,p){
   const last=points.at(-1);
   points.push({...p,dist:last?last.dist+Math.hypot(p.x-last.x,p.y-last.y):0});
  }
- for(let step=0;step<ORBIT_STEPS;step++)append(loop,orbitalPoint(step*TAU/ORBIT_STEPS));
+ for(let step=0;step<ORBIT_STEPS;step++)append(loop,orbitalPoint(lane,step*TAU/ORBIT_STEPS));
  const gate=loop[0];
  append(loop,{x:gate.x,y:gate.y});
- const lap=loop.at(-1).dist;
+ const lap=loop.at(-1).dist,exitAt=lap*2;
  const path=[...loop,...loop.slice(1).map(p=>({...p,dist:p.dist+lap}))];
- const debris={way:path.slice(),jumps:[]};
- const steps=Math.ceil(ORBIT_RX/10);
- for(let i=1;i<=steps;i++)append(path,{x:gate.x-ORBIT_RX*i/steps,y:gate.y});
- orbitalLayer=null;
- return {loop,lap,debris,attack:{way:path,jumps:[]}};
-}
-function orbitalEnemy(w,index){
- const wave=orbitalWave(w),type=ORBITAL_ENEMIES[w-1][index];
- const hp=wave.hp[type]*(level===1?.82:level===3?1.18:1);
- return {id:++monsterSerial,type,trait:'normal',route:orbitalTrack.attack,
-  hp,maxHp:hp,progress:0,spin:index*.7,spinSpeed:enemyProfiles[type].spin,
-  moveSpeed:[1.90,1.96,1.80][type],reward:[12,16,22][type],...fullArmor(type)};
+ const debris={way:path.slice(),jumps:[],lane:index,exitAt};
+ const dx=ORBIT_CENTER.x-gate.x,dy=ORBIT_CENTER.y-gate.y;
+ const steps=Math.ceil(Math.hypot(dx,dy)/10);
+ for(let i=1;i<=steps;i++)append(path,{x:gate.x+dx*i/steps,y:gate.y+dy*i/steps});
+ return {loop,lap,debris,attack:{way:path,jumps:[],lane:index,exitAt}};
 }
 function orbitalSequence(counts){
  const remaining=counts.slice(),sequence=[];
@@ -1241,19 +1273,40 @@ function orbitalSequence(counts){
  }
  return sequence;
 }
+function orbitalLane(w,index){
+ const count=orbitalTracks.length;
+ if(orbitalStage===3)return (Math.floor(index/3)+w-1)%count;
+ if(orbitalStage===5){
+  const group=Math.floor(index/3);
+  return (Math.floor(group/2)+3*(group%2)+w-1)%count;
+ }
+ return (index+w-1)%count;
+}
+function orbitalEnemy(w,index){
+ const wave=orbitalWave(w),type=wave.sequence[index],track=orbitalTracks[orbitalLane(w,index)];
+ const hp=wave.hp[type]*(level===1?.82:level===3?1.18:1);
+ const speed=orbitalStage===1?[1.90,1.96,1.80][type]:Math.max(.82,track.lap/1330)*[1.04,1.12,.98][type];
+ return {id:++monsterSerial,type,trait:'normal',route:track.attack,
+  hp,maxHp:hp,progress:0,spin:index*.7,spinSpeed:enemyProfiles[type].spin,
+  moveSpeed:speed,reward:[12,16,22][type],...fullArmor(type)};
+}
 function orbitalAsteroids(w){
- const cfg=orbitalWave(w),arrivals=cfg.counts.reduce((sum,n)=>sum+n,0);
+ const cfg=orbitalWave(w),arrivals=cfg.sequence.length;
  return Array.from({length:cfg.rocks},(_,i)=>{
-  const heavy=(i+w)%4===1;
-  return {at:cfg.gap*(.22+i*(arrivals-.8)/cfg.rocks),orbital:true,
-   hp:(heavy?12.4:6.4)+w*1.35+(i%3)*.65,speed:heavy?1.83:1.90+(i%4)*.045,
-   spin:heavy?.58:i%2?-.88:.76,shape:heavy?'heavy':'light',route:orbitalTrack.debris};
+  const lane=orbitalLane(w,i),track=orbitalTracks[lane],heavy=(i+w)%4===1;
+  const slot=orbitalStage===5?Math.floor(i/3)*3+i%3*.38:i;
+  const speed=orbitalStage===1?1.90:Math.max(.86,track.lap/1330);
+  return {at:cfg.gap*(.22+slot*(arrivals-.8)/cfg.rocks),orbital:true,
+   hp:(heavy?12.4:6.4)+w*1.35+(i%3)*.65+(orbitalStage-1)*.65,
+   speed:(speed+(heavy?-.07:(i%4)*.045))*(orbitalSpec().lanes[lane].rockSpeed??1),
+   spin:heavy?.58:i%2?-.88:.76,shape:heavy?'heavy':'light',route:track.debris};
  });
 }
+
 function makeOrbitalLayer(){
  const layer=document.createElement('canvas');
  layer.width=BOARD_WIDTH;layer.height=BOARD_HEIGHT;
- const ctx=layer.getContext('2d'),{x,y}=ORBIT_CENTER;
+ const ctx=layer.getContext('2d'),{x,y}=ORBIT_CENTER,color=orbitalSpec().color;
  const bg=ctx.createRadialGradient(x,y,0,x,y,630);
  bg.addColorStop(0,'#1b1a3b');bg.addColorStop(.58,'#10142a');bg.addColorStop(1,'#050914');
  ctx.fillStyle=bg;ctx.fillRect(0,0,BOARD_WIDTH,BOARD_HEIGHT);
@@ -1263,45 +1316,58 @@ function makeOrbitalLayer(){
   ctx.fillStyle=size>.89?'#aabdfa88':'#6987bd44';
   ctx.fillRect(px,py,size>.89?2:1,size>.89?2:1);
  }
- ctx.strokeStyle='#7167ab2b';ctx.lineWidth=1;
+ ctx.strokeStyle=color+'2b';ctx.lineWidth=1;
  ctx.beginPath();ctx.moveTo(x,42);ctx.lineTo(x,BOARD_HEIGHT-42);ctx.moveTo(63,y);ctx.lineTo(BOARD_WIDTH-63,y);ctx.stroke();
- for(const [offset,color,width] of [[-25,'#776cc255',1],[0,'#4a4b8c5c',20],[0,'#948df782',2],[25,'#675bb766',1]]){
-  ctx.beginPath();ctx.ellipse(x,y,ORBIT_RX+offset,ORBIT_RY+offset,0,0,TAU);
-  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
- }
- for(let i=0;i<48;i++){
-  const a=i*TAU/48,px=Math.cos(a),py=Math.sin(a);
-  const mark=orbitalPoint(a),long=i%6===0;
-  ctx.strokeStyle=long?'#c5bfff9c':'#7973b76d';ctx.lineWidth=long?1.7:1;
-  ctx.beginPath();ctx.moveTo(mark.x+px*29,mark.y+py*29);
-  ctx.lineTo(mark.x+px*(long?44:34),mark.y+py*(long?44:34));ctx.stroke();
- }
- for(const p of [orbitalPoint(Math.PI),orbitalPoint(Math.PI/2),orbitalPoint(-Math.PI/2)]){
-  ctx.strokeStyle='#b9b1ffb0';ctx.fillStyle='#1f224a';ctx.lineWidth=1.6;
-  ctx.beginPath();ctx.moveTo(p.x,p.y-10);ctx.lineTo(p.x+10,p.y);ctx.lineTo(p.x,p.y+10);ctx.lineTo(p.x-10,p.y);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.lineJoin='round';
+ for(const {loop,lap} of orbitalTracks){
+  ctx.beginPath();ctx.moveTo(loop[0].x,loop[0].y);
+  for(const p of loop.slice(1))ctx.lineTo(p.x,p.y);
+  ctx.strokeStyle=color+'28';ctx.lineWidth=24;ctx.stroke();
+  ctx.strokeStyle='#12172b';ctx.lineWidth=16;ctx.stroke();
+  ctx.strokeStyle=color+'a6';ctx.lineWidth=2;ctx.stroke();
+  const marks=Math.max(8,Math.round(lap/52/4)*4);
+  for(let i=1;i<marks;i++){
+   const distance=i*lap/marks;
+   const p=posAt(distance,loop),a=posAt(distance-3,loop),b=posAt(distance+3,loop);
+   const length=Math.hypot(b.x-a.x,b.y-a.y),nx=(a.y-b.y)/length,ny=(b.x-a.x)/length;
+   const major=i%(marks/4)===0;
+   ctx.strokeStyle=color+(major?'ae':'58');ctx.lineWidth=major?1.6:1;
+   ctx.beginPath();
+   for(const side of [-1,1]){
+    ctx.moveTo(p.x+nx*15*side,p.y+ny*15*side);
+    ctx.lineTo(p.x+nx*(major?25:20)*side,p.y+ny*(major?25:20)*side);
+   }
+   ctx.stroke();
+   if(major){ctx.beginPath();ctx.arc(p.x,p.y,5,0,TAU);ctx.fillStyle=color;ctx.fill();}
+  }
  }
  return layer;
 }
 function paintOrbitalArena(){
  orbitalLayer??=makeOrbitalLayer();
  g.drawImage(orbitalLayer,0,0);
- const {x,y}=ORBIT_CENTER,gate=orbitalTrack.loop[0];
+ const {x,y}=ORBIT_CENTER,coreOpen=orbitalOpenGates.size>0;
  g.save();g.lineWidth=2;g.lineCap='round';
- g.strokeStyle=orbitalGateOpen?'#ffc884c4':'#e0ad6b49';g.setLineDash(orbitalGateOpen?[12,8]:[3,12]);
- g.beginPath();g.moveTo(x+38,y);g.lineTo(gate.x-21,y);g.stroke();g.setLineDash([]);
  for(const radius of [18,31]){
-  g.strokeStyle=orbitalGateOpen?'#ffcd83':'#c39261';g.beginPath();g.arc(x,y,radius,0,TAU);g.stroke();
+  g.strokeStyle=coreOpen?'#ffcd83':'#c39261';g.beginPath();g.arc(x,y,radius,0,TAU);g.stroke();
  }
- g.fillStyle=orbitalGateOpen?'#ffdf95':'#be916b';g.beginPath();g.arc(x,y,7,0,TAU);g.fill();
- for(const sign of [-1,1]){
-  const offset=orbitalGateOpen?23:9;
-  g.strokeStyle=orbitalGateOpen?'#ffe6ad':'#62e3ed';g.lineWidth=3;
-  g.beginPath();g.moveTo(gate.x-17,y+offset*sign);g.lineTo(gate.x,y+sign*(offset+10));g.lineTo(gate.x+17,y+offset*sign);g.stroke();
+ g.fillStyle=coreOpen?'#ffdf95':'#be916b';g.beginPath();g.arc(x,y,7,0,TAU);g.fill();
+ for(const [lane,{loop}] of orbitalTracks.entries()){
+  const gate=loop[0],open=orbitalOpenGates.has(lane);
+  const angle=Math.atan2(gate.y-y,gate.x-x),length=Math.hypot(gate.x-x,gate.y-y);
+  g.save();g.translate(x,y);g.rotate(angle);
+  g.strokeStyle=open?'#ffc884c4':'#e0ad6b49';g.lineWidth=2;g.setLineDash(open?[8,6]:[3,8]);
+  g.beginPath();g.moveTo(34,0);g.lineTo(length-17,0);g.stroke();g.setLineDash([]);
+  const offset=open?20:8;
+  g.strokeStyle=open?'#ffe6ad':'#62e3ed';g.lineWidth=3;
+  for(const side of [-1,1]){
+   g.beginPath();g.moveTo(length-13,offset*side);g.lineTo(length,side*(offset+7));g.lineTo(length+13,offset*side);g.stroke();
+  }
+  g.restore();
  }
- const {lap,loop}=orbitalTrack;
- const active=monsters.filter(m=>m.hp>0&&m.progress<lap*2).slice(0,18);
+ const active=monsters.filter(m=>m.hp>0&&m.progress<m.route?.exitAt).slice(0,28);
  for(const m of active){
-  const end=m.progress%lap;
+  const {lap,loop}=orbitalTracks[m.route.lane],end=m.progress%lap;
   g.strokeStyle=m.asteroid?'#f0a36d62':'#85e8ff55';g.lineWidth=m.asteroid?4:3;
   g.beginPath();
   for(let step=0;step<=5;step++){
@@ -1312,35 +1378,48 @@ function paintOrbitalArena(){
  }
  g.restore();
 }
-function orbitalBest(){
+
+const orbitalSessionBest=new Map();
+function orbitalBest(stage=orbitalStage){
+ const cfg=ORBITAL_STAGES[stage-1],session=orbitalSessionBest.get(stage)??null;
+ if(!cfg)return null;
  try{
-  const result=JSON.parse(localStorage.getItem(ORBITAL_RECORD)||'null');
-  return result&&Number.isInteger(result.lives)&&result.lives>=1&&result.lives<=20&&
-   Number.isInteger(result.rocks)&&result.rocks>=0&&result.rocks<=ORBITAL_ROCKS?result:null;
- }catch(e){return null}
+  const result=JSON.parse(localStorage.getItem('arc_orbital_v1_'+stage)||'null');
+  if(result&&Number.isInteger(result.lives)&&result.lives>=1&&result.lives<=20&&
+   Number.isInteger(result.rocks)&&result.rocks>=0&&result.rocks<=cfg.rocks&&
+   (!session||result.lives>session.lives||result.lives===session.lives&&result.rocks>=session.rocks))return result;
+ }catch(e){}
+ return session;
 }
-function startOrbital(){
- closeCampaignMap();playMode='orbital';clearEnd();build();$('arc60Close')?.click();
+function canPlayOrbital(stage){
+ return Number.isInteger(stage)&&stage>=1&&stage<=ORBITAL_STAGES.length&&(stage===1||!!orbitalBest(stage-1));
+}
+function startOrbital(stage=orbitalStage){
+ if(!canPlayOrbital(stage))return false;
+ closeCampaignMap();orbitalStage=stage;playMode='orbital';clearEnd();build();$('arc60Close')?.click();
  const menu=$('arc917Settings');if(menu)menu.open=false;
  return true;
 }
 function finishOrbital(won){
- const best=orbitalBest();let saved=false;
+ const best=orbitalBest();let improved=false;
  if(won&&(!best||lives>best.lives||lives===best.lives&&orbitalRocksDestroyed>best.rocks)){
-  try{localStorage.setItem(ORBITAL_RECORD,JSON.stringify({lives,rocks:orbitalRocksDestroyed}));saved=true}catch(e){}
+  const result={lives,rocks:orbitalRocksDestroyed};
+  orbitalSessionBest.set(orbitalStage,result);improved=true;
+  try{localStorage.setItem('arc_orbital_v1_'+orbitalStage,JSON.stringify(result))}catch(e){}
  }
  window.arcAudio?.mode(won?'victory':'defeat');
  $('endScreen').classList.add('show');
- $('endTitle').textContent=won?'RING SECURED':'CORE DESTROYED';
- $('endDescription').textContent='Orbital Siege · Stage 01 · The Ring';
+ $('endTitle').textContent=won?(orbitalStage===1?'RING SECURED':'ORBIT SECURED'):'CORE DESTROYED';
+ $('endDescription').textContent='Orbital Siege · Stage '+String(orbitalStage).padStart(2,'0')+' · '+orbitalSpec().name;
  const summary=$('endSummary');summary.replaceChildren();
  for(const [label,value] of [['Wave reached',Math.min(waveNumber,CAMPAIGN_WAVES)+' / '+CAMPAIGN_WAVES],['Enemies eliminated',kills],['Asteroids destroyed',orbitalRocksDestroyed],['Core integrity',lives+' / '+CORE_LIVES]]){
   const item=document.createElement('div'),term=document.createElement('dt'),data=document.createElement('dd');
   term.textContent=label;data.textContent=String(value);item.append(term,data);summary.append(item);
  }
- $('endRecord').hidden=!saved;$('endRecord').textContent='✦ NEW ORBITAL RECORD';
- $('endTip').textContent=won?'The core held through four orbital waves.':'An E-Link across the ring can hit asteroids and enemies together.';
- $('endRestart').textContent='↺ Retry stage';$('endNew').textContent='Orbital Siege map';
+ const next=won&&canPlayOrbital(orbitalStage+1);
+ $('endRecord').hidden=!improved;$('endRecord').textContent='✦ NEW ORBITAL RECORD';
+ $('endTip').textContent=next?'Next stage unlocked.':won?'Orbital Siege complete.':'An E-Link across an orbit can hit asteroids and enemies together.';
+ $('endRestart').textContent='↺ Retry stage';$('endNew').textContent=next?'Next stage':'Orbital Siege map';
  requestAnimationFrame(()=>$('endRestart').focus({preventScroll:true}));
 }
 function openOrbitalPicker(){
@@ -1348,19 +1427,29 @@ function openOrbitalPicker(){
  map.dataset.campaign='orbital';$('campaignOverview').hidden=true;$('campaignBack').hidden=false;$('campaignStageProgress').hidden=true;
  for(const id of ['campaignStages1','campaignStages2','meteorStages','freeMaps'])$(id).hidden=true;
  $('campaignMapTitle').textContent='Orbital Siege';
- $('campaignPickerIntro').textContent='Enemies orbit twice before peeling off toward the core. Asteroids shield the convoy and break away after their second lap.';
- const best=orbitalBest();
- $('orbitalRecord').textContent=best?'✓ Best core '+best.lives+'/20 · '+best.rocks+' asteroids destroyed':ORBITAL_BUDGET+' energy · 20 core';
+ $('campaignPickerIntro').textContent='Each enemy orbits twice before heading for the core. Asteroids shield the convoy and break away after their second lap.';
+ for(const [index,cfg] of ORBITAL_STAGES.entries()){
+  const stage=index+1,best=orbitalBest(stage),available=canPlayOrbital(stage);
+  $('orbitalPlay'+stage).disabled=!available;
+  $('orbitalStage'+stage).classList.toggle('available',available);
+  $('orbitalStage'+stage).classList.toggle('planned',!available);
+  $('orbitalRecord'+stage).textContent=best?'✓ Best core '+best.lives+'/20 · '+best.rocks+' asteroids destroyed':
+   available?cfg.budget+' energy · 20 core':'🔒 Complete Stage '+String(stage-1).padStart(2,'0');
+ }
  section.hidden=false;map.querySelector('.campaign-map-panel').scrollTop=0;
- requestAnimationFrame(()=>$('orbitalPlay').focus({preventScroll:true}));
+ requestAnimationFrame(()=>visibleCampaignButtons(section)[0]?.focus({preventScroll:true}));
 }
 function mountOrbitalPicker(panel,overview,classic){
  const card=document.createElement('button');card.type='button';card.id='campaignChoose4';card.className='campaign-choice orbital-choice';
- card.innerHTML='<span class="campaign-emblem" aria-hidden="true">04</span><span class="campaign-choice-copy"><span class="campaign-kicker">CAMPAIGN 04 · STAGE 01</span><strong class="campaign-choice-title">Orbital Siege</strong><span class="campaign-description">Twin laps · Asteroid cover</span><span class="campaign-choice-next" id="orbitalOverviewStats"></span></span><span class="campaign-chevron" aria-hidden="true">›</span>';
+ card.innerHTML='<span class="campaign-emblem" aria-hidden="true">04</span><span class="campaign-choice-copy"><span class="campaign-kicker">CAMPAIGN 04 · 5 STAGES</span><strong class="campaign-choice-title">Orbital Siege</strong><span class="campaign-description">Twin laps · Asteroid cover</span><span class="campaign-choice-next" id="orbitalOverviewStats"></span></span><span class="campaign-chevron" aria-hidden="true">›</span>';
  card.onclick=openOrbitalPicker;overview.insertBefore(card,$('freeChoose'));
  const section=document.createElement('section');section.id='orbitalStages';section.hidden=true;section.className='campaign-route';
- section.innerHTML='<article class="campaign-stage available"><span class="campaign-stage-number">01</span><div><strong>The Ring</strong><small>'+ORBITAL_WAVES.length+' waves · '+ORBITAL_ROCKS+' asteroids</small><p id="orbitalRecord"></p></div><button id="orbitalPlay" type="button">Play Stage 01</button></article>';
- panel.insertBefore(section,classic);$('orbitalPlay').onclick=startOrbital;
+ section.innerHTML=ORBITAL_STAGES.map((cfg,index)=>{
+  const stage=index+1,id=String(stage).padStart(2,'0');
+  return '<article class="campaign-stage" id="orbitalStage'+stage+'"><span class="campaign-stage-number">'+id+'</span><div><strong>'+cfg.name+'</strong><small>'+cfg.pattern+' · '+cfg.waves.length+' waves · '+cfg.rocks+' asteroids</small><p id="orbitalRecord'+stage+'"></p></div><button id="orbitalPlay'+stage+'" type="button">Play Stage '+id+'</button></article>';
+ }).join('');
+ panel.insertBefore(section,classic);
+ for(let stage=1;stage<=ORBITAL_STAGES.length;stage++)$('orbitalPlay'+stage).onclick=()=>startOrbital(stage);
 }
 
 const STAGE_ONE_WAVES=[
@@ -2015,8 +2104,9 @@ const pt=(x,y)=>({x,y});
 let autoWaveCountdown=-1,autoWaveLastShown=-1,firstWaveStarted=false;const AUTO_WAVE_SECONDS=4;let boostPads=[];let jumpPairs=[];let confluenceRoutes=[];let proceduralVariant=1;const TRACE_STEP=12,TRACE_REQUIRED=5;let traceVisits=[];
 const SCOUT_SPEED=.35, SCOUT_INTRO_DURATION=1500;
 let scoutActive=false,scoutProgress=0,scoutIntroProgress=0;
-const BOOST_DURATION=1.8,BOOST_MULT=2.5;function build(){terrainClock=0;fissionSpawned=0;CAMPAIGN_WAVES=isOrbital()?ORBITAL_WAVES.length:isMeteorRain()?meteorSpec().waves.length:isFreePlay()?1:isStageCampaign()?campaignWaveSpecs().length:20;scoutActive=false;scoutProgress=scoutIntroProgress=0;document.body.dataset.gameMode=playMode;
+const BOOST_DURATION=1.8,BOOST_MULT=2.5;function build(){terrainClock=0;fissionSpawned=0;CAMPAIGN_WAVES=isOrbital()?orbitalSpec().waves.length:isMeteorRain()?meteorSpec().waves.length:isFreePlay()?1:isStageCampaign()?campaignWaveSpecs().length:20;scoutActive=false;scoutProgress=scoutIntroProgress=0;document.body.dataset.gameMode=playMode;
  document.body.dataset.meteorLimit=isMeteorRain()?String(meteorSpec().limit):'';
+ document.body.dataset.orbitalStage=isOrbital()?String(orbitalStage).padStart(2,'0'):'';
  document.body.dataset.meteorStage=isMeteorRain()?String(meteorStage).padStart(2,'0'):'';const arenaTheme=isStageCampaign()&&activeStage()>=6?'rupture':'contact';document.body.dataset.arenaTheme=arenaTheme;window.arcSetArenaTheme?.(arenaTheme);document.body.dataset.freeMap=isFreePlay()?String(freeMapNumber):'';document.body.dataset.campaignStage=String(activeStage()).padStart(2,'0');document.body.classList.toggle('stage-campaign',isStageCampaign());resetTitanEncounter();geminiTwins=[];magneticPairs=[];pusherShots=[];eLinkPending=null;window.arcAudio?.pause(false);window.arcAudio?.mode('ambient');autoWaveCountdown=-1;autoWaveLastShown=-1;firstWaveStarted=false;waveIntroStart=0;revealSweepStart=0;document.getElementById('pathRevealBanner')?.classList.remove('active');boostPads=[];traceVisits=[];level=+$('level').value;seed=+$('seed').value||1;let r=rng(seed),lanes=level+1,rows=lanes===2?[2,6]:lanes===3?[1,4,7]:[1,3,5,7];let left=1+Math.floor(r()*2),right=14-Math.floor(r()*2);path=[];let direction=r()<.5?1:-1;
 for(let i=0;i<rows.length;i++){let y=rows[i],start=direction===1?left:right,end=direction===1?right:left;if(i===0){for(let x=start;;x+=direction){path.push({x,y});if(x===end)break;}}else{let old=rows[i-1];for(let yy=old+1;yy<y;yy++)path.push({x:start,y:yy});for(let x=start;;x+=direction){path.push({x,y});if(x===end)break;}}direction*=-1;}
 occupied=new Set(path.map(p=>key(p.x,p.y)));turns=[];way=[];
@@ -2139,12 +2229,12 @@ for(let si=0;si<routeSegments.length;si++){
  }
 }
 way=isStageCampaign()?[buildStageOneRoute,buildStageTwoRoute,buildStageThreeRoute,buildStageFourRoute,buildStageFiveRoute,buildStageSixRoute,buildStageSevenRoute,buildStageEightRoute,buildStageNineRoute,buildStageTenRoute][activeStage()-1]():rebuilt;if(isStageCampaign()||isFreePlay()){const scenic=isFreePlay()?buildExoticRoute(freeMapNumber):buildScenicCampaign(activeStage());way=scenic.way;jumpPairs=scenic.jumps;confluenceRoutes=scenic.routes||[];proceduralVariant=isFreePlay()?freeMapNumber:activeStage()}
-orbitalTrack=isOrbital()?buildOrbitalTrack():null;
-orbitalGateOpen=false;orbitalRocksDestroyed=0;
-if(orbitalTrack){way=orbitalTrack.attack.way;jumpPairs=[];}
+orbitalTracks=isOrbital()?orbitalSpec().lanes.map(buildOrbitalTrack):[];
+orbitalLayer=null;orbitalOpenGates.clear();orbitalRocksDestroyed=0;
+if(orbitalTracks.length){way=orbitalTracks[0].attack.way;jumpPairs=[];}
 // Reserve the physical route and portal mouths. Discontinuities have no collision segment.
 occupied=new Set();
-for(const routePoints of confluenceRoutes.length?confluenceRoutes.map(route=>route.way):[way]){
+for(const routePoints of orbitalTracks.length?orbitalTracks.map(track=>track.attack.way):confluenceRoutes.length?confluenceRoutes.map(route=>route.way):[way]){
  for(let i=0;i<routePoints.length;i++){
   const b=routePoints[i],previous=routePoints[i-1],a=previous&&b.dist-previous.dist>=.05?previous:b;
   const x0=Math.floor((Math.min(a.x,b.x)-OX)/C)-1,x1=Math.floor((Math.max(a.x,b.x)-OX)/C)+1;
@@ -2169,7 +2259,7 @@ if(isMeteorRain()){
 turns=[];
 // Do not place roofs or tunnels: all ordinary enemies remain targetable.
 tunnels=new Set();let candidates=[];for(let i=1;i<path.length-1;i++){let a=path[i-1],b=path[i],c=path[i+1];if((a.y===b.y&&b.y===c.y)||(a.x===b.x&&b.x===c.x))candidates.push(i)}for(let j=candidates.length-1;j>0;j--){let k=Math.floor(r()*(j+1));[candidates[j],candidates[k]]=[candidates[k],candidates[j]]}// No tunnels in the new stage.
-lastTechPercent=0;traceVisits=new Uint16Array(Math.max(1,Math.ceil((way.at(-1)?.dist||0)/TRACE_STEP)));monsters=[];shots=[];boomShots=[];particles=[];towers=[];energy=isOrbital()?ORBITAL_BUDGET:isMeteorRain()?meteorSpec().budget:isFreePlay()?freeMap().budget:isStageCampaign()?campaignStageBudget():340;kills=0;waveNumber=1;lives=isMeteorRain()?meteorSpec().limit+1:CORE_LIVES;waveSpawned=0;waveTotal=0;escaped=0;waveStartKills=0;waveStartEscaped=0;waveStartDiscovery=0;lastWaveReport="";$('waveReport').textContent="📊 Report: start a wave to see enemies eliminated and escaped.";playing=false;paused=false;spawn=0;elapsed=0;selected=null;selectedRangeSince=0;placing=false;placementHover=null;boomHover=null;showPlacementHeatmap=false;$('heatmap').textContent='🗺️ Analyze placements';$('placementReport').textContent='📍 Analysis off: enable the placement map to compare tower coverage.';$('strategyReport').textContent='🔬 Select a free cell to compare its coverage with your existing towers.';$('pause').textContent='⏸ Pause';modeButtons();refreshPlacementScores();// Place two oriented BOOST pads far enough apart along the travelled distance.
+lastTechPercent=0;traceVisits=new Uint16Array(Math.max(1,Math.ceil((way.at(-1)?.dist||0)/TRACE_STEP)));monsters=[];shots=[];boomShots=[];particles=[];towers=[];energy=isOrbital()?orbitalSpec().budget:isMeteorRain()?meteorSpec().budget:isFreePlay()?freeMap().budget:isStageCampaign()?campaignStageBudget():340;kills=0;waveNumber=1;lives=isMeteorRain()?meteorSpec().limit+1:CORE_LIVES;waveSpawned=0;waveTotal=0;escaped=0;waveStartKills=0;waveStartEscaped=0;waveStartDiscovery=0;lastWaveReport="";$('waveReport').textContent="📊 Report: start a wave to see enemies eliminated and escaped.";playing=false;paused=false;spawn=0;elapsed=0;selected=null;selectedRangeSince=0;placing=false;placementHover=null;boomHover=null;showPlacementHeatmap=false;$('heatmap').textContent='🗺️ Analyze placements';$('placementReport').textContent='📍 Analysis off: enable the placement map to compare tower coverage.';$('strategyReport').textContent='🔬 Select a free cell to compare its coverage with your existing towers.';$('pause').textContent='⏸ Pause';modeButtons();refreshPlacementScores();// Place two oriented BOOST pads far enough apart along the travelled distance.
  const total=way.length?way[way.length-1].dist:0;
  // Keep boost effects separated by at least the distance travelled at
  // boosted speed during their 1.8 s lifetime (conservative speed budget).
@@ -2252,7 +2342,7 @@ function updateDiscovery(){
  if(label&&label.textContent!==percent+' %')label.textContent=percent+' %';
  if(bar&&bar.style.width!==percent+'%')bar.style.width=percent+'%';
  const next=document.getElementById('discoveryNext');
- if(next){const exact=discoveredPercent();const goal=[25,50,75].find(v=>exact<v);next.textContent=isOrbital()?(orbitalGateOpen?'◈ CORE GATE OPEN':'◈ TWO LAPS · CORE GATE CLOSED'):isMeteorRain()?'▲ METEOR STORM · Build on the islands':isFreePlay()?'∞ FREE PLAY · All towers unlocked':isStageCampaign()?nextCampaignTechnology():goal===25?'⚡ E-Link + Freezer · 25 %':goal===50?'∞ Magnetar · 50 %':goal===75?'❖ Boomerang · 75 %':'✓ All towers unlocked';}
+ if(next){const exact=discoveredPercent();const goal=[25,50,75].find(v=>exact<v);next.textContent=isOrbital()?(orbitalOpenGates.size?(orbitalTracks.length===1?'◈ CORE GATE OPEN':'◈ GATES OPEN '+orbitalOpenGates.size+'/'+orbitalTracks.length):'◈ TWO LAPS · CORE GATE CLOSED'):isMeteorRain()?'▲ METEOR STORM · Build on the islands':isFreePlay()?'∞ FREE PLAY · All towers unlocked':isStageCampaign()?nextCampaignTechnology():goal===25?'⚡ E-Link + Freezer · 25 %':goal===50?'∞ Magnetar · 50 %':goal===75?'❖ Boomerang · 75 %':'✓ All towers unlocked';}
  refreshTechnologies();
 }
 function resolveEscapes(){
@@ -2520,9 +2610,9 @@ function analysisRange(type,lv){return specList(type)[lv].range*C}
 function visiblePathSamples(){
  if(isMeteorRain())return meteorPreview.flatMap(track=>track.filter((p,i)=>i%3===0&&p.x>=0&&p.x<=BOARD_WIDTH));
  const step=Math.max(5,C*.13),samples=[];
- const paths=confluenceRoutes.length?confluenceRoutes.map(route=>route.way):[way];
+ const paths=orbitalTracks.length?orbitalTracks.map(track=>track.attack.way):confluenceRoutes.length?confluenceRoutes.map(route=>route.way):[way];
  for(const [index,points] of paths.entries()){
-  const end=index?confluenceRoutes[index].mergeDistance:points.at(-1)?.dist;
+  const end=index&&confluenceRoutes.length?confluenceRoutes[index].mergeDistance:points.at(-1)?.dist;
   for(let d=0;d<=end;d+=step){const p=posAt(d,points);if(!underTunnel(p))samples.push(p)}
  }
  return samples;
@@ -4149,7 +4239,7 @@ function campaignOverviewData(id){
 }
 function refreshCampaignOverview(){
  const orbital=$('orbitalOverviewStats');
- if(orbital){const best=orbitalBest();orbital.textContent=best?'The Ring secured · '+best.lives+'/20 core':'The Ring · Stage 01';}
+ if(orbital)orbital.textContent=ORBITAL_STAGES.filter((_,index)=>orbitalBest(index+1)).length+' / '+ORBITAL_STAGES.length+' stages secured';
  const meteor=$('meteorOverviewStats');
  if(meteor)meteor.textContent=METEOR_STAGES.filter((_,i)=>meteorRecord(i+1)).length+' / 5 stages survived';
  for(const id of [1,2]){
@@ -4446,7 +4536,7 @@ function renderWaveCountdown(){
 }
 function launchWave(isAuto=false){if(window.arcAppUpdating)return;const orbital=typeof playMode!=='undefined'&&playMode==='orbital',meteor=typeof playMode!=='undefined'&&isMeteorRain();fissionSpawned=0;eLinkPending=null;placing=false;modeButtons();if(playing||lives<=0||waveNumber>CAMPAIGN_WAVES||(!isAuto&&firstWaveStarted))return;firstWaveStarted=true;autoWaveCountdown=-1;renderWaveCountdown();resetTitanEncounter();titanEncounter=!meteor&&!orbital&&!isFreePlay()&&(!isStageCampaign()||isCampaignFinale())&&waveNumber===CAMPAIGN_WAVES?'pending':'idle';waveStartKills=kills;waveStartEscaped=escaped;waveStartDiscovery=discoveredPercent();waveAsteroids=orbital?orbitalAsteroids(waveNumber):isFreePlay()?freeAsteroidSchedule(freeMap()):(isStageCampaign()?campaignWaveSpecs()[waveNumber-1].asteroids:null)||[];
  asteroidSpawned=0;
- if(orbital)orbitalGateOpen=false;
+ if(orbital)orbitalOpenGates.clear();
  $('waveReport').textContent=waveAsteroids.length?'⚠ ASTEROID COVER · Rocks attract direct fire. E-Link and Boomerang can still reach the formation.':`📊 Wave ${waveNumber} in progress: results at the end of the wave.`;monsters=[];shots=[];boomShots=[];pusherShots=[];elapsed=0;spawn=0;waveSpawned=0;waveFinished=false;waveTotal=orbital?waveComposition(waveNumber).total:meteor?meteorSpec().waves[waveNumber-1]:isFreePlay()?freeMap().count:isStageCampaign()?waveComposition(waveNumber).total:waveNumber===1?12:waveNumber===2?16:waveNumber===3?22:waveNumber===4?15:waveNumber===5?16:waveComposition(waveNumber).total;waveDelay=orbital?orbitalWave(waveNumber).gap:meteor?Math.max(.28,meteorSpec().gap-(waveNumber-1)*.035):isFreePlay()?freeMap().gap:isStageCampaign()?campaignWaveSpecs()[waveNumber-1].gap:waveNumber===1?.85:waveNumber===2?.85:waveNumber===3?.9:waveNumber===4?1.05:waveNumber===5?1.05:waveNumber===10?.95:Math.max(1.0,1.13-(waveNumber-5)*.007);playing=true;paused=false;window.arcAudio?.mode('stage');
  const showReveal=waveNumber===1&&!meteor&&!orbital&&!(isFreePlay()&&freeMap().lanes);
  waveIntroStart=showReveal?performance.now():0;revealSweepStart=0;if(showReveal)scoutActive=true;
@@ -4527,7 +4617,9 @@ for(let m of monsters){
  const cadence92=isFreePlay()?1:m.type===0?1+0.035*Math.sin(m.behaviorClock92*2.4+m.id*.7):m.type===1?1+0.055*Math.sin(m.behaviorClock92*3.1+m.id*.43):1+0.018*Math.sin(m.behaviorClock92*1.5+m.id);
  const pushed=advancePusherMotion(m,dt);
  let movementDt=m.spawnAge===undefined?dt:Math.min(dt,m.spawnAge);delete m.spawnAge;
- const baseSpeed=C*(m.moveSpeed??1.55)*cadence92*familySpeed(m);
+ // The central approach gives the player a last firing window after two laps.
+ const coreApproach=isOrbital()&&orbitalStage>1&&m.progress>=m.route.exitAt?.68:1;
+ const baseSpeed=C*(m.moveSpeed??1.55)*cadence92*familySpeed(m)*coreApproach;
  if(m.routeLinkTransit){
   movementDt=advanceRouteLinkTransit(m,movementDt,baseSpeed);
   m.eLinkActiveDt=movementDt;
@@ -4547,8 +4639,10 @@ for(let m of monsters){
  }
  for(const pair of m.route?.jumps??jumpPairs){if(oldProgress<pair.at&&m.progress>=pair.at)window.arcAudio?.effect(pair.kind==='wormhole'?'wormhole':'warp')}
 const spinRhythm92=m.type===0?1+0.13*Math.sin(m.behaviorClock92*2+m.id):m.type===1?1+0.23*Math.sin(m.behaviorClock92*3.5+m.id*.6):1+0.07*Math.sin(m.behaviorClock92*1.4+m.id);m.spin+=dt*(m.spinSpeed??1.4)*spinRhythm92;}// Exit crossings are final: remove them before towers can shoot or capture them.
-if(isOrbital()&&!orbitalGateOpen&&monsters.some(m=>!m.asteroid&&m.hp>0&&m.progress>=orbitalTrack.lap*2)){
- orbitalGateOpen=true;window.arcAudio?.effect('warp');
+if(isOrbital()&&orbitalOpenGates.size<orbitalTracks.length){
+ const before=orbitalOpenGates.size;
+ for(const m of monsters)if(!m.asteroid&&m.hp>0&&m.progress>=m.route.exitAt)orbitalOpenGates.add(m.route.lane);
+ if(orbitalOpenGates.size>before)window.arcAudio?.effect('warp');
 }
 advanceScout(dt);
 advanceMaw(dt);
@@ -4631,7 +4725,7 @@ s.life=0;break;
 }}
 
 shots=shots.filter(s=>s.life>0);particles.forEach(p=>p.life-=dt);particles=particles.filter(p=>p.life>0);
-updateGeminiEncounter();for(const m of monsters){if(m.boss&&m.hp>0)updateTitanPhase(m);if(m.stageBoss==='nexus')updateNexusPhase(m);if(m.stageBoss==='anvil')updateAnvilPhase(m);if(m.stageBoss==='prism')updatePrismPhase(m);}let dead=monsters.filter(m=>m.hp<=0);const fallenEnemies=dead.filter(m=>!m.asteroid||m.meteor);const offspring=fallenEnemies.flatMap(fissionChildren);fissionSpawned+=offspring.length;if(dead.length){for(const m of dead){if(m.asteroid){shatterAsteroid(m,monsterPosition(m));if(m.orbital){orbitalRocksDestroyed++;energy+=8;}continue}if(m.segments){shatterMillipede(m);continue}if(m.boss)finishTitan(m);const c=monsterPosition(m);spawnVfx91(c.x,c.y,'vfx91death',hasBodyArmor(m)?familyOf(m).color:null,m.type)}kills+=fallenEnemies.length;energy+=fallenEnemies.reduce((sum,m)=>sum+(m.reward??12),0);update()}monsters=monsters.filter(m=>m.hp>0).concat(offspring);if(waveSpawned>=waveTotal&&(!isOrbital()||asteroidSpawned>=waveAsteroids.length)&&!monsters.some(m=>!m.asteroid||m.meteor||m.orbital)&&!titanBlocksCompletion()&&!particles.some(p=>p.effect==='vfx91death'&&p.color)){playing=false;monsters=[];waveFinished=true;lastWaveReport=`📊 Wave ${waveNumber} (${waveTheme(waveNumber)}) : ${kills-waveStartKills} eliminated · ${waveTotal} arrivals${fissionSpawned?' + '+fissionSpawned+' offspring':''} · ${escaped-waveStartEscaped} escaped · ${lives} lives remaining · Exploration ${Math.round(discoveredPercent())} % (+${Math.max(0,Math.round(discoveredPercent()-waveStartDiscovery))} pts) · ${energy} ⚡ available.`;$('waveReport').textContent=lastWaveReport;if(lives>0){if(isStageCampaign())unlockCampaignTechnologies(waveNumber);if(waveNumber>=CAMPAIGN_WAVES){endCampaign(true);waveNumber++}else{energy+=Math.max(25,Math.round(20+waveNumber*4));waveNumber++;autoWaveCountdown=AUTO_WAVE_SECONDS;autoWaveLastShown=-1;placing=false;placementHover=null;boomHover=null;modeButtons();renderWaveCountdown()}}update()}if(lives<=0){playing=false;endCampaign(false);$('waveReport').textContent=`💔 Core destroyed during wave ${waveNumber} : ${kills-waveStartKills} eliminated, ${escaped-waveStartEscaped} escaped.`;update()}}draw();if(!window.__arcLabManual)requestAnimationFrame(animate)}
+updateGeminiEncounter();for(const m of monsters){if(m.boss&&m.hp>0)updateTitanPhase(m);if(m.stageBoss==='nexus')updateNexusPhase(m);if(m.stageBoss==='anvil')updateAnvilPhase(m);if(m.stageBoss==='prism')updatePrismPhase(m);}let dead=monsters.filter(m=>m.hp<=0);const fallenEnemies=dead.filter(m=>!m.asteroid||m.meteor);const offspring=fallenEnemies.flatMap(fissionChildren);fissionSpawned+=offspring.length;if(dead.length){for(const m of dead){if(m.asteroid){shatterAsteroid(m,monsterPosition(m));if(m.orbital){orbitalRocksDestroyed++;energy+=orbitalStage===1?8:11;}continue}if(m.segments){shatterMillipede(m);continue}if(m.boss)finishTitan(m);const c=monsterPosition(m);spawnVfx91(c.x,c.y,'vfx91death',hasBodyArmor(m)?familyOf(m).color:null,m.type)}kills+=fallenEnemies.length;energy+=fallenEnemies.reduce((sum,m)=>sum+(m.reward??12),0);update()}monsters=monsters.filter(m=>m.hp>0).concat(offspring);if(waveSpawned>=waveTotal&&(!isOrbital()||asteroidSpawned>=waveAsteroids.length)&&!monsters.some(m=>!m.asteroid||m.meteor||m.orbital)&&!titanBlocksCompletion()&&!particles.some(p=>p.effect==='vfx91death'&&p.color)){playing=false;monsters=[];waveFinished=true;lastWaveReport=`📊 Wave ${waveNumber} (${waveTheme(waveNumber)}) : ${kills-waveStartKills} eliminated · ${waveTotal} arrivals${fissionSpawned?' + '+fissionSpawned+' offspring':''} · ${escaped-waveStartEscaped} escaped · ${lives} lives remaining · Exploration ${Math.round(discoveredPercent())} % (+${Math.max(0,Math.round(discoveredPercent()-waveStartDiscovery))} pts) · ${energy} ⚡ available.`;$('waveReport').textContent=lastWaveReport;if(lives>0){if(isStageCampaign())unlockCampaignTechnologies(waveNumber);if(waveNumber>=CAMPAIGN_WAVES){endCampaign(true);waveNumber++}else{energy+=Math.max(25,Math.round(20+waveNumber*4));waveNumber++;autoWaveCountdown=AUTO_WAVE_SECONDS;autoWaveLastShown=-1;placing=false;placementHover=null;boomHover=null;modeButtons();renderWaveCountdown()}}update()}if(lives<=0){playing=false;endCampaign(false);$('waveReport').textContent=`💔 Core destroyed during wave ${waveNumber} : ${kills-waveStartKills} eliminated, ${escaped-waveStartEscaped} escaped.`;update()}}draw();if(!window.__arcLabManual)requestAnimationFrame(animate)}
 window.arcAppState=()=>({busy:(!firstWaveStarted&&towers.length>0)||(firstWaveStarted&&lives>0&&waveNumber<=CAMPAIGN_WAVES),paused,mode:playMode});
 window.arcAppPrepareUpdate=()=>{if(window.arcAppState().busy)return false;window.arcAppUpdating=true;return true};
 window.arcAppCancelUpdate=()=>{window.arcAppUpdating=false};
@@ -4668,7 +4762,10 @@ $('endRestart').addEventListener('click',()=>{
   $('waveReport').textContent='📊 New game on the same map: towers, energy, score, lives and waves reset.';
 });
 $('endNew').addEventListener('click',()=>{
-  if(isOrbital()){clearEnd();openCampaignMap();openOrbitalPicker();return}
+  if(isOrbital()){
+   if(lives>0&&waveNumber>CAMPAIGN_WAVES&&startOrbital(orbitalStage+1))return;
+   clearEnd();openCampaignMap();openOrbitalPicker();return;
+  }
   if(isMeteorRain()){
    if(lives>0&&waveNumber>CAMPAIGN_WAVES&&startMeteorStage(meteorStage+1))return;
    clearEnd();openCampaignMap();openMeteorPicker();return;
@@ -5179,7 +5276,7 @@ main>.key,main>#arc10Stats{display:none!important}
 (()=>{
  const hud=document.querySelector('main>.campaign-hud');if(!hud)return;
  const top=document.createElement('div');top.className='arc76-wave-top';
- const name=document.createElement('div');name.className='arc76-wave-name';name.textContent=document.body.dataset.gameMode==='orbital'?'ORBITAL 01':document.body.dataset.gameMode==='meteor'?'METEOR '+document.body.dataset.meteorStage:document.body.dataset.gameMode==='campaign'?'STAGE '+(document.body.dataset.campaignStage||'01'):document.body.dataset.gameMode==='free'?'FREE PLAY '+(document.body.dataset.freeMap||'1').padStart(2,'0'):'CHALLENGE';
+ const name=document.createElement('div');name.className='arc76-wave-name';name.textContent=document.body.dataset.gameMode==='orbital'?'ORBITAL '+document.body.dataset.orbitalStage:document.body.dataset.gameMode==='meteor'?'METEOR '+document.body.dataset.meteorStage:document.body.dataset.gameMode==='campaign'?'STAGE '+(document.body.dataset.campaignStage||'01'):document.body.dataset.gameMode==='free'?'FREE PLAY '+(document.body.dataset.freeMap||'1').padStart(2,'0'):'CHALLENGE';
  const detail=document.createElement('div');detail.className='arc76-wave-detail';detail.textContent='NEXT WAVE';
  top.append(name,detail);
  const description=document.createElement('div');description.className='arc76-wave-description';
@@ -5191,7 +5288,7 @@ main>.key,main>#arc10Stats{display:none!important}
  function refresh(){
   const waveText=campaignStage?.textContent||'Wave 1 / 20';
   const nums=waveText.match(/(\d+)\s*\/\s*(\d+)/);const w=nums?nums[1]:'1',total=nums?nums[2]:'20';
-  name.textContent=document.body.dataset.gameMode==='orbital'?'ORBITAL 01':document.body.dataset.gameMode==='meteor'?'METEOR '+document.body.dataset.meteorStage:document.body.dataset.gameMode==='campaign'?'STAGE '+(document.body.dataset.campaignStage||'01'):document.body.dataset.gameMode==='free'?'FREE PLAY '+(document.body.dataset.freeMap||'1').padStart(2,'0'):'CHALLENGE';
+  name.textContent=document.body.dataset.gameMode==='orbital'?'ORBITAL '+document.body.dataset.orbitalStage:document.body.dataset.gameMode==='meteor'?'METEOR '+document.body.dataset.meteorStage:document.body.dataset.gameMode==='campaign'?'STAGE '+(document.body.dataset.campaignStage||'01'):document.body.dataset.gameMode==='free'?'FREE PLAY '+(document.body.dataset.freeMap||'1').padStart(2,'0'):'CHALLENGE';
   name.title=`${name.textContent} · Wave ${String(w).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
   const countdown=document.getElementById('waveCountdownBanner');const inProgress=(document.getElementById('wave')?.textContent||'').includes('Wave');
   detail.textContent=document.body.dataset.gameMode==='free'?'CONTINUOUS STREAM':inProgress?'IN PROGRESS':countdown?.classList.contains('visible')?'STARTING SOON':'NEXT WAVE';

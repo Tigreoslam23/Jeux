@@ -12,7 +12,11 @@ test('Orbital records round-trip and compare core integrity before destroyed roc
  assert.deepEqual(backup.arc_orbital_v1_1,{lives:19,rocks:36});
  assert.equal(progress.merge(backup,{arc_orbital_v1_1:{lives:15,rocks:47}}).arc_orbital_v1_1.lives,19);
  assert.equal(progress.merge(backup,{arc_orbital_v1_1:{lives:19,rocks:41}}).arc_orbital_v1_1.rocks,41);
+ const crown={arc_orbital_v1_5:{lives:20,rocks:301}};
+ assert.deepEqual(progress.parse(envelope(crown)),crown);
+ assert.equal(progress.merge(backup,crown).arc_orbital_v1_1.rocks,36);
  assert.throws(()=>progress.parse(envelope({arc_orbital_v1_1:{lives:20,rocks:48}})));
+ assert.throws(()=>progress.parse(envelope({arc_orbital_v1_5:{lives:20,rocks:302}})));
 });
 test('Meteor records round-trip independently and keep the lowest successful leak count',()=>{
  const s=storage();s.setItem('arc_meteor_v1_1',JSON.stringify({escaped:9}));

@@ -1,8 +1,20 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.67.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.68.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Orbital Siege campaign (9.68.0)
+
+Complete each stage to unlock the next. Orbit gates open independently as the first surviving enemy on each lane completes two laps. Existing Ring records unlock Twin Orbits.
+
+| Stage | Pattern | Waves | Asteroids |
+| --- | --- | ---: | ---: |
+| The Ring | One ellipse | 4 | 47 |
+| Twin Orbits | Two mirrored lanes with alternating cover | 5 | 103 |
+| Rosette | Four petals with rotating formations | 5 | 147 |
+| Eclipse | Two concentric tracks with faster inner rocks | 6 | 232 |
+| Crown | Six petals with rock trains alternating between opposite petals | 6 | 301 |
 
 ## Orbital Siege (9.67.0)
 

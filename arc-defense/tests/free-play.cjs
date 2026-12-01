@@ -28,7 +28,8 @@ function game(search=''){
  scenic:buildExoticRoute,featurePads:scenicBoostPads,
  loadMeteor:id=>{meteorStage=id;playMode='meteor';build()}, meteorSpec,createMeteor,
  islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
- loadOrbital:startOrbital,orbitalTrack:()=>orbitalTrack,orbitalBest,orbitalGate:()=>orbitalGateOpen,
+ loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
+ canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
  orbitalDestroyed:()=>orbitalRocksDestroyed,
 lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
 
@@ -701,6 +702,76 @@ check('Orbital Siege delivers every wave and asteroid, rewards destroyed rocks a
  const record=s.orbitalBest();
  assert.equal(record.lives,20);assert.equal(record.rocks,47);
  s.loadOrbital();assert.equal(s.orbitalDestroyed(),0);assert.equal(s.orbitalBest().rocks,47);
+});
+check('Orbital progression preserves The Ring and all four new stages deliver their own routes and records',()=>{
+ const s=game(),prior=s.campaignSave();
+ const waveCounts=[4,5,5,6,6],rockTotals=[47,103,147,232,301],laneCounts=[1,2,4,2,6];
+ assert(!s.loadOrbital(2));assert(!s.loadOrbital(0));
+ for(let stage=1;stage<=5;stage++){
+  assert(s.loadOrbital(stage));
+  const tracks=s.orbitalTracks();
+  assert.equal(tracks.length,laneCounts[stage-1]);
+  assert.equal(s.orbitalSpec().waves.length,waveCounts[stage-1]);
+  assert(s.free().length>=45);
+  for(const [lane,{loop,lap,attack,debris}] of tracks.entries()){
+   assert.equal(attack.lane,lane);
+   assert.equal(attack.exitAt,lap*2);
+   assert.equal(debris.way.at(-1).dist,lap*2);
+   assert.deepEqual([attack.way.at(-1).x,attack.way.at(-1).y],[560,337.5]);
+   assert(loop.every(p=>p.x>80&&p.x<1040&&p.y>70&&p.y<605));
+   assert(attack.way.every((p,i)=>Number.isFinite(p.dist)&&(!i||p.dist-attack.way[i-1].dist>.05)));
+   for(const p of loop.filter((_,i)=>i%8===0)){
+    const mirror=tracks.some(t=>t.loop.some(q=>Math.hypot(q.x-p.x,q.y-(675-p.y))<1e-8));
+    assert(mirror,'orbital pattern must remain symmetric in portrait');
+   }
+  }
+  for(const cell of s.free()){
+   const c=s.center(cell);
+   assert(tracks.every(({attack})=>attack.way.every(p=>Math.hypot(c.x-p.x,c.y-p.y)>=57*.61)));
+  }
+  s.setSpeed(4);
+  let total=0;
+  for(let w=1;w<=waveCounts[stage-1];w++){
+   s.launch(w);
+   const rocks=s.orbitalAsteroids(w);
+   assert.equal(new Set(rocks.map(r=>r.route.lane)).size,tracks.length);
+   assert(rocks.every((r,i)=>!i||r.at>rocks[i-1].at));
+   if(stage===4){
+    const relative=r=>r.speed/tracks[r.route.lane].lap;
+    assert(Math.min(...rocks.filter(r=>r.route.lane===1).map(relative))>
+     Math.max(...rocks.filter(r=>r.route.lane===0).map(relative)));
+   }
+   if(stage===5){
+    assert.equal(rocks[0].route,rocks[1].route);
+    assert.equal((rocks[3].route.lane-rocks[0].route.lane+6)%6,3);
+    assert(rocks[1].at-rocks[0].at<rocks[3].at-rocks[2].at);
+   }
+   let frame=0;
+   while(s.data().playing&&frame++<500){s.killAll();s.frame()}
+   assert(!s.data().playing);
+   assert.equal(s.rocksReleased(),rocks.length);
+   total+=rocks.length;
+  }
+  assert.equal(total,rockTotals[stage-1]);
+  assert.equal(s.orbitalBest(stage).rocks,total);
+  assert.equal(s.orbitalBest(stage).lives,20);
+ }
+ assert(!s.canPlayOrbital(6));
+ assert.equal(s.campaignSave(),prior);
+});
+check('Orbital gates open independently for surviving enemies on mirrored routes',()=>{
+ const s=game();
+ s.loadOrbital();s.launch(4);
+ for(let i=0;s.data().playing&&i<500;i++){s.killAll();s.frame()}
+ assert(s.loadOrbital(2));
+ s.launch();s.suppressSpawns();
+ const first=s.orbitalEnemy(1,0),second=s.orbitalEnemy(1,1);
+ first.progress=first.route.exitAt-1;
+ s.setup([first,second],[]);s.frame();
+ assert.equal(s.orbitalGate(),1);
+ second.progress=second.route.exitAt-1;s.frame();
+ assert.equal(s.orbitalGate(),2);
+ assert.equal(s.state().lives,20);
 });
 console.log(checks+' Free Play checks passed');
 

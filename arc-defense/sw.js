@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='9.67.0';
+const VERSION='9.68.0';
 const BASE=new URL('./',self.location.href);
 const PREFIX='arc-defense:'+BASE.pathname+':';
 const CACHE=PREFIX+VERSION;
