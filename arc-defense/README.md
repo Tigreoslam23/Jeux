@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.66.3**.
+Standalone HTML/JavaScript tower defense. Current version: **9.67.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Orbital Siege (9.67.0)
+
+Campaign 04 opens with The Ring, an elliptical arena. Across four waves, 47 asteroids share the orbit with 55 armored enemies. Each unit makes two laps on its own schedule. Asteroids keep their damage on subsequent passes and break away after their second lap. Enemies then turn toward the core. Destroyed rocks grant energy. E-Link and Boomerang can hit across the formation. The best result is saved separately.
 
 ## Grapple and results (9.66.3)
 

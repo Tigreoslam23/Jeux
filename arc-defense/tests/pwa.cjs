@@ -6,6 +6,14 @@ const envelope=data=>JSON.stringify({app:'arc-defense',schema:1,data});
 test('backup round-trip includes campaign, fifteen circuits and settings but no other website data',()=>{const s=storage();s.setItem('arc_campaign_v1',JSON.stringify(campaign(3,20)));for(let i=1;i<=15;i++)s.setItem('arc_free_v1_'+i,JSON.stringify({won:true,kills:100,lives:20,count:100}));s.setItem('arc_arena_theme','rupture');s.setItem('unrelated-secret','private');const data=progress.parse(progress.export(s));assert.equal(Object.keys(data).length,17);assert.equal(data.arc_campaign_v1.best['1'].stars,3);assert(!JSON.stringify(data).includes('private'))});
 test('malformed, excessive, foreign, prototype and arbitrary-key backups are rejected',()=>{for(const text of ['x','x'.repeat(524289),envelope({unknown:{}}),envelope({'__proto__':{}}),envelope({arc_campaign_v1:{version:1}}),envelope({arc_free_v1_16:{won:true,kills:1,lives:20,count:1}}),JSON.stringify({app:'other',schema:1,data:{}})])assert.throws(()=>progress.parse(text));assert.throws(()=>progress.parse('{"app":"arc-defense","schema":1,"data":{"__proto__":{"admin":true}}}'))});
 test('merging keeps better existing scores, unions technologies and restores incoming victories',()=>{const a={arc_campaign_v1:campaign(3,20),arc_free_v1_1:{won:true,kills:100,lives:18,count:100}},b={arc_campaign_v1:campaign(2,17),arc_free_v1_1:{won:false,kills:99,lives:0,count:100},arc_free_v1_10:{won:true,kills:100,lives:20,count:100}};b.arc_campaign_v1.unlocked.push('elink');b.arc_campaign_v1.cleared['2']=true;const m=progress.merge(a,b);assert.equal(m.arc_campaign_v1.best['1'].stars,3);assert(m.arc_campaign_v1.unlocked.includes('elink'));assert(m.arc_campaign_v1.cleared['2']);assert(m.arc_free_v1_1.won);assert(m.arc_free_v1_10.won);assert(!a.arc_campaign_v1.cleared['2'])});
+test('Orbital records round-trip and compare core integrity before destroyed rocks',()=>{
+ const s=storage();s.setItem('arc_orbital_v1_1',JSON.stringify({lives:19,rocks:36}));
+ const backup=progress.parse(progress.export(s));
+ assert.deepEqual(backup.arc_orbital_v1_1,{lives:19,rocks:36});
+ assert.equal(progress.merge(backup,{arc_orbital_v1_1:{lives:15,rocks:47}}).arc_orbital_v1_1.lives,19);
+ assert.equal(progress.merge(backup,{arc_orbital_v1_1:{lives:19,rocks:41}}).arc_orbital_v1_1.rocks,41);
+ assert.throws(()=>progress.parse(envelope({arc_orbital_v1_1:{lives:20,rocks:48}})));
+});
 test('Meteor records round-trip independently and keep the lowest successful leak count',()=>{
  const s=storage();s.setItem('arc_meteor_v1_1',JSON.stringify({escaped:9}));
  const backup=progress.parse(progress.export(s));assert.equal(backup.arc_meteor_v1_1.escaped,9);

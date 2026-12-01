@@ -28,6 +28,8 @@ function game(search=''){
  scenic:buildExoticRoute,featurePads:scenicBoostPads,
  loadMeteor:id=>{meteorStage=id;playMode='meteor';build()}, meteorSpec,createMeteor,
  islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
+ loadOrbital:startOrbital,orbitalTrack:()=>orbitalTrack,orbitalBest,orbitalGate:()=>orbitalGateOpen,
+ orbitalDestroyed:()=>orbitalRocksDestroyed,
 lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
 
  reset:()=>{campaignStageNumber=6;unlockCampaignTechnologies(8);build();playing=true;waveNumber=1;paused=false;waveSpawned=0;waveTotal=999;waveDelay=99999;autoWaveCountdown=-1;waveIntroStart=revealSweepStart=0;},
@@ -649,6 +651,56 @@ check('a completed Meteor run counts destroyed asteroids, unlocks the next stage
  assert.equal(s.title(),'SHOWER SURVIVED');assert(s.canPlayMeteorStage(2));
  assert.equal(s.meteorRecord(1).escaped,0);
  assert.equal(s.state().escaped,0);assert.equal(s.campaignSave(),originalCampaign);
+});
+check('Orbital Siege keeps damage through lap two and diverts only enemies toward the core',()=>{
+ const s=game(),prior=s.campaignSave();
+ assert(s.loadOrbital());assert.equal(s.data().mode,'orbital');
+ assert.equal(s.budget(),760);assert.equal(s.exploration(),100);assert(s.free().length>=60);
+ assert.equal(s.data().jumpPairs.length,0);assert.equal(s.data().boostPads.length,0);
+ const {loop,lap,attack,debris}=s.orbitalTrack();
+ assert.equal(debris.way.at(-1).dist,lap*2);
+ assert(attack.way.at(-1).dist>lap*2);
+ for(const p of loop){
+  const second=s.pathPoint(lap+p.dist,attack.way);
+  assert(Math.hypot(p.x-second.x,p.y-second.y)<1e-8);
+  const mirror=loop.find(q=>Math.hypot(q.x-p.x,q.y-(675-p.y))<1e-8);
+  assert(mirror);
+ }
+ s.setSpeed(4);s.launch();for(let i=0;i<10;i++)s.frame();
+ const asteroid=s.monsters().find(m=>m.orbital),enemy=s.monsters().find(m=>!m.asteroid);
+ assert(asteroid&&enemy);assert.equal(s.data().titanEncounter,'idle');
+ s.suppressSpawns();s.setup([asteroid,enemy],[]);
+ enemy.progress=asteroid.progress=lap-1;asteroid.hp*=.5;
+ const damagedHp=asteroid.hp;
+ s.frame();
+ assert(s.monsters().includes(asteroid));assert.equal(asteroid.hp,damagedHp);assert(asteroid.progress>lap);assert(!s.orbitalGate());
+ enemy.progress=asteroid.progress=lap*2-1;
+ s.frame();
+ assert(!s.monsters().includes(asteroid));assert(s.monsters().includes(enemy));
+ assert(s.orbitalGate());assert.equal(s.state().lives,20);
+ for(let i=0;i<60&&s.monsters().length;i++)s.frame();
+ assert.equal(s.state().lives,19);assert.equal(s.state().escaped,1);
+ assert.equal(s.campaignSave(),prior);
+});
+check('Orbital Siege delivers every wave and asteroid, rewards destroyed rocks and saves its own victory',()=>{
+ const s=game();
+ s.loadOrbital();s.setSpeed(4);
+ let rocks=0,enemies=0;
+ for(const [index,count] of [7,10,13,17].entries()){
+  s.launch(index+1);
+  let frame=0;
+  while(s.data().playing&&frame++<350){s.killAll();s.frame()}
+  assert(!s.data().playing);
+  assert.equal(s.rocksReleased(),count);
+  rocks+=count;enemies+=s.data().waveTotal;
+  assert.equal(s.orbitalDestroyed(),rocks);assert.equal(s.state().kills,enemies);
+  assert.equal(s.data().titanEncounter,'idle');
+ }
+ assert.equal(enemies,55);assert.equal(rocks,47);
+ assert.equal(s.title(),'RING SECURED');
+ const record=s.orbitalBest();
+ assert.equal(record.lives,20);assert.equal(record.rocks,47);
+ s.loadOrbital();assert.equal(s.orbitalDestroyed(),0);assert.equal(s.orbitalBest().rocks,47);
 });
 console.log(checks+' Free Play checks passed');
 
