@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.68.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.68.1**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Shield beacon (9.68.1)
+
+In Orbital Siege, each wave places a hostile beacon on a random available cell near an orbit. Its radius is two cells. Regular enemies entering the pink field take 30% less HP damage for five game seconds. Staying in the field does not refresh the timer. Asteroids and bosses are unaffected.
 
 ## Orbital Siege campaign (9.68.0)
 

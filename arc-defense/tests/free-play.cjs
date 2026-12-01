@@ -30,6 +30,7 @@ function game(search=''){
  islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
  loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
+ beacon:()=>orbitalBeacon,placeOrbitalBeacon,advanceOrbitalBeacon,clearOrbitalBeacon,
  orbitalDestroyed:()=>orbitalRocksDestroyed,
 lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
 
@@ -772,6 +773,51 @@ check('Orbital gates open independently for surviving enemies on mirrored routes
  second.progress=second.route.exitAt-1;s.frame();
  assert.equal(s.orbitalGate(),2);
  assert.equal(s.state().lives,20);
+});
+check('Orbital shield beacon picks an available cell, moves and releases the build slot',()=>{
+ const s=game();assert(s.loadOrbital());
+ s.placeOrbitalBeacon(()=>0);
+ const first=s.beacon();assert(first);
+ assert(s.occupied(first.x,first.y));
+ assert(!s.drop(first.center.x,first.center.y,'rapid'));
+ s.placeOrbitalBeacon(()=>0);
+ const second=s.beacon();assert(second);assert.notEqual(first.key,second.key);
+ assert(!s.occupied(first.x,first.y));
+ s.clearOrbitalBeacon();assert(!s.occupied(second.x,second.y));
+ assert(s.drop(second.center.x,second.center.y,'rapid'));
+ s.launch();assert(s.beacon());assert.notEqual(s.beacon().key,second.key);
+ s.setSpeed(4);
+ for(let i=0;s.data().playing&&i<300;i++){s.killAll();s.frame()}
+ assert.equal(s.beacon(),null);
+ s.loadFree(1);s.launch();assert.equal(s.beacon(),null);
+});
+check('Orbital beacon shields only regular enemies for five game seconds and never refreshes while inside',()=>{
+ const s=game();s.loadOrbital();s.launch();s.suppressSpawns();
+ const {center}=s.beacon(),point=(x,y)=>[{x,y,dist:0},{x:x+5000,y,dist:5000}];
+ function target(id,x,y,extra={}){
+  return s.enemy(id,0,{route:{way:point(x,y),jumps:[],exitAt:1000,lane:0},...extra});
+ }
+ const regular=target(1,center.x,center.y,{family:'blue'});
+ const major=target(2,center.x,center.y,{boss:true});
+ const mini=target(3,center.x,center.y,{miniBoss:true});
+ const segmented=target(4,center.x,center.y,{segments:[{hp:100}]});
+ const rock=target(5,center.x,center.y,{asteroid:true});
+ const outside=target(6,center.x+115,center.y);
+ const swept=target(7,center.x+120,center.y,{eLinkPrevious:{x:center.x-120,y:center.y}});
+ s.setup([regular,major,mini,segmented,rock,outside,swept],[]);
+ s.setClock(2);s.advanceOrbitalBeacon();
+ assert.equal(regular.beaconUntil,7);assert.equal(swept.beaconUntil,7);
+ for(const m of [major,mini,segmented,rock,outside])assert.equal(m.beaconUntil,undefined);
+ assert(Math.abs(s.directDamage(regular,10,'elink')-4.2)<1e-8);
+ assert.equal(s.directDamage(regular,10,'area'),7);
+ assert.equal(s.directDamage(major,10),10);
+ regular.route.way=point(center.x+180,center.y);s.setClock(6.99);s.advanceOrbitalBeacon();
+ assert.equal(s.directDamage(regular,10),7);
+ s.setClock(7);s.advanceOrbitalBeacon();assert.equal(s.directDamage(regular,10),10);
+ regular.route.way=point(center.x,center.y);s.advanceOrbitalBeacon();
+ assert.equal(regular.beaconUntil,12);
+ s.setClock(12);s.advanceOrbitalBeacon();assert.equal(regular.beaconUntil,12);
+ s.setup([regular],[]);s.pause(true);s.frame();assert.equal(s.clock(),12);s.render();
 });
 console.log(checks+' Free Play checks passed');
 
