@@ -30,6 +30,7 @@ function game(search=''){
  islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
  loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
+ synergyPartners,synergyRapidRate,synergyLabel,
  beacon:()=>orbitalBeacon,placeOrbitalBeacon,advanceOrbitalBeacon,clearOrbitalBeacon,toggleOrbitalBeaconFocus,damageOrbitalBeacon,beaconAimPoint,
  orbitalDestroyed:()=>orbitalRocksDestroyed,
 lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
@@ -861,6 +862,48 @@ check('E-Link deals continuous damage to a beacon intersecting its beam',()=>{
  s.elinks(.5);
  assert(Math.abs(beacon.hp-(hp-s.spec(pair).damage*.5))<1e-8);
  pair.y+=3;pair.end.y+=3;const after=beacon.hp;s.elinks(.5);assert.equal(beacon.hp,after);
+});
+check('Cryo-link amplifies actual frozen targets once, from either pylon',()=>{
+ const s=game();s.loadFree(1);s.launch();s.suppressSpawns();
+ const link=s.tower(1,{type:'elink',x:4,y:4,end:{x:8,y:4}});
+ const freezer=s.tower(1,{type:'freeze',x:8,y:6,freezeTargets:[1]});
+ const second=s.tower(1,{type:'freeze',x:8,y:5,freezeTargets:[1]});
+ const center=s.center(link);
+ const m=s.enemy(1,0,{route:{way:[{...center,dist:0},{x:center.x+1000,y:center.y,dist:1000}],jumps:[]}});
+ const other={...m,id:2};
+ s.setup([m,other],[link,freezer,second]);
+ const base=s.spec(link).damage;
+ assert.equal(s.synergyPartners(link).length,2);
+ s.elinks(1);assert(Math.abs(m.hp-(100-base*1.25))<1e-8);assert(Math.abs(other.hp-(100-base))<1e-8);
+ s.setup([m],[link]);const previous=m.hp;s.elinks(1);
+ assert(Math.abs(m.hp-(previous-base))<1e-8);assert.equal(s.synergyLabel(link),'');
+});
+check('Grapple partnership changes Rapid cadence only on a target held by the nearby partner',()=>{
+ const s=game();s.loadFree(1);
+ const rapid=s.tower(1,{type:'rapid',x:4,y:4});
+ const grapple=s.tower(1,{type:'grapple',x:6,y:5});
+ const remote=s.tower(1,{type:'grapple',x:10,y:4});
+ const rate=s.spec(rapid).rate;
+ s.setup([], [rapid,grapple,remote]);
+ assert.equal(s.synergyLabel(rapid),'Lockdown');
+ assert.equal(s.synergyRapidRate(rapid,{grapple:{tower:grapple}},rate),rate/1.2);
+ assert.equal(s.synergyRapidRate(rapid,{grapple:{tower:remote}},rate),rate);
+ assert.equal(s.synergyRapidRate(rapid,{},rate),rate);
+ s.setup([], [rapid,remote]);
+ assert.equal(s.synergyRapidRate(rapid,{grapple:{tower:grapple}},rate),rate);
+});
+check('Nearby Precision grants Ricochet one extra bounce in the actual firing loop',()=>{
+ const s=game();s.loadFree(1);s.launch();s.suppressSpawns();s.setSpeed(1);
+ const ricochet=s.tower(1,{type:'pierce',x:4,y:4});
+ const precision=s.tower(1,{type:'precision',x:4,y:6,cool:100});
+ const duplicate=s.tower(1,{type:'precision',x:5,y:5,cool:100});
+ const c=s.center(ricochet);
+ const m=s.enemy(1,0,{route:{way:[{x:c.x+120,y:c.y,dist:0},{x:c.x+1000,y:c.y,dist:880}],jumps:[]},moveSpeed:0});
+ s.setup([m],[ricochet,precision,duplicate]);s.frame();
+ assert.equal(s.shots()[0].penetrations,s.spec(ricochet).penetrations+1);
+ assert.equal(s.synergyPartners(ricochet).length,2);
+ s.render();
+ s.setup([m],[ricochet]);assert.equal(s.synergyPartners(ricochet).length,0);
 });
 console.log(checks+' Free Play checks passed');
 

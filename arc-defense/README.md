@@ -1,8 +1,18 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.68.2**.
+Standalone HTML/JavaScript tower defense. Current version: **9.69.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Tower synergies (9.69.0)
+
+Across all modes, towers form synergies within 2.5 cells of each other (distance to either E-Link pylon). The effects do not stack with duplicate partners.
+
+- Cryo-link (Freezer + E-Link): +25% damage to enemies actually slowed by a nearby Freezer.
+- Lockdown (Grapple + Rapid): 20% faster firing when Rapid aims at a target held by a nearby Grapple.
+- Resonance (Precision + Ricochet): one extra bounce for Ricochet.
+
+Gold dots identify connected towers; selecting one reveals its connections and the name of its synergy.
 
 ## Destructible shield beacon (9.68.2)
 
