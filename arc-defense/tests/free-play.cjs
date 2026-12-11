@@ -30,7 +30,7 @@ function game(search=''){
  islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
  loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
- beacon:()=>orbitalBeacon,placeOrbitalBeacon,advanceOrbitalBeacon,clearOrbitalBeacon,
+ beacon:()=>orbitalBeacon,placeOrbitalBeacon,advanceOrbitalBeacon,clearOrbitalBeacon,toggleOrbitalBeaconFocus,damageOrbitalBeacon,beaconAimPoint,
  orbitalDestroyed:()=>orbitalRocksDestroyed,
 lanes:()=>confluenceRoutes,rocksReleased:()=>asteroidSpawned,
 
@@ -818,6 +818,49 @@ check('Orbital beacon shields only regular enemies for five game seconds and nev
  assert.equal(regular.beaconUntil,12);
  s.setClock(12);s.advanceOrbitalBeacon();assert.equal(regular.beaconUntil,12);
  s.setup([regular],[]);s.pause(true);s.frame();assert.equal(s.clock(),12);s.render();
+});
+check('Beacon focus switches between enemies and beacon, and destroying it prevents new auras',()=>{
+ const s=game();s.loadOrbital();s.launch();s.suppressSpawns();
+ const beacon=s.beacon(),{center}=beacon;
+ assert.equal(beacon.hp,beacon.maxHp);
+ assert.equal(s.beaconAimPoint(center,120,true),null);
+ assert.equal(s.beaconAimPoint(center,120,false),center);
+ s.toggleOrbitalBeaconFocus();assert.equal(s.beaconAimPoint(center,120,true),center);
+ assert.equal(s.beaconAimPoint({x:center.x+121,y:center.y},120,true),null);
+ s.toggleOrbitalBeaconFocus();assert.equal(s.beaconAimPoint(center,120,true),null);
+ const target=id=>s.enemy(id,0,{route:{way:[{...center,dist:0},{x:center.x+1000,y:center.y,dist:1000}],jumps:[],exitAt:900,lane:0}});
+ const first=target(1),late=target(2);s.setup([first],[]);
+ s.setClock(1);s.advanceOrbitalBeacon();assert.equal(first.beaconUntil,6);
+ const before=s.state();
+ assert(s.damageOrbitalBeacon(beacon,beacon.maxHp));
+ assert.equal(s.beacon(),null);assert(!s.occupied(beacon.x,beacon.y));
+ assert(!s.damageOrbitalBeacon(beacon,1));
+ s.setup([first,late],[]);s.advanceOrbitalBeacon();
+ assert.equal(first.beaconUntil,6);assert.equal(late.beaconUntil,undefined);
+ assert.equal(s.directDamage(first,10),7);s.setClock(6);assert.equal(s.directDamage(first,10),10);
+ assert.equal(s.state().kills,before.kills);assert.equal(s.state().lives,before.lives);
+});
+check('Every direct-damage tower can destroy an idle beacon in its real combat loop',()=>{
+ for(const type of ['precision','rapid','pierce','boom']){
+  const s=game();s.loadOrbital();s.launch();s.suppressSpawns();s.setSpeed(4);
+  const beacon=s.beacon(),cell=s.free().sort((a,b)=>{
+   const p=s.center(a),q=s.center(b),c=beacon.center;
+   return Math.hypot(p.x-c.x,p.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y);
+  })[0];
+  const c=s.center(cell);assert(s.drop(c.x,c.y,type),type);
+  for(let i=0;s.beacon()&&i<550;i++)s.frame();
+  assert.equal(s.beacon(),null,type);
+  assert.equal(s.state().kills,0);
+ }
+});
+check('E-Link deals continuous damage to a beacon intersecting its beam',()=>{
+ const s=game();s.loadOrbital();s.launch();s.suppressSpawns();
+ const beacon=s.beacon();
+ const pair=s.tower(1,{type:'elink',x:beacon.x-1,y:beacon.y,end:{x:beacon.x+1,y:beacon.y}});
+ s.setup([], [pair]);const hp=beacon.hp;
+ s.elinks(.5);
+ assert(Math.abs(beacon.hp-(hp-s.spec(pair).damage*.5))<1e-8);
+ pair.y+=3;pair.end.y+=3;const after=beacon.hp;s.elinks(.5);assert.equal(beacon.hp,after);
 });
 console.log(checks+' Free Play checks passed');
 

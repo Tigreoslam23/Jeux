@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.68.1**.
+Standalone HTML/JavaScript tower defense. Current version: **9.68.2**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Destructible shield beacon (9.68.2)
+
+Tap the hostile beacon to prioritize it with in-range Precision, Rapid, Ricochet and Boomerang towers. Tap again to restore regular targeting. Idle damage towers automatically attack an available beacon. Projectiles can hit the beacon, and E-Link damages it when the beam intersects it. Its health bar shows remaining HP. Destroying it stops new shields and frees the construction cell. Granted shields keep their original expiry.
 
 ## Shield beacon (9.68.1)
 
