@@ -911,22 +911,22 @@ check('Nearby Precision grants Ricochet one extra bounce in the actual firing lo
  s.render();
  s.setup([m],[ricochet]);assert.equal(s.synergyPartners(ricochet).length,0);
 });
-check('Anomaly opens from a fresh save, has a valid route and completes all five waves independently',()=>{
+check('Anomaly opens from a fresh save, has a valid route and completes all ten waves independently',()=>{
  const s=game(),prior=s.campaignSave();
  assert(s.loadAnomaly());s.setEventPlan([]);assert.equal(s.data().mode,'anomaly');assert.equal(s.exploration(),100);
  assert.equal(s.data().jumpPairs.length,0);assert(s.free().length>80);
  assert(s.path().every((p,i)=>Number.isFinite(p.dist)&&p.x>=0&&p.x<=1120&&p.y>=0&&p.y<=675&&(!i||p.dist>s.path()[i-1].dist)));
  s.setSpeed(4);let arrivals=0;
- for(let w=1;w<=5;w++){
+ for(let w=1;w<=s.anomalySpec().waves.length;w++){
   s.launch(w);let frame=0,seenBoss=false;
   while(s.data().playing&&frame++<500){
    seenBoss||=s.monsters().some(m=>m.adaptive);
    s.killAll();s.frame();
   }
-  assert(!s.data().playing);assert.equal(s.data().titanEncounter,'idle');assert.equal(seenBoss,w===5);
+  assert(!s.data().playing);assert.equal(s.data().titanEncounter,'idle');assert.equal(seenBoss,w===s.anomalySpec().waves.length);
   arrivals+=s.data().waveSpawned;assert.equal(s.storm(),null);
  }
- assert.equal(arrivals,115);assert.equal(s.title(),'ANOMALY CONTAINED');
+ assert.equal(arrivals,366);assert.equal(s.title(),'ANOMALY CONTAINED');
  assert.equal(s.anomalyBest().lives,20);assert.equal(s.campaignSave(),prior);
  s.loadOrbital();assert.equal(s.storm(),null);
 });
@@ -954,7 +954,7 @@ check('Electromagnetic storm moves on game time, slows covered recharge and E-Li
 });
 check('Spectrum adapts to the dominant actual HP damage source every five seconds, without stacking',()=>{
  const s=game();s.loadAnomaly();
- const boss=s.anomalyEnemy(5,s.anomalyWave(5).sequence.length);
+ const boss=s.anomalyEnemy(10,s.anomalyWave(10).sequence.length);
  assert(boss.adaptive&&boss.miniBoss);boss.hp=boss.maxHp=1000;
  assert.equal(s.directDamage(boss,30,'rapid'),30);assert.equal(s.directDamage(boss,10,'elink'),10);
  s.advanceAdaptiveBoss(boss,4.9);assert.equal(boss.adaptive.resistance,null);
@@ -971,10 +971,10 @@ check('Spectrum adapts to the dominant actual HP damage source every five second
  const plain=s.enemy(1);assert.equal(s.directDamage(plain,10,'elink'),10);
  s.setup([boss],[]);s.render();
 });
-check('Random events are chosen once per run without repeats and activate on their own waves',()=>{
+check('Random events cycle through a shuffled pool without consecutive repeats and activate on their own waves',()=>{
  const s=game();s.loadAnomaly();
- assert.equal(s.eventPlan().length,5);assert.equal(s.eventPlan()[0],null);
- assert.equal(new Set(s.eventPlan().slice(1)).size,4);
+ assert.equal(s.eventPlan().length,10);assert.equal(s.eventPlan()[0],null);
+ assert.equal(new Set(s.eventPlan().slice(1,6)).size,5);
  assert.notDeepEqual(s.planAnomalyEvents(()=>0),s.planAnomalyEvents(()=>.999));
  for(const type of ['beacons','crystals','volcanic','reverse','double']){
   s.loadAnomaly();s.setEventPlan([null,type]);s.launch(2);
@@ -1014,7 +1014,7 @@ check('Volcanic rocks spawn, disable nearby attacks for three seconds and do not
 });
 check('Reverse flow retreats regular enemies only, freezes at entry and resumes after five seconds',()=>{
  const s=game();s.loadAnomaly();s.setEventPlan([null,'reverse']);s.launch(2);s.suppressSpawns();s.setSpeed(1);
- const m=s.anomalyEnemy(2,0),boss=s.anomalyEnemy(5,s.anomalyWave(5).sequence.length);
+ const m=s.anomalyEnemy(2,0),boss=s.anomalyEnemy(10,s.anomalyWave(10).sequence.length);
  m.progress=200;boss.progress=200;s.setup([m,boss],[]);
  s.setElapsed(9);s.frame();assert(m.progress<200);assert(boss.progress>200);
  m.progress=1;s.frame();assert.equal(m.progress,0);
@@ -1031,7 +1031,16 @@ check('Double storm covers mirrored fields without stacking their effect',()=>{
 check('All five Anomaly stages unlock progressively and complete their authored waves with separate records',()=>{
  const s=game();assert(!s.loadAnomaly(2));assert(!s.loadAnomaly(6));
  for(let stage=1;stage<=5;stage++){
-  assert(s.loadAnomaly(stage));s.setEventPlan([]);s.setSpeed(4);
+  assert(s.loadAnomaly(stage));
+  assert.equal(s.anomalySpec().waves.length,[10,11,12,14,15][stage-1]);
+  for(const plan of [s.eventPlan(),s.planAnomalyEvents(()=>0),s.planAnomalyEvents(()=>.999)]){
+   assert.equal(plan.length,s.anomalySpec().waves.length);assert.equal(plan[0],null);
+   for(let i=1;i<plan.length;i+=5){const cycle=plan.slice(i,i+5);assert.equal(new Set(cycle).size,cycle.length)}
+   for(let i=1;i<plan.length;i++){assert(plan[i]);assert.notEqual(plan[i],plan[i-1])}
+  }
+  assert.equal(s.anomalySpec().waves.filter(w=>w.boss).length,stage===1||stage===5?1:0);
+  assert.equal(!!s.anomalySpec().waves.at(-1).boss,stage===1||stage===5);
+  s.setEventPlan([]);s.setSpeed(4);
   assert(s.free().length>=65);
   const routes=s.anomalyRoutes();
   assert.equal(routes.length,stage===5?2:1);
@@ -1045,12 +1054,12 @@ check('All five Anomaly stages unlock progressively and complete their authored 
    assert.equal(s.rocksReleased(),s.anomalyWave(w).rocks||0);
   }
   assert.equal(s.anomalyBest(stage).lives,20);assert.equal(s.title(),'ANOMALY CONTAINED');
-  assert.equal(s.state().kills,[115,150,219,252,324][stage-1]);
+  assert.equal(s.state().kills,[366, 525, 884, 911, 1364][stage-1]);
  }
  assert(!s.canPlayAnomaly(6));
 });
 check('Genesis regenerator heals and restores one armor arc every three seconds, but excludes bosses',()=>{
- const s=game();s.loadAnomaly(1);s.setEventPlan([]);s.launch(5);
+ const s=game();s.loadAnomaly(1);s.setEventPlan([]);s.launch(10);s.setSpeed(4);
  for(let i=0;s.data().playing&&i<500;i++){s.killAll();s.frame()}
  assert(s.loadAnomaly(2));s.setEventPlan([]);s.launch(1);
  const beacon=s.structures().find(x=>x.type==='regen');assert(beacon);

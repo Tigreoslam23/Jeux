@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.71.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.71.1**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Extended Anomaly (9.71.1)
+
+Anomaly now has 62 waves across five stages: Static Rift 10, Genesis 11, Hive 12, Inferno 14, Singularity 15. Later waves have stronger enemies, denser surges and increasing carrier/volcanic formations. Spectrum and Singularity arrive on their stage's final wave. The random event deck reshuffles when exhausted and avoids consecutive duplicate events. Existing records remain compatible.
 
 ## Anomaly campaign (9.71.0)
 
