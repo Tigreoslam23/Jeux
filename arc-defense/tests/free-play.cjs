@@ -31,7 +31,7 @@ function game(search=''){
  loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
  loadAnomaly:startAnomaly,anomalyWave,anomalyEnemy,anomalyBest,stormRate,advanceAdaptiveBoss,
- anomalySpec,canPlayAnomaly,anomalyRoutes:()=>anomalyRoutes,anomalyFork:()=>anomalyFork,carrierChildren,
+ anomalySpec,canPlayAnomaly,anomalyRoutes:()=>anomalyRoutes,anomalyFork:()=>anomalyFork,anomalyJunctions:()=>anomalyJunctions,anomalySwitchState,chooseAnomalyBranch,carrierChildren,
  storm:()=>anomalyStorm,setStorm:v=>anomalyStorm=v,setElapsed:v=>elapsed=v,
  event:()=>anomalyEvent, eventPlan:()=>anomalyEventPlan, setEventPlan:v=>anomalyEventPlan=v,
  secondStorm:()=>anomalySecondStorm, structures:combatStructures, planAnomalyEvents, applyVolcanicBurst,
@@ -1043,7 +1043,7 @@ check('All five Anomaly stages unlock progressively and complete their authored 
   s.setEventPlan([]);s.setSpeed(4);
   assert(s.free().length>=65);
   const routes=s.anomalyRoutes();
-  assert.equal(routes.length,stage===5?2:1);
+  assert.equal(routes.length,stage===5?8:1);
   for(const {way} of routes){
    assert(way.every((p,i)=>p.x>=0&&p.x<=1120&&p.y>=0&&p.y<=675&&(!i||p.dist>way[i-1].dist)));
   }
@@ -1081,18 +1081,55 @@ check('Hive carriers release their armored cargo once, including remaining units
  carrier.hp=0;children=s.carrierChildren(carrier,true);assert.equal(children.length,2);
  assert.equal(s.carrierChildren(carrier,true).length,0);
 });
-check('Singularity junction assigns mirror routes at crossing time, and each route reaches the shared core',()=>{
+check('Singularity contains eight valid equal-length combinations and three independent crossing decisions',()=>{
  const s=game();
  for(let stage=1;stage<5;stage++){assert(s.loadAnomaly(stage));s.setEventPlan([]);s.launch(s.anomalySpec().waves.length);s.setSpeed(4);for(let i=0;s.data().playing&&i<800;i++){s.killAll();s.frame()}}
  assert(s.loadAnomaly(5));s.setEventPlan([]);s.launch(1);s.suppressSpawns();s.setSpeed(1);
- const [a,b]=s.anomalyRoutes(),fork=s.anomalyFork();
- assert(Math.abs(a.way.at(-1).dist-b.way.at(-1).dist)<1e-8);
- const first=s.anomalyEnemy(1,0),second=s.anomalyEnemy(1,1);
- first.progress=fork-1;second.progress=fork-150;s.setup([first,second],[]);
- s.setElapsed(1);s.frame();assert.equal(first.route,a);assert.equal(first.anomalyBranch,0);
- second.progress=fork-1;s.setElapsed(7);s.frame();assert.equal(second.route,b);assert.equal(second.anomalyBranch,1);
- assert.equal(first.route,a);
+ const routes=s.anomalyRoutes(),gates=s.anomalyJunctions();
+ assert.equal(routes.length,8);assert.equal(gates.length,3);
+ assert.deepEqual(Array.from(gates,j=>j.period),[6,8,10]);
+ assert.equal(new Set(routes.map(r=>r.way.map(p=>Math.round(p.y)).join(','))).size,8);
+ const length=routes[0].way.at(-1).dist;
+ for(const route of routes){
+  assert(Math.abs(route.way.at(-1).dist-length)<1e-7);
+  assert.deepEqual([route.way.at(-1).x,route.way.at(-1).y],[1112,337.5]);
+  for(const gate of gates){
+   const fork=s.pathPoint(gate.fork,route.way);assert(Math.hypot(fork.x-gate.point.x,fork.y-gate.point.y)<1e-7);
+   const option=(route.mask>>gate.index)&1,mid=s.pathPoint((gate.fork+gate.merge)/2,route.way);
+   assert(option?mid.y<337.5:mid.y>337.5);
+  }
+ }
+ // All routes are physically reserved, with plentiful construction still available.
+ assert(s.free().length>=65);
+ for(const gate of gates)for(const branch of gate.branches)for(const cell of s.free()){
+  const c=s.center(cell);assert(branch.every(p=>Math.hypot(p.x-c.x,p.y-c.y)>=57*.61-1e-7));
+ }
+ // Same gate, different arrival clocks. Actual game loop chooses on crossing.
+ const first=s.anomalyEnemy(1,0),second=s.anomalyEnemy(1,1),fork=gates[0].fork;
+ first.progress=fork-1;second.progress=fork-100;s.setup([first,second],[]);
+ s.setElapsed(1);s.frame();assert.equal(first.route,routes[0]);assert.equal(first.anomalyVisited,1);
+ second.progress=fork-1;s.setElapsed(7);s.frame();assert.equal(second.route,routes[1]);assert.equal(second.anomalyVisited,1);
+ const before=s.point(second);s.setElapsed(1);s.frame();assert.equal(second.route,routes[1]);assert(Math.hypot(s.point(second).x-before.x,s.point(second).y-before.y)<20);
+ // Select a different branch at gate 2; preserve the established first choice.
+ second.progress=gates[1].fork-1;s.setElapsed(6);s.frame();assert.equal(second.anomalyVisited,3);assert.equal(second.route,routes[3]);
+ // Gate 3 has separate timing. Backtracking does not rewrite a committed choice.
+ second.progress=gates[2].fork-1;s.setElapsed(5);s.frame();assert.equal(second.anomalyVisited,7);assert.equal(second.route,routes[7]);
+ second.progress=gates[1].fork-1;s.setElapsed(0);s.frame();assert.equal(second.route,routes[7]);
+ // A boosted / fast movement crossing multiple switches commits each one.
+ const fast=s.anomalyEnemy(1,2);fast.progress=gates[2].fork+1;s.setElapsed(7);s.chooseAnomalyBranch(fast,0,1);assert.equal(fast.anomalyVisited,7);assert(fast.route);
+ // At the exact switching boundary choose the state at the crossing, not frame end.
+ const boundary=s.anomalyEnemy(1,3);boundary.progress=gates[0].fork+9;s.setElapsed(6.1);s.chooseAnomalyBranch(boundary,gates[0].fork-1,.2);assert.equal(boundary.anomalyBranch,0);
+ // Carrier offspring preserve already visited switches and continue on the inherited path.
+ const carrier=s.anomalyEnemy(2,0);carrier.carrier={capacity:3,released:0};carrier.route=routes[7];carrier.anomalyBranch=7;carrier.anomalyVisited=7;carrier.progress=length*.9;
+ const children=s.carrierChildren(carrier,true);assert.equal(children.length,3);assert(children.every(m=>m.route===routes[7]&&m.anomalyVisited===7));
  s.render();
+ // Volcanic asteroids follow the very same crossing rule in the actual frame loop.
+ const rock=s.enemy(100,fork-1,{asteroid:true,volcanic:true,moveSpeed:1.5});
+ s.setup([rock],[]);s.setElapsed(7);s.frame();assert.equal(rock.route,routes[1]);assert.equal(rock.anomalyVisited,1);
+ rock.progress=gates[1].fork-1;s.setElapsed(6);s.frame();assert.equal(rock.route,routes[3]);assert.equal(rock.anomalyVisited,3);
+ const time=s.anomalySwitchState(gates[1]).remaining;s.setPaused(true);for(let i=0;i<20;i++)s.frame();assert.equal(s.anomalySwitchState(gates[1]).remaining,time);s.setPaused(false);
+ // Reset and non-Anomaly stages do not retain old gate state.
+ s.loadAnomaly(1);assert.equal(s.anomalyJunctions().length,0);assert.equal(s.anomalyRoutes().length,1);
 });
 console.log(checks+' Free Play checks passed');
 

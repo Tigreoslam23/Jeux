@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARC DEFENSE · 9.72.0</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARC DEFENSE · 9.73.0</title>
 <style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#071020;color:#eaf7ff;font:15px system-ui,Arial}header,main{max-width:1200px;margin:auto;padding:12px 16px}h1{margin:0;color:#8cdeff;font-size:clamp(22px,4vw,32px)}small,.hint{color:#aac4d5}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}button,select,input{font:inherit;color:#e9faff;background:#15314c;border:1px solid #497c9d;border-radius:9px;padding:9px 12px}button{cursor:pointer}button:hover{background:#285674}input{width:125px}canvas{width:100%;height:auto;display:block;background:#091527;border:1px solid #36536d;border-radius:13px;touch-action:manipulation}.info{padding:12px;background:#10263c;border-radius:10px;margin:12px 0;line-height:1.6}.key{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:13px}.hint{line-height:1.6}.upgrade{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;background:#10263c;border:1px solid #315977;border-radius:12px;margin:12px 0}.upgrade button:disabled{opacity:.4;cursor:not-allowed}.upgrade strong{color:#8defff}
 /* One-time path discovery ribbon: independent from NEXT WAVE. */
 #pathRevealBanner{position:absolute;z-index:48;top:42%;left:50%;width:min(96%,630px);box-sizing:border-box;transform:translate(-155%,-50%) skewX(-12deg);padding:13px 10px;text-align:center;pointer-events:none;opacity:0;color:#ffe89a;background:linear-gradient(100deg,rgba(30,22,58,.92),rgba(105,63,143,.93),rgba(30,22,58,.92));border-top:1px solid rgba(255,215,90,.7);border-bottom:1px solid rgba(255,215,90,.7);box-shadow:0 0 30px rgba(151,77,231,.4);font:italic 900 clamp(16px,3vw,32px)/1.2 system-ui,sans-serif;letter-spacing:.13em;text-shadow:0 0 13px rgba(255,214,77,.6)}
@@ -850,7 +850,7 @@ body[data-game-mode="meteor"] #towerDock button.tech-locked::before{content:"�
 @media(max-width:420px){.campaign-map-panel{padding:15px}.campaign-map-intro{font-size:11px}.campaign-stage{gap:8px;padding:9px}.campaign-stage-number{width:29px;height:29px;font-size:11px}.campaign-stage strong{font-size:10px}.campaign-stage small{font-size:9px}.campaign-stage button{font-size:10px;padding:5px;max-width:80px}.campaign-map-panel h2{font-size:27px}}
 </style>
 <meta name="theme-color" content="#071020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARC DEFENSE"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><style id="evolution-guide-style">.evolution-guide{margin:14px 0;padding:12px;border:1px solid #456782;border-radius:15px;background:#0b1b2d;color:#c2dcea;font:14px/1.5 system-ui}.evolution-guide a{color:#8cdeff}.evolution-guide summary{cursor:pointer;color:#e8f8ff;font-weight:700;font-size:16px}.evolution-guide p{margin:10px 0}.evolution-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.evolution-guide-card{padding:10px;border:1px solid #355168;border-radius:12px;background:#102337}.evolution-guide-card strong,.evolution-guide-card span{display:block}.evolution-guide-card strong{margin-bottom:4px}.wave-palette{max-width:94%;margin:6px auto;color:#e1d6ff;font:700 clamp(10px,2.8vw,15px)/1.4 system-ui;letter-spacing:.02em}.evolution-map-colors{font:13px/1.5 system-ui!important;margin:8px 0!important}#evolutionOptionsGuide .evolution-guide-grid{grid-template-columns:1fr}#evolutionOptionsGuide{max-height:55dvh;overflow:auto}</style></head>
-<body><header><h1>ARC DEFENSE · VERSION 9.72.0</h1><small>First Contact · Rupture · Meteor Storm · Orbital Siege · Anomaly</small></header><main><div class="controls"><button id="towerMode">🎯 Precision (80 ⚡)</button><button id="rapidMode">🟠 Rapid (90 ⚡)</button><button id="pierceMode">🟢 Ricochet (125 ⚡)</button><button id="elinkMode">🟣 E-Link (200 ⚡)</button><button id="areaMode">🧲 Magnetar (180 ⚡)</button><button id="freezeMode">❄️ Freezer (135 ⚡)</button><button id="boomMode">🪃 Boomerang (175 ⚡)</button><button id="grappleMode">🪝 Grapple (155 ⚡)</button><button id="mawMode">◉ Maw (220 ⚡)</button><button id="pusherMode">≫ Repulsor (0/2 · 180 ⚡)</button><button id="recommend">🧭 Compare coverage</button><button id="heatmap">🗺️ Analyze placements</button><label>Tower analysis <select id="analysisType"><option value="precision">🎯 Cyan</option><option value="rapid">🟠 Rapid</option><option value="pierce">🟢 Ricochet</option><option value="area">🧲 Magnetar</option><option value="freeze">❄️ Freezer</option><option value="boom">🪃 Boomerang</option><option value="grapple">🪝 Grapple</option><option value="maw">◉ Maw</option><option value="pusher">≫ Repulsor</option></select></label><label>Analysis level <select id="analysisLevel"><option value="1">Lvl 1</option><option value="2" selected>Lvl 2</option><option value="3">Lvl 3</option><option value="4">Lvl 4</option><option value="5">Lvl 5</option></select></label><button id="new">⟳ Replay stage</button><button id="wave">▶ Wave 1</button><button id="pause">⏸ Pause</button><button id="reset">↺ Restart</button><label>Lvl <select id="level"><option value="1">1 — beginner</option><option value="2" selected>2 — intermediate</option><option value="3">3 — advanced</option></select></label><label>Speed <select id="speed"><option value=".5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Seed <input id="seed" type="number" value="20261104"></label><button id="seedbtn">↻ Regenerate</button></div><div class="info" style="border:1px solid #426c82">🧠 <strong>Tactical challenges :</strong> from wave 6 onward, some enemies move faster, resist freezing or gain stronger armor. Difficulty rises gradually across 20 waves. Read the challenge before each wave and adapt your defenses. Intermediate difficulty is selected by default.</div><details class="advanced"><summary>📖 How to play</summary><p>Build towers on free cells, start a wave, then upgrade your towers with the energy you earn. Protect the core through 20 waves. Each new map has a different seed. Select a built tower to upgrade it. Wormholes transport enemies. A red Route Link sends up to five enemies farther along the route toward the core. They travel 50% faster and are immune to towers until they exit. Freezer slows movement; E-Link slows rotation. Towers reach their maximum level at Lvl 5.</p></details><div id="bestRecord" class="info" aria-live="polite"></div><div class="campaign-hud"><strong id="campaignStage">🌊 Wave 1 / 20</strong><div class="campaign-progress"><div id="campaignBar"></div></div><span id="campaignEnemies">Next wave : 12 units</span><span class="campaign-tip">Goal: protect the core through wave 20</span></div><div id="pathDiscovery" class="path-discovery" aria-label="Path exploration"><span>⌁ PATH EXPLORED</span><div class="discovery-meter"><div class="discovery-fill" id="discoveryFill"></div></div><strong id="discoveryPercent">0 %</strong><span id="discoveryNext" class="discovery-next" aria-live="polite">❄ Freezer at 25%</span></div><div id="towerDock" class="tower-dock" aria-label="Choose a tower"><button type="button" data-tower="towerMode" aria-label="Select Precision"><span class="tower-glyph">◈</span><span>Precision</span><span class="tower-price">80 ⚡</span></button><button type="button" data-tower="rapidMode" aria-label="Select Rapid"><span class="tower-glyph">✦</span><span>Rapid</span><span class="tower-price">90 ⚡</span></button><button type="button" data-tower="pierceMode" aria-label="Select Ricochet"><span class="tower-glyph"><svg viewBox="0 0 54 42" width="34" height="28" aria-hidden="true"><path d="M5 34 Q27 -5 50 32" fill="none" stroke="#68ffab" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="10" cy="27" rx="8" ry="6" fill="#54e8a0"/><ellipse cx="27" cy="11" rx="6" ry="4.5" fill="#65f6b1"/><ellipse cx="44" cy="24" rx="4" ry="3" fill="#a1ffd0"/></svg></span><span>Ricochet</span><span class="tower-price">125 ⚡</span></button><button type="button" data-tower="elinkMode" aria-label="Select E-Link"><span class="tower-glyph">⚡</span><span>E-Link</span><span class="tower-price">200 ⚡</span></button><button type="button" data-tower="areaMode" aria-label="Select Magnetar"><span class="tower-glyph">∞</span><span>Magnetar</span><span class="tower-price">180 ⚡</span></button><button type="button" data-tower="freezeMode" aria-label="Select Freezer"><span class="tower-glyph">❄</span><span>Freezer</span><span class="tower-price">135 ⚡</span></button><button type="button" data-tower="boomMode" aria-label="Select Boomerang"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M8 7 L32 21 L8 35 L17 21 Z" fill="#14393c" stroke="#55e5cb" stroke-width="2.7" stroke-linejoin="round"/></svg></span><span>Boomerang</span><span class="tower-price">175 ⚡</span></button><button type="button" data-tower="grappleMode" aria-label="Select Grapple"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M21 4 L21 20" stroke="#ffd58c" stroke-width="3" stroke-linecap="round"/><path d="M21 20 L21 33 M21 23 C14 32 8 30 6 24 M21 23 C28 32 34 30 36 24" fill="none" stroke="#ffd58c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24 L4 28 M36 24 L38 28 M21 33 L17 29 M21 33 L25 29" fill="none" stroke="#fff1bd" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Grapple</span><span class="tower-price">155 ⚡</span></button><button type="button" data-tower="mawMode" aria-label="Select Maw: swallows one enemy, 220 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="36" height="34" rx="10" fill="#301b25" stroke="#ff998b" stroke-width="2"/><path d="M8 12h26v7l-4-4-5 5-4-5-5 5-4-5-4 4zm0 18h26v-7l-4 4-5-5-4 5-5-5-4 5-4-4z" fill="#f2c6bb"/></svg></span><span>Maw</span><span class="tower-price">220 ⚡</span></button><button type="button" data-tower="pusherMode" aria-label="Select Repulsor: repulsive arcs push up to five enemies backwards, maximum two towers, 180 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="7" width="32" height="29" rx="7" fill="#25313d" stroke="#f0f7ff" stroke-width="2"/><path d="M10 13Q21 2 32 13M14 19Q21 12 28 19M18 25Q21 22 24 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="30" r="2.4" fill="#fff"/></svg></span><span>Repulsor 0/2</span><span class="tower-price">180 ⚡</span></button></div><div id="gameActions" class="game-actions"></div><div id="gameToolbar" class="game-toolbar"></div><div class="battle-frame"><canvas id="portraitBoard" width="675" height="1120" aria-label="Interactive portrait game board"></canvas><canvas id="board" width="1120" height="675" aria-hidden="true"></canvas></div><div class="key"><span>🟧 Path</span><span>🟩 Buildable</span><span>🌀 Wormhole</span><span>🔴 Enemy core</span><span>🎯 Precision cyan</span><span>🟠 Rapid orange</span><span>🟢 Magnetic Ricochet</span><span>🟣 Purple E-Link</span><span>💗 Magnetar · armor stripping</span><span>❄️ Evolving Freezer</span><span>🪃 Boomerang</span><span>🪝 Grapple : temporary capture</span><span>◉ Maw : swallows one enemy</span><span>≫ Repulsor : repulsive arcs · 5 targets · 2 max</span><span>⚡ Energy : <b id="energy">340</b></span><span>🏆 Kills : <b id="kills">0</b></span><span>◈ Core : <b id="lives">20</b></span><span>🌊 Wave : <b id="waveNum">1</b></span><span>👾 Remaining : <b id="remaining">0</b></span></div><div class="upgrade"><strong id="towerTitle">🎯 Select a tower</strong><span id="towerStats">Tower stats will appear here.</span><button id="upgrade" disabled>⬆ Upgrade</button><button id="rotateBoom" style="display:none">↻ Rotate Boomerang +90°</button></div><div id="info" class="info" aria-live="polite"></div><details class="advanced"><summary>🔬 Laboratory and analysis (optional)</summary><div id="placementReport" class="info" aria-live="polite">📍 Analysis off: enable the placement map to compare tower coverage.</div><div id="recommendReport" class="info" aria-live="polite">🧭 Compare tower families on the current map, accounting for occupied cells and your energy.</div><div id="strategyReport" class="info" aria-live="polite">🔬 Select a free cell to compare its coverage with your existing towers.</div><section id="labResults" class="info">Earlier laboratory trials were exploratory. The full 20-wave campaign still needs complete validation.</section><div id="waveReport" class="info" aria-live="polite" style="border:1px solid #426c82;border-radius:10px;padding:10px 14px;margin-top:8px;color:#e6f8ff">📊 Report: start a wave to see enemies eliminated and escaped.</div><p class="hint">Choose a tower, then a free cell. Select a built tower to inspect its range and upgrade it up to Lvl 5. Ricochet chains nearby enemies with green magnetic bounces, starting at five bounces and gaining one per upgrade without hitting the same enemy twice. Freezer slows up to 3, 5, 7, 9 or 11 enemies without affecting rotation. Its pylons, reinforcements and core evolve with each level. Cyan links only appear toward affected enemies outside tunnels. Armor hits do not consume a boomerang pass, and tunnels also protect enemies from rotation elinkion. Restart resets the game. Boomerang sends one projectile in a straight line through enemies, then returns along the same axis. Each enemy can be damaged once outbound and once on return. Its aim is locked for the whole flight. Inner arc and core damage rules still apply; enemies in tunnels remain protected. Higher levels increase range, speed and damage. Magnetar binds up to 2 armored enemies at level 1 and adds one target per level. Each violet loop removes its target’s armor after 1 second without reducing HP. The tower recharges for 2 seconds. Bound enemies keep moving and are protected from other towers. Teleportation preserves enemy progress and has visual entrance and exit effects. Placement analysis shows the share of the discovered path within theoretical range; it does not predict eliminations. The strategy panel also compares combined coverage with existing towers. Early waves introduce Orbs, Trions and Hexions. Completing waves grants bonus energy. E-Link slows enemy rotation without slowing movement or dealing damage. Projectiles aim at the enemy core without leading the target and can miss. Every cell belongs to either the path or a construction area. The path is generated from a seed; tunnels follow their segment direction. <strong>Turns v0.8:</strong> the detour follows an oriented curve without a U-turn. Modules remain experimental and their footprints may be refined.</p></details></main><div id="dragGhost" class="drag-ghost" aria-hidden="true"></div><div id="towerContext" class="tower-context" role="dialog" aria-label="Tower actions"><h3 id="contextTitle">Tower</h3><p id="contextStats"></p><div class="context-buttons"><button id="contextUpgrade">⬆<br>Upgrade</button><button id="contextSell">◇<br>Sell</button><button id="contextCancel">✕<br>Close</button><button id="contextTarget" title="Change target priority">🎯<br>Target</button></div><div style="text-align:center;margin-top:10px"><button id="contextRotate" style="display:none">↻ Rotate Boomerang</button></div></div><div class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endDescription"><div class="end-panel"><h2 id="endTitle">Campaign complete</h2><p id="endDescription"></p><p id="endRecord" hidden></p><dl id="endSummary" aria-label="Run summary"></dl><p id="endTip"></p><div class="end-actions"><button id="endRestart">↺ Retry this map</button><button id="endNew">⟳ New map</button></div></div></div>
+<body><header><h1>ARC DEFENSE · VERSION 9.73.0</h1><small>First Contact · Rupture · Meteor Storm · Orbital Siege · Anomaly</small></header><main><div class="controls"><button id="towerMode">🎯 Precision (80 ⚡)</button><button id="rapidMode">🟠 Rapid (90 ⚡)</button><button id="pierceMode">🟢 Ricochet (125 ⚡)</button><button id="elinkMode">🟣 E-Link (200 ⚡)</button><button id="areaMode">🧲 Magnetar (180 ⚡)</button><button id="freezeMode">❄️ Freezer (135 ⚡)</button><button id="boomMode">🪃 Boomerang (175 ⚡)</button><button id="grappleMode">🪝 Grapple (155 ⚡)</button><button id="mawMode">◉ Maw (220 ⚡)</button><button id="pusherMode">≫ Repulsor (0/2 · 180 ⚡)</button><button id="recommend">🧭 Compare coverage</button><button id="heatmap">🗺️ Analyze placements</button><label>Tower analysis <select id="analysisType"><option value="precision">🎯 Cyan</option><option value="rapid">🟠 Rapid</option><option value="pierce">🟢 Ricochet</option><option value="area">🧲 Magnetar</option><option value="freeze">❄️ Freezer</option><option value="boom">🪃 Boomerang</option><option value="grapple">🪝 Grapple</option><option value="maw">◉ Maw</option><option value="pusher">≫ Repulsor</option></select></label><label>Analysis level <select id="analysisLevel"><option value="1">Lvl 1</option><option value="2" selected>Lvl 2</option><option value="3">Lvl 3</option><option value="4">Lvl 4</option><option value="5">Lvl 5</option></select></label><button id="new">⟳ Replay stage</button><button id="wave">▶ Wave 1</button><button id="pause">⏸ Pause</button><button id="reset">↺ Restart</button><label>Lvl <select id="level"><option value="1">1 — beginner</option><option value="2" selected>2 — intermediate</option><option value="3">3 — advanced</option></select></label><label>Speed <select id="speed"><option value=".5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Seed <input id="seed" type="number" value="20261104"></label><button id="seedbtn">↻ Regenerate</button></div><div class="info" style="border:1px solid #426c82">🧠 <strong>Tactical challenges :</strong> from wave 6 onward, some enemies move faster, resist freezing or gain stronger armor. Difficulty rises gradually across 20 waves. Read the challenge before each wave and adapt your defenses. Intermediate difficulty is selected by default.</div><details class="advanced"><summary>📖 How to play</summary><p>Build towers on free cells, start a wave, then upgrade your towers with the energy you earn. Protect the core through 20 waves. Each new map has a different seed. Select a built tower to upgrade it. Wormholes transport enemies. A red Route Link sends up to five enemies farther along the route toward the core. They travel 50% faster and are immune to towers until they exit. Freezer slows movement; E-Link slows rotation. Towers reach their maximum level at Lvl 5.</p></details><div id="bestRecord" class="info" aria-live="polite"></div><div class="campaign-hud"><strong id="campaignStage">🌊 Wave 1 / 20</strong><div class="campaign-progress"><div id="campaignBar"></div></div><span id="campaignEnemies">Next wave : 12 units</span><span class="campaign-tip">Goal: protect the core through wave 20</span></div><div id="pathDiscovery" class="path-discovery" aria-label="Path exploration"><span>⌁ PATH EXPLORED</span><div class="discovery-meter"><div class="discovery-fill" id="discoveryFill"></div></div><strong id="discoveryPercent">0 %</strong><span id="discoveryNext" class="discovery-next" aria-live="polite">❄ Freezer at 25%</span></div><div id="towerDock" class="tower-dock" aria-label="Choose a tower"><button type="button" data-tower="towerMode" aria-label="Select Precision"><span class="tower-glyph">◈</span><span>Precision</span><span class="tower-price">80 ⚡</span></button><button type="button" data-tower="rapidMode" aria-label="Select Rapid"><span class="tower-glyph">✦</span><span>Rapid</span><span class="tower-price">90 ⚡</span></button><button type="button" data-tower="pierceMode" aria-label="Select Ricochet"><span class="tower-glyph"><svg viewBox="0 0 54 42" width="34" height="28" aria-hidden="true"><path d="M5 34 Q27 -5 50 32" fill="none" stroke="#68ffab" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="10" cy="27" rx="8" ry="6" fill="#54e8a0"/><ellipse cx="27" cy="11" rx="6" ry="4.5" fill="#65f6b1"/><ellipse cx="44" cy="24" rx="4" ry="3" fill="#a1ffd0"/></svg></span><span>Ricochet</span><span class="tower-price">125 ⚡</span></button><button type="button" data-tower="elinkMode" aria-label="Select E-Link"><span class="tower-glyph">⚡</span><span>E-Link</span><span class="tower-price">200 ⚡</span></button><button type="button" data-tower="areaMode" aria-label="Select Magnetar"><span class="tower-glyph">∞</span><span>Magnetar</span><span class="tower-price">180 ⚡</span></button><button type="button" data-tower="freezeMode" aria-label="Select Freezer"><span class="tower-glyph">❄</span><span>Freezer</span><span class="tower-price">135 ⚡</span></button><button type="button" data-tower="boomMode" aria-label="Select Boomerang"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M8 7 L32 21 L8 35 L17 21 Z" fill="#14393c" stroke="#55e5cb" stroke-width="2.7" stroke-linejoin="round"/></svg></span><span>Boomerang</span><span class="tower-price">175 ⚡</span></button><button type="button" data-tower="grappleMode" aria-label="Select Grapple"><span class="tower-glyph"><svg viewBox="0 0 42 42" width="28" height="28" aria-hidden="true"><path d="M21 4 L21 20" stroke="#ffd58c" stroke-width="3" stroke-linecap="round"/><path d="M21 20 L21 33 M21 23 C14 32 8 30 6 24 M21 23 C28 32 34 30 36 24" fill="none" stroke="#ffd58c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24 L4 28 M36 24 L38 28 M21 33 L17 29 M21 33 L25 29" fill="none" stroke="#fff1bd" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Grapple</span><span class="tower-price">155 ⚡</span></button><button type="button" data-tower="mawMode" aria-label="Select Maw: swallows one enemy, 220 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="36" height="34" rx="10" fill="#301b25" stroke="#ff998b" stroke-width="2"/><path d="M8 12h26v7l-4-4-5 5-4-5-5 5-4-5-4 4zm0 18h26v-7l-4 4-5-5-4 5-5-5-4 5-4-4z" fill="#f2c6bb"/></svg></span><span>Maw</span><span class="tower-price">220 ⚡</span></button><button type="button" data-tower="pusherMode" aria-label="Select Repulsor: repulsive arcs push up to five enemies backwards, maximum two towers, 180 energy"><span class="tower-glyph"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="7" width="32" height="29" rx="7" fill="#25313d" stroke="#f0f7ff" stroke-width="2"/><path d="M10 13Q21 2 32 13M14 19Q21 12 28 19M18 25Q21 22 24 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="30" r="2.4" fill="#fff"/></svg></span><span>Repulsor 0/2</span><span class="tower-price">180 ⚡</span></button></div><div id="gameActions" class="game-actions"></div><div id="gameToolbar" class="game-toolbar"></div><div class="battle-frame"><canvas id="portraitBoard" width="675" height="1120" aria-label="Interactive portrait game board"></canvas><canvas id="board" width="1120" height="675" aria-hidden="true"></canvas></div><div class="key"><span>🟧 Path</span><span>🟩 Buildable</span><span>🌀 Wormhole</span><span>🔴 Enemy core</span><span>🎯 Precision cyan</span><span>🟠 Rapid orange</span><span>🟢 Magnetic Ricochet</span><span>🟣 Purple E-Link</span><span>💗 Magnetar · armor stripping</span><span>❄️ Evolving Freezer</span><span>🪃 Boomerang</span><span>🪝 Grapple : temporary capture</span><span>◉ Maw : swallows one enemy</span><span>≫ Repulsor : repulsive arcs · 5 targets · 2 max</span><span>⚡ Energy : <b id="energy">340</b></span><span>🏆 Kills : <b id="kills">0</b></span><span>◈ Core : <b id="lives">20</b></span><span>🌊 Wave : <b id="waveNum">1</b></span><span>👾 Remaining : <b id="remaining">0</b></span></div><div class="upgrade"><strong id="towerTitle">🎯 Select a tower</strong><span id="towerStats">Tower stats will appear here.</span><button id="upgrade" disabled>⬆ Upgrade</button><button id="rotateBoom" style="display:none">↻ Rotate Boomerang +90°</button></div><div id="info" class="info" aria-live="polite"></div><details class="advanced"><summary>🔬 Laboratory and analysis (optional)</summary><div id="placementReport" class="info" aria-live="polite">📍 Analysis off: enable the placement map to compare tower coverage.</div><div id="recommendReport" class="info" aria-live="polite">🧭 Compare tower families on the current map, accounting for occupied cells and your energy.</div><div id="strategyReport" class="info" aria-live="polite">🔬 Select a free cell to compare its coverage with your existing towers.</div><section id="labResults" class="info">Earlier laboratory trials were exploratory. The full 20-wave campaign still needs complete validation.</section><div id="waveReport" class="info" aria-live="polite" style="border:1px solid #426c82;border-radius:10px;padding:10px 14px;margin-top:8px;color:#e6f8ff">📊 Report: start a wave to see enemies eliminated and escaped.</div><p class="hint">Choose a tower, then a free cell. Select a built tower to inspect its range and upgrade it up to Lvl 5. Ricochet chains nearby enemies with green magnetic bounces, starting at five bounces and gaining one per upgrade without hitting the same enemy twice. Freezer slows up to 3, 5, 7, 9 or 11 enemies without affecting rotation. Its pylons, reinforcements and core evolve with each level. Cyan links only appear toward affected enemies outside tunnels. Armor hits do not consume a boomerang pass, and tunnels also protect enemies from rotation elinkion. Restart resets the game. Boomerang sends one projectile in a straight line through enemies, then returns along the same axis. Each enemy can be damaged once outbound and once on return. Its aim is locked for the whole flight. Inner arc and core damage rules still apply; enemies in tunnels remain protected. Higher levels increase range, speed and damage. Magnetar binds up to 2 armored enemies at level 1 and adds one target per level. Each violet loop removes its target’s armor after 1 second without reducing HP. The tower recharges for 2 seconds. Bound enemies keep moving and are protected from other towers. Teleportation preserves enemy progress and has visual entrance and exit effects. Placement analysis shows the share of the discovered path within theoretical range; it does not predict eliminations. The strategy panel also compares combined coverage with existing towers. Early waves introduce Orbs, Trions and Hexions. Completing waves grants bonus energy. E-Link slows enemy rotation without slowing movement or dealing damage. Projectiles aim at the enemy core without leading the target and can miss. Every cell belongs to either the path or a construction area. The path is generated from a seed; tunnels follow their segment direction. <strong>Turns v0.8:</strong> the detour follows an oriented curve without a U-turn. Modules remain experimental and their footprints may be refined.</p></details></main><div id="dragGhost" class="drag-ghost" aria-hidden="true"></div><div id="towerContext" class="tower-context" role="dialog" aria-label="Tower actions"><h3 id="contextTitle">Tower</h3><p id="contextStats"></p><div class="context-buttons"><button id="contextUpgrade">⬆<br>Upgrade</button><button id="contextSell">◇<br>Sell</button><button id="contextCancel">✕<br>Close</button><button id="contextTarget" title="Change target priority">🎯<br>Target</button></div><div style="text-align:center;margin-top:10px"><button id="contextRotate" style="display:none">↻ Rotate Boomerang</button></div></div><div class="end-screen" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endDescription"><div class="end-panel"><h2 id="endTitle">Campaign complete</h2><p id="endDescription"></p><p id="endRecord" hidden></p><dl id="endSummary" aria-label="Run summary"></dl><p id="endTip"></p><div class="end-actions"><button id="endRestart">↺ Retry this map</button><button id="endNew">⟳ New map</button></div></div></div>
 <script>(()=>{'use strict';
 const cv=document.getElementById('board'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
 const portraitBoard=document.getElementById('portraitBoard'),pg=portraitBoard.getContext('2d');
@@ -1636,7 +1636,7 @@ const ANOMALY_STAGES=[
    {counts:[24,39,29],hp:[10.5,14.5,20.6],gap:.53,rocks:16},
    {counts:[26,42,32],hp:[11.5,15.8,22.5],gap:.50,rocks:18}
   ]},
- {name:'Singularity',theme:'Switching routes · Energy crystals · Final boss',budget:2880,color:'#c5a5ff',
+ {name:'Singularity',theme:'3 independent junctions · 8 routes · Final boss',budget:2880,color:'#c5a5ff',
   waves:[
    {counts:[18,8,4],hp:[3.2,4.6,6.8],gap:.97},{counts:[18,12,6],hp:[3.8,5.4,7.6],gap:.88,carriers:1},
    {counts:[18,16,8],hp:[4.4,6.2,8.6],gap:.80,carriers:2,rocks:3},{counts:[19,20,11],hp:[5,7,9.6],gap:.74,carriers:2},
@@ -1658,25 +1658,68 @@ const ANOMALY_STAGES=[
  return {...w,sequence};
 })}));
 const STORM_RADIUS=156;
-let anomalyStage=1,anomalyRoutes=[],anomalyFork=0;
+let anomalyStage=1,anomalyRoutes=[],anomalyFork=0,anomalyJunctions=[],anomalySegments=[];
+const JUNCTION_COLORS=['#83e5ff','#ffb787'];
 function anomalySpec(){return ANOMALY_STAGES[anomalyStage-1]}
 function buildAnomalyRoutes(){
- anomalyFork=0;
- if(anomalyStage!==5)return [{way:sampledCampaignRoute(anomalySpec().route),jumps:[]}];
- const prefix=sampledCampaignRoute([[8,337.5],[110,337.5],[200,337.5]]);
- anomalyFork=prefix.at(-1).dist;
- const suffix=sampledCampaignRoute([[920,337.5],[1020,337.5],[1112,337.5]]);
- return [1,-1].map(sign=>{
-  const branch=sampledCampaignRoute([[200,337.5],[270,337.5+sign*120],[435,337.5+sign*217],
-   [560,337.5+sign*150],[685,337.5+sign*217],[850,337.5+sign*120],[920,337.5]]);
-  const merge=anomalyFork+branch.at(-1).dist;
-  return {way:[...prefix,...branch.slice(1).map(p=>({...p,dist:p.dist+anomalyFork})),...suffix.slice(1).map(p=>({...p,dist:p.dist+merge}))],jumps:[]};
+ anomalyFork=0;anomalyJunctions=[];anomalySegments=[];
+ if(anomalyStage!==5){
+  const points=sampledCampaignRoute(anomalySpec().route);
+  anomalySegments=[{way:points,color:anomalySpec().color}];
+  return [{way:points,jumps:[]}];
+ }
+ // Three physically separate loops; mirrors have the same arc length.
+ // This permits changing a future branch without moving a monster already on its chosen route.
+ const y=BOARD_HEIGHT/2,layouts=[
+  {start:124,end:403,height:164,period:6,offset:0},
+  {start:439,end:722,height:204,period:8,offset:3},
+  {start:758,end:1026,height:172,period:10,offset:6}
+ ];
+ let distance=0,x=8;
+ const pieces=[];
+ function common(end){
+  const points=sampledCampaignRoute([[x,y],[end,y]]);
+  pieces.push({way:points});anomalySegments.push({way:points,color:'#a1acc8'});
+  distance+=points.at(-1).dist;x=end;
+ }
+ for(const [index,layout] of layouts.entries()){
+  common(layout.start);
+  const {start,end,height,period,offset}=layout,dx=end-start;
+  const branches=[1,-1].map(sign=>sampledCampaignRoute([[start,y],[start+dx*.20,y+sign*height*.72],[start+dx*.40,y+sign*height],[start+dx*.60,y+sign*height],[start+dx*.80,y+sign*height*.72],[end,y]]));
+  const junction={index,fork:distance,merge:distance+branches[0].at(-1).dist,point:{x:start,y},branches,period,offset};
+  anomalyJunctions.push(junction);
+  pieces.push({junction});
+  branches.forEach((points,branch)=>anomalySegments.push({way:points,color:JUNCTION_COLORS[branch],junction:index,branch}));
+  distance=junction.merge;x=end;
+ }
+ common(1112);anomalyFork=anomalyJunctions[0].fork;
+ return Array.from({length:1<<anomalyJunctions.length},(_,mask)=>{
+  const route=[];let d=0;
+  for(const piece of pieces){
+   const points=piece.way??piece.junction.branches[(mask>>piece.junction.index)&1];
+   for(const p of points.slice(route.length?1:0))route.push({...p,dist:p.dist+d});
+   d+=points.at(-1).dist;
+  }
+  return {way:route,jumps:[],mask};
  });
 }
-function anomalyBranchAt(time=elapsed){return Math.floor(time/6)%2}
-function chooseAnomalyBranch(m,previous){
- if(anomalyStage!==5||m.anomalyBranch!==undefined||m.progress<anomalyFork||previous>=anomalyFork)return;
- m.anomalyBranch=anomalyBranchAt();m.route=anomalyRoutes[m.anomalyBranch];
+function anomalyPhysicalPaths(){return anomalySegments.map(segment=>segment.way)}
+function anomalySwitchState(junction,time=elapsed){
+ const phase=Math.max(0,time)+junction.offset,interval=Math.floor(phase/junction.period);
+ return {branch:interval%2,remaining:junction.period-phase%junction.period};
+}
+function chooseAnomalyBranch(m,previous,movementDt=0){
+ if(anomalyStage!==5||m.progress<=previous)return;
+ let mask=m.anomalyBranch??0,visited=m.anomalyVisited??0;
+ for(const j of anomalyJunctions){
+  const bit=1<<j.index;
+  if(visited&bit||previous>=j.fork||m.progress<j.fork)continue;
+  const crossing=elapsed-movementDt*Math.max(0,Math.min(1,(m.progress-j.fork)/(m.progress-previous)));
+  mask=(mask&~bit)|(anomalySwitchState(j,crossing).branch<<j.index);visited|=bit;
+ }
+ if(visited!==(m.anomalyVisited??0)){
+  m.anomalyBranch=mask;m.anomalyVisited=visited;m.route=anomalyRoutes[mask];
+ }
 }
 function carrierChildren(m,all=false){
  if(!m.carrier||m.escaped)return [];
@@ -1685,7 +1728,7 @@ function carrierChildren(m,all=false){
  while(m.carrier.released<count){
   const index=m.carrier.released++,type=index%2,hp=(type===0?1.6:2.2)*(level===1?.82:level===3?1.18:1);
   children.push({id:++monsterSerial,type,trait:'normal',offspring:true,hp,maxHp:hp,progress:Math.max(0,Math.min(total-.001,m.progress)-index*12),spin:m.spin,
-   moveSpeed:1.48,spinSpeed:enemyProfiles[type].spin,reward:3,visualScale:.72,route:m.route,anomalyBranch:m.anomalyBranch,...fullArmor(type),spawnAge:0});
+   moveSpeed:1.48,spinSpeed:enemyProfiles[type].spin,reward:3,visualScale:.72,route:m.route,anomalyBranch:m.anomalyBranch,anomalyVisited:m.anomalyVisited,...fullArmor(type),spawnAge:0});
  }
  return children;
 }
@@ -1754,8 +1797,8 @@ function applyVolcanicBurst(center){
 function paintEventHint(){
  if(!anomalyReverseActive())return;
  g.save();g.strokeStyle='#ffc179';g.lineWidth=2.5;
- for(const route of anomalyRoutes)for(let d=90;d<route.way.at(-1).dist-50;d+=120){
-  const p=posAt(d,route.way),back=posAt(d-8,route.way);
+ for(const points of anomalyPhysicalPaths())for(let d=45;d<points.at(-1).dist-20;d+=105){
+  const p=posAt(d,points),back=posAt(d-8,points);
   g.save();g.translate(p.x,p.y);g.rotate(Math.atan2(back.y-p.y,back.x-p.x));
   g.beginPath();g.moveTo(-7,-6);g.lineTo(3,0);g.lineTo(-7,6);g.stroke();g.restore();
  }
@@ -1819,13 +1862,13 @@ function paintAnomalyArena(){
    ctx.fillRect(random()*BOARD_WIDTH,random()*BOARD_HEIGHT,size>.92?2:1,size>.92?2:1);
   }
   ctx.lineJoin='round';
-  for(const [index,route] of anomalyRoutes.entries()){
-   const points=route.way,color=index?'#ffb787':anomalySpec().color;
+  for(const segment of anomalySegments){
+   const points=segment.way,color=segment.color;
    ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
    for(const p of points.slice(1))ctx.lineTo(p.x,p.y);
    ctx.strokeStyle=color+'35';ctx.lineWidth=31;ctx.stroke();
    ctx.strokeStyle='#101c32';ctx.lineWidth=21;ctx.stroke();
-   ctx.strokeStyle=color+'ba';ctx.lineWidth=2;ctx.stroke();
+   ctx.strokeStyle=color+(segment.junction===undefined?'ba':'65');ctx.lineWidth=2;ctx.stroke();
    ctx.strokeStyle=color+'7a';ctx.lineWidth=1.6;
    for(let d=80;d<points.at(-1).dist-60;d+=95){
     const p=posAt(d,points),next=posAt(d+8,points);
@@ -1838,13 +1881,25 @@ function paintAnomalyArena(){
  g.drawImage(anomalyLayer,0,0);
  for(const storm of [anomalyStorm,anomalySecondStorm])if(storm)paintStormField(storm);
  paintOrbitalBeacon();paintEventHint();
- if(anomalyStage===5){
-  const fork=posAt(anomalyFork),branch=anomalyBranchAt();
-  g.save();g.strokeStyle=branch?'#ffb787':'#c5a5ff';g.lineWidth=4;g.beginPath();g.moveTo(fork.x,fork.y);
-  for(let d=anomalyFork+5;d<=anomalyFork+90;d+=5){const point=posAt(d,anomalyRoutes[branch].way);g.lineTo(point.x,point.y)}
-  g.stroke();g.beginPath();g.arc(fork.x,fork.y,13,0,TAU);g.stroke();g.restore();
+ if(anomalyStage===5)paintAnomalyJunctions();
+}
+function paintAnomalyJunctions(){
+ for(const j of anomalyJunctions){
+  const {branch,remaining}=anomalySwitchState(j),color=JUNCTION_COLORS[branch],points=j.branches[branch],p=j.point;
+  // A continuous, luminous centerline marks the route currently open to new arrivals.
+  g.save();g.lineWidth=3.2;g.strokeStyle=color;g.globalAlpha=.82;
+  g.beginPath();g.moveTo(points[0].x,points[0].y);for(const q of points.slice(1))g.lineTo(q.x,q.y);g.stroke();
+  // Visible countdown ring: drains clockwise, then changes to the other branch color.
+  g.globalAlpha=1;g.fillStyle='#101d35';g.beginPath();g.arc(p.x,p.y,16,0,TAU);g.fill();
+  g.strokeStyle='#44516e';g.lineWidth=3;g.stroke();
+  g.strokeStyle=color;g.beginPath();g.arc(p.x,p.y,16,-Math.PI/2,-Math.PI/2+TAU*remaining/j.period);g.stroke();
+  g.translate(p.x,p.y);g.rotate(-Math.PI/2);g.fillStyle='#f5faff';g.font='bold 13px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(String(j.index+1),0,0);
+  g.fillStyle='#101d35e8';g.beginPath();g.roundRect(-22,-41,44,18,5);g.fill();
+  g.fillStyle=color;g.font='bold 11px system-ui';g.fillText(Math.ceil(remaining)+'s',0,-32);
+  g.restore();
  }
 }
+
 function paintStormField({x,y,radius}){
  g.save();g.translate(x,y);
  const fog=g.createRadialGradient(0,0,0,0,0,radius);
@@ -2719,7 +2774,7 @@ for(let si=0;si<routeSegments.length;si++){
 }
 way=isStageCampaign()?[buildStageOneRoute,buildStageTwoRoute,buildStageThreeRoute,buildStageFourRoute,buildStageFiveRoute,buildStageSixRoute,buildStageSevenRoute,buildStageEightRoute,buildStageNineRoute,buildStageTenRoute][activeStage()-1]():rebuilt;if(isStageCampaign()||isFreePlay()){const scenic=isFreePlay()?buildExoticRoute(freeMapNumber):buildScenicCampaign(activeStage());way=scenic.way;jumpPairs=scenic.jumps;confluenceRoutes=scenic.routes||[];proceduralVariant=isFreePlay()?freeMapNumber:activeStage()}
 anomalyStorm=null;anomalyLayer=null;clearAnomalyEvent();anomalyEventPlan=isAnomaly()?planAnomalyEvents():[];
-anomalyRoutes=isAnomaly()?buildAnomalyRoutes():[];
+anomalyJunctions=[];anomalySegments=[];anomalyRoutes=isAnomaly()?buildAnomalyRoutes():[];
 if(anomalyRoutes.length){way=anomalyRoutes[0].way;jumpPairs=[];}
 orbitalTracks=isOrbital()?orbitalSpec().lanes.map(buildOrbitalTrack):[];
 orbitalLayer=null;orbitalOpenGates.clear();orbitalRocksDestroyed=0;
@@ -2727,7 +2782,7 @@ clearOrbitalBeacon();previousBeaconKey=null;orbitalBeaconCandidates=[];
 if(orbitalTracks.length){way=orbitalTracks[0].attack.way;jumpPairs=[];}
 // Reserve the physical route and portal mouths. Discontinuities have no collision segment.
 occupied=new Set();
-for(const routePoints of anomalyRoutes.length?anomalyRoutes.map(route=>route.way):orbitalTracks.length?orbitalTracks.map(track=>track.attack.way):confluenceRoutes.length?confluenceRoutes.map(route=>route.way):[way]){
+for(const routePoints of anomalyRoutes.length?anomalyPhysicalPaths():orbitalTracks.length?orbitalTracks.map(track=>track.attack.way):confluenceRoutes.length?confluenceRoutes.map(route=>route.way):[way]){
  for(let i=0;i<routePoints.length;i++){
   const b=routePoints[i],previous=routePoints[i-1],a=previous&&b.dist-previous.dist>=.05?previous:b;
   const x0=Math.floor((Math.min(a.x,b.x)-OX)/C)-1,x1=Math.floor((Math.max(a.x,b.x)-OX)/C)+1;
@@ -2750,7 +2805,7 @@ if(isMeteorRain()){
  jumpPairs=[];buildMeteorIslands();
 }else path=[...occupied].map(v=>{let [x,y]=v.split(',').map(Number);return {x,y}});
 if(orbitalTracks.length)prepareOrbitalBeaconCells();
-else if(isAnomaly())prepareOrbitalBeaconCells(anomalyRoutes.map(route=>route.way));
+else if(isAnomaly())prepareOrbitalBeaconCells(anomalyPhysicalPaths());
 turns=[];
 // Do not place roofs or tunnels: all ordinary enemies remain targetable.
 tunnels=new Set();let candidates=[];for(let i=1;i<path.length-1;i++){let a=path[i-1],b=path[i],c=path[i+1];if((a.y===b.y&&b.y===c.y)||(a.x===b.x&&b.x===c.x))candidates.push(i)}for(let j=candidates.length-1;j>0;j--){let k=Math.floor(r()*(j+1));[candidates[j],candidates[k]]=[candidates[k],candidates[j]]}// No tunnels in the new stage.
@@ -5117,7 +5172,7 @@ function launchWave(isAuto=false){if(window.arcAppUpdating)return;const anomaly=
  asteroidSpawned=0;
  if(orbital){orbitalOpenGates.clear();placeOrbitalBeacon();}
  $('waveReport').textContent=orbital&&orbitalBeacon?'SHIELD BEACON · Tap to focus fire. Entering the pink field reduces HP damage by 30% for 5 seconds.':waveAsteroids.length?'⚠ ASTEROID COVER · Rocks attract direct fire. E-Link and Boomerang can still reach the formation.':`📊 Wave ${waveNumber} in progress: results at the end of the wave.`;monsters=[];shots=[];boomShots=[];pusherShots=[];elapsed=0;spawn=0;waveSpawned=0;waveFinished=false;waveTotal=anomaly?waveComposition(waveNumber).total:orbital?waveComposition(waveNumber).total:meteor?meteorSpec().waves[waveNumber-1]:isFreePlay()?freeMap().count:isStageCampaign()?waveComposition(waveNumber).total:waveNumber===1?12:waveNumber===2?16:waveNumber===3?22:waveNumber===4?15:waveNumber===5?16:waveComposition(waveNumber).total;waveDelay=anomaly?anomalyWave(waveNumber).gap:orbital?orbitalWave(waveNumber).gap:meteor?Math.max(.28,meteorSpec().gap-(waveNumber-1)*.035):isFreePlay()?freeMap().gap:isStageCampaign()?campaignWaveSpecs()[waveNumber-1].gap:waveNumber===1?.85:waveNumber===2?.85:waveNumber===3?.9:waveNumber===4?1.05:waveNumber===5?1.05:waveNumber===10?.95:Math.max(1.0,1.13-(waveNumber-5)*.007);playing=true;paused=false;window.arcAudio?.mode('stage');
- if(anomaly){activateAnomalyEvent(waveNumber);updateAnomalyStorm();if(anomalyEvent)$('waveReport').textContent=ANOMALY_EVENTS[anomalyEvent].name+' · '+ANOMALY_EVENTS[anomalyEvent].detail;}
+ if(anomaly){activateAnomalyEvent(waveNumber);updateAnomalyStorm();if(anomalyEvent)$('waveReport').textContent=ANOMALY_EVENTS[anomalyEvent].name+' · '+ANOMALY_EVENTS[anomalyEvent].detail;else if(anomalyStage===5)$('waveReport').textContent='3 JUNCTIONS · Lit routes admit new arrivals · Switches every 6 / 8 / 10 game seconds.';}
  const showReveal=waveNumber===1&&!meteor&&!orbital&&!anomaly&&!(isFreePlay()&&freeMap().lanes);
  waveIntroStart=showReveal?performance.now():0;revealSweepStart=0;if(showReveal)scoutActive=true;
  pathRevealBanner.classList.toggle('active',showReveal);$('pause').textContent='⏸ Pause';update()}
@@ -5191,7 +5246,7 @@ for(let m of monsters){
   if(m.grapple)advanceGrapple(m,movementDt);
   else m.progress+=C*m.moveSpeed*movementDt*(freezeFactors.get(m.id)??1);
   m.spin+=m.spinSpeed*movementDt;
-  if(isAnomaly())chooseAnomalyBranch(m,m.eLinkPreviousProgress);
+  if(isAnomaly())chooseAnomalyBranch(m,m.eLinkPreviousProgress,movementDt);
   m.targetFlash=Math.max(0,(m.targetFlash||0)-dt);m.hitFlash92=Math.max(0,(m.hitFlash92||0)-dt);
   continue;
  }
@@ -5215,7 +5270,7 @@ for(let m of monsters){
   if(reverseDt>0){m.progress=Math.max(0,m.progress-speed*reverseDt);movementDt-=reverseDt;}
   advanceBoostMovement(m,movementDt,dt,speed,blocked,baseSpeed);
  }
- if(isAnomaly())chooseAnomalyBranch(m,oldProgress);
+ if(isAnomaly())chooseAnomalyBranch(m,oldProgress,movementDt);
  // Count each crossing once per monster, including accelerated movement.
  // The high-water mark prevents Repulsor backtracking from granting duplicate exploration.
  if(traceVisits.length&&!m.route){

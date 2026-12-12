@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.72.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.73.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Three independent junctions (9.73.0)
+
+Singularity has three successive mirrored loops with independent switches every 6, 8 and 10 game seconds (staggered starting phases). Eight full paths are possible through their combinations. Each enemy, boss, and volcanic asteroid commits at the crossing, and its committed choices survive backtracking; carriers' cargo inherits the choices already made. Both branches remain valid construction exclusions and targetable. Cyan/orange illuminated routes and numbered countdown rings show the upcoming direction. Wave counts, difficulty settings, and existing records remain unchanged.
 
 ## Retro-future soundtrack (9.72.0)
 
