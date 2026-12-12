@@ -22,7 +22,7 @@ function extract(name){
  throw Error('Unclosed function '+name);
 }
 const evolution=source.slice(source.indexOf('// Chromatic families are independent'),source.indexOf('const FREE_MAPS='));
-function engineContext(initial){const c=vm.createContext({orbitalBeacon:null,anomalyStorm:null,...initial});vm.runInContext(evolution,c);vm.runInContext(extract('beaconAimPoint'),c);vm.runInContext(extract('stormRate'),c);vm.runInContext(source.slice(source.indexOf('const TOWER_SYNERGY='),source.indexOf('function towerAtCell')),c);return c}
+function engineContext(initial){const c=vm.createContext({orbitalBeacon:null,anomalyStorm:null,anomalySecondStorm:null,anomalyStructures:[],...initial});vm.runInContext(evolution,c);vm.runInContext(extract('combatStructures'),c);vm.runInContext(extract('beaconAimPoint'),c);vm.runInContext(extract('stormRate'),c);vm.runInContext(source.slice(source.indexOf('const TOWER_SYNERGY='),source.indexOf('function towerAtCell')),c);return c}
 function context(){
  const ctx=engineContext({C:1,monsters:[],boomShots:[],particles:[],way:[{dist:100}],lives:20,escaped:0,updates:0,hits:[],window:{arcAudio:{effect(){}}}});
  ctx.isFreePlay=()=>false;ctx.update=()=>ctx.updates++;ctx.isStageCampaign=()=>false;

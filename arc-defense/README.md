@@ -1,8 +1,20 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.70.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.70.1**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Random anomaly events (9.70.1)
+
+From wave 2 through 5 in Static Rift, a shuffled deck of five events is sampled without replacement and announced during each countdown:
+
+- Reverse Flow: regular enemies retreat from second 8 to second 13, then resume normal movement.
+- Volcanic Shower: four heat-emitting asteroids. Their destruction disables nearby tower attacks and recharge for 3 game seconds within 1.7 cells.
+- Shield Network: two destructible enemy shield beacons. Existing five-second auras do not stack.
+- Energy Cache: two destructible golden crystals, worth 85 energy each.
+- Double Storm: two mirrored electromagnetic fields. Their slowdown does not stack.
+
+Tap a structure to focus fire. Events and structures expire at the wave boundary, and the event order changes when a stage is restarted.
 
 ## Anomaly (9.70.0)
 

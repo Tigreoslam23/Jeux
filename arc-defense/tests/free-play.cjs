@@ -32,6 +32,9 @@ function game(search=''){
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
  loadAnomaly:startAnomaly,anomalyWave,anomalyEnemy,anomalyBest,stormRate,advanceAdaptiveBoss,
  storm:()=>anomalyStorm,setStorm:v=>anomalyStorm=v,setElapsed:v=>elapsed=v,
+ event:()=>anomalyEvent, eventPlan:()=>anomalyEventPlan, setEventPlan:v=>anomalyEventPlan=v,
+ secondStorm:()=>anomalySecondStorm, structures:combatStructures, planAnomalyEvents, applyVolcanicBurst,
+ eventTitle:()=>waveBanner.querySelector('.wave-palette').textContent,
  synergyPartners,synergyRapidRate,synergyLabel,
  beacon:()=>orbitalBeacon,placeOrbitalBeacon,advanceOrbitalBeacon,clearOrbitalBeacon,toggleOrbitalBeaconFocus,damageOrbitalBeacon,beaconAimPoint,
  orbitalDestroyed:()=>orbitalRocksDestroyed,
@@ -909,7 +912,7 @@ check('Nearby Precision grants Ricochet one extra bounce in the actual firing lo
 });
 check('Anomaly opens from a fresh save, has a valid route and completes all five waves independently',()=>{
  const s=game(),prior=s.campaignSave();
- assert(s.loadAnomaly());assert.equal(s.data().mode,'anomaly');assert.equal(s.exploration(),100);
+ assert(s.loadAnomaly());s.setEventPlan([]);assert.equal(s.data().mode,'anomaly');assert.equal(s.exploration(),100);
  assert.equal(s.data().jumpPairs.length,0);assert(s.free().length>80);
  assert(s.path().every((p,i)=>Number.isFinite(p.dist)&&p.x>=0&&p.x<=1120&&p.y>=0&&p.y<=675&&(!i||p.dist>s.path()[i-1].dist)));
  s.setSpeed(4);let arrivals=0;
@@ -930,7 +933,7 @@ check('Electromagnetic storm moves on game time, slows covered recharge and E-Li
  const s=game();s.loadAnomaly();s.launch();assert.equal(s.storm(),null);
  s.launch(2); // A running wave cannot be replaced.
  assert.equal(s.storm(),null);
- s.loadAnomaly();s.launch(2);s.suppressSpawns();s.setSpeed(1);
+ s.loadAnomaly();s.setEventPlan([]);s.launch(2);s.suppressSpawns();s.setSpeed(1);
  const old=s.storm();s.frame();assert.notEqual(s.storm().x,old.x);
  s.pause(true);const frozen=s.storm();s.frame();assert.equal(s.storm(),frozen);s.pause(false);
  const rapid=s.tower(1,{type:'rapid',x:4,y:4,cool:10});
@@ -966,6 +969,63 @@ check('Spectrum adapts to the dominant actual HP damage source every five second
  s.advanceAdaptiveBoss(boss,5);assert.equal(boss.adaptive.resistance,null);
  const plain=s.enemy(1);assert.equal(s.directDamage(plain,10,'elink'),10);
  s.setup([boss],[]);s.render();
+});
+check('Random events are chosen once per run without repeats and activate on their own waves',()=>{
+ const s=game();s.loadAnomaly();
+ assert.equal(s.eventPlan().length,5);assert.equal(s.eventPlan()[0],null);
+ assert.equal(new Set(s.eventPlan().slice(1)).size,4);
+ assert.notDeepEqual(s.planAnomalyEvents(()=>0),s.planAnomalyEvents(()=>.999));
+ for(const type of ['beacons','crystals','volcanic','reverse','double']){
+  s.loadAnomaly();s.setEventPlan([null,type]);s.launch(2);
+  assert.equal(s.event(),type);assert.equal(s.structures().length,type==='beacons'||type==='crystals'?2:0);
+  assert.equal(!!s.secondStorm(),type==='double');
+  s.render();s.loadFree(1);assert.equal(s.event(),null);assert.equal(s.structures().length,0);
+ }
+});
+check('Shield network grants normal auras; crystals reward exactly once and release the cell',()=>{
+ const s=game();s.loadAnomaly();s.setEventPlan([null,'beacons']);s.launch(2);
+ const [a,b]=s.structures();
+ assert.notEqual(a.key,b.key);assert(s.occupied(a.x,a.y)&&s.occupied(b.x,b.y));
+ s.toggleOrbitalBeaconFocus(a);s.toggleOrbitalBeaconFocus(b);
+ assert(!a.focused&&b.focused);
+ const m=s.enemy(1,0,{route:{way:[{...a.center,dist:0},{x:a.center.x+1000,y:a.center.y,dist:1000}],jumps:[]}});
+ s.setup([m],[]);s.advanceOrbitalBeacon();assert.equal(m.beaconUntil,s.clock()+5);
+ s.damageOrbitalBeacon(a,a.hp);assert.equal(s.structures().length,1);assert(!s.occupied(a.x,a.y));
+ s.loadAnomaly();s.setEventPlan([null,'crystals']);s.launch(2);
+ const crystal=s.structures()[0],before=s.budget();
+ s.damageOrbitalBeacon(crystal,crystal.hp);assert.equal(s.budget(),before+85);
+ assert(!s.damageOrbitalBeacon(crystal,1));assert.equal(s.budget(),before+85);
+ assert(!s.occupied(crystal.x,crystal.y));
+});
+check('Volcanic rocks spawn, disable nearby attacks for three seconds and do not leak core lives',()=>{
+ const s=game();s.loadAnomaly();s.setEventPlan([null,'volcanic']);s.launch(2);s.setSpeed(4);
+ for(let i=0;i<12;i++)s.frame();
+ const rock=s.monsters().find(m=>m.volcanic);assert(rock);
+ s.suppressSpawns();const center=s.point(rock);
+ const near=s.free().map(cell=>({...cell,p:s.center(cell)})).sort((a,b)=>Math.hypot(a.p.x-center.x,a.p.y-center.y)-Math.hypot(b.p.x-center.x,b.p.y-center.y))[0];
+ assert(Math.hypot(near.p.x-center.x,near.p.y-center.y)<1.7*57);
+ const tower=s.tower(1,{...near,type:'rapid',cool:0});s.setup([rock],[tower]);rock.hp=0;s.frame();
+ assert.equal(s.stormRate(tower),0);
+ const expires=tower.heatUntil;assert(Math.abs(expires-(s.clock()+3))<1e-8);
+ const cool=tower.cool;s.frame();assert.equal(tower.cool,cool);assert.equal(s.shots().length,0);
+ s.setClock(expires);assert(s.stormRate(tower)>0);
+ assert.equal(s.state().lives,20);
+});
+check('Reverse flow retreats regular enemies only, freezes at entry and resumes after five seconds',()=>{
+ const s=game();s.loadAnomaly();s.setEventPlan([null,'reverse']);s.launch(2);s.suppressSpawns();s.setSpeed(1);
+ const m=s.anomalyEnemy(2,0),boss=s.anomalyEnemy(5,s.anomalyWave(5).sequence.length);
+ m.progress=200;boss.progress=200;s.setup([m,boss],[]);
+ s.setElapsed(9);s.frame();assert(m.progress<200);assert(boss.progress>200);
+ m.progress=1;s.frame();assert.equal(m.progress,0);
+ s.setElapsed(13);s.frame();assert(m.progress>0);
+});
+check('Double storm covers mirrored fields without stacking their effect',()=>{
+ const s=game();s.loadAnomaly();s.setEventPlan([null,'double']);s.launch(2);s.suppressSpawns();s.setSpeed(1);
+ s.setElapsed((.25-.17)/.052-.05);s.frame();
+ const a=s.storm(),b=s.secondStorm();assert(Math.abs(a.x+b.x-1120)<1e-8);assert(Math.abs(a.y+b.y-675)<1e-8);
+ const tower=s.tower(1,{type:'rapid',x:(b.x-104)/57-.5,y:(b.y-74)/57-.5});
+ assert.equal(s.stormRate(tower),.55);
+ const paused=s.secondStorm();s.pause(true);s.frame();assert.equal(s.secondStorm(),paused);
 });
 console.log(checks+' Free Play checks passed');
 
