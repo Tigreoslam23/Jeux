@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.71.1**.
+Standalone HTML/JavaScript tower defense. Current version: **9.72.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Retro-future soundtrack (9.72.0)
+
+Original synthesized techno with three stage-dependent palettes, 136–144 BPM, 64-bar arrangements with alternating themes, rhythmic breakdowns and returns, new noise-based drums, layered synth chords, and adaptive boss music. Music continues across wave announcements, with separate ambience and sound-effect levels. The preview button auditions the soundtrack from the menu. All audio is synthesized locally; no audio downloads or sampled game music.
 
 ## Extended Anomaly (9.71.1)
 

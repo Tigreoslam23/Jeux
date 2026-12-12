@@ -240,12 +240,17 @@ test('Titan renderer runs in both phases with its caller-provided portal scale',
  assert.doesNotThrow(()=>c.paintTitan(m,{x:30,y:40},.6));m.phase=2;assert.doesNotThrow(()=>c.paintTitan(m,{x:30,y:40},1));
 });
 test('boss score has low bass and gains an additional musical layer in phase II',()=>{
- function score(mode){const tones=[],drums=[],c=engineContext({state:{mode},tone:(...a)=>tones.push(a),drum:(...a)=>drums.push(a),note:n=>440*Math.pow(2,(n-69)/12)});vm.runInContext(extract('scheduleTitan'),c);for(let i=0;i<16;i++)c.scheduleTitan(i,i*.13);return {tones,drums}}
+ const scorePart=source.slice(source.indexOf(' const TRACKS=['),source.indexOf(' function cue(kind'));
+ function score(mode){
+  const tones=[],drums=[],c=engineContext({state:{mode},trackKey:0,note:n=>440*Math.pow(2,(n-69)/12),tone:(...a)=>tones.push(a),noise:()=>{},document:{body:{dataset:{}}}});
+  vm.runInContext(scorePart+';drum=(...a)=>globalThis.recordDrum(...a);',Object.assign(c,{recordDrum:(...a)=>drums.push(a)}));
+  for(let i=0;i<64;i++)c.scheduleTitan(i,i*.13);return {tones,drums};
+ }
  const a=score('boss'),b=score('bossPhase2');assert(a.tones.some(x=>x[0]<70));assert(b.tones.length>a.tones.length);assert(b.drums.length>a.drums.length);
 });
 test('boss music scheduling honors mute and pause',()=>{
  for(const state of [{mode:'boss',enabled:false,paused:false},{mode:'bossPhase2',enabled:true,paused:true},{mode:'boss',enabled:true,paused:false}]){
-  let calls=0;const c=engineContext({state,ac:{state:'running',currentTime:1},nextTime:1,seq:0,STAGE_STEP:.11,schedule:()=>calls++});vm.runInContext(extract('tick'),c);c.tick();assert.equal(calls>0,state.enabled&&!state.paused);
+  let calls=0;const c=engineContext({state,ac:{state:'running',currentTime:1},nextTime:1,seq:0,musical:()=>true,stepDuration:()=>.11,schedule:()=>calls++});vm.runInContext(extract('tick'),c);c.tick();assert.equal(calls>0,state.enabled&&!state.paused);
  }
 });
 function campaignContext(raw=null){
