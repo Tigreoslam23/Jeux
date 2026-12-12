@@ -13,6 +13,8 @@ test('Anomaly records round-trip and keep the best integrity independently',()=>
  assert.equal(progress.merge(backup,{arc_anomaly_v1_1:{lives:12}}).arc_anomaly_v1_1.lives,15);
  assert.equal(progress.merge(backup,{arc_anomaly_v1_1:{lives:20}}).arc_anomaly_v1_1.lives,20);
  assert.throws(()=>progress.parse(envelope({arc_anomaly_v1_1:{lives:21}})));
+ assert.deepEqual(progress.merge(backup,{arc_anomaly_v1_5:{lives:18}}).arc_anomaly_v1_5,{lives:18});
+ assert.throws(()=>progress.parse(envelope({arc_anomaly_v1_6:{lives:20}})));
 });
 test('Orbital records round-trip and compare core integrity before destroyed rocks',()=>{
  const s=storage();s.setItem('arc_orbital_v1_1',JSON.stringify({lives:19,rocks:36}));

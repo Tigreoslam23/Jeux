@@ -31,6 +31,7 @@ function game(search=''){
  loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
  loadAnomaly:startAnomaly,anomalyWave,anomalyEnemy,anomalyBest,stormRate,advanceAdaptiveBoss,
+ anomalySpec,canPlayAnomaly,anomalyRoutes:()=>anomalyRoutes,anomalyFork:()=>anomalyFork,carrierChildren,
  storm:()=>anomalyStorm,setStorm:v=>anomalyStorm=v,setElapsed:v=>elapsed=v,
  event:()=>anomalyEvent, eventPlan:()=>anomalyEventPlan, setEventPlan:v=>anomalyEventPlan=v,
  secondStorm:()=>anomalySecondStorm, structures:combatStructures, planAnomalyEvents, applyVolcanicBurst,
@@ -1026,6 +1027,63 @@ check('Double storm covers mirrored fields without stacking their effect',()=>{
  const tower=s.tower(1,{type:'rapid',x:(b.x-104)/57-.5,y:(b.y-74)/57-.5});
  assert.equal(s.stormRate(tower),.55);
  const paused=s.secondStorm();s.pause(true);s.frame();assert.equal(s.secondStorm(),paused);
+});
+check('All five Anomaly stages unlock progressively and complete their authored waves with separate records',()=>{
+ const s=game();assert(!s.loadAnomaly(2));assert(!s.loadAnomaly(6));
+ for(let stage=1;stage<=5;stage++){
+  assert(s.loadAnomaly(stage));s.setEventPlan([]);s.setSpeed(4);
+  assert(s.free().length>=65);
+  const routes=s.anomalyRoutes();
+  assert.equal(routes.length,stage===5?2:1);
+  for(const {way} of routes){
+   assert(way.every((p,i)=>p.x>=0&&p.x<=1120&&p.y>=0&&p.y<=675&&(!i||p.dist>way[i-1].dist)));
+  }
+  for(let w=1;w<=s.anomalySpec().waves.length;w++){
+   s.launch(w);let frames=0;
+   while(s.data().playing&&frames++<800){s.killAll();s.frame()}
+   assert(!s.data().playing,'stage '+stage+' wave '+w);
+   assert.equal(s.rocksReleased(),s.anomalyWave(w).rocks||0);
+  }
+  assert.equal(s.anomalyBest(stage).lives,20);assert.equal(s.title(),'ANOMALY CONTAINED');
+  assert.equal(s.state().kills,[115,150,219,252,324][stage-1]);
+ }
+ assert(!s.canPlayAnomaly(6));
+});
+check('Genesis regenerator heals and restores one armor arc every three seconds, but excludes bosses',()=>{
+ const s=game();s.loadAnomaly(1);s.setEventPlan([]);s.launch(5);
+ for(let i=0;s.data().playing&&i<500;i++){s.killAll();s.frame()}
+ assert(s.loadAnomaly(2));s.setEventPlan([]);s.launch(1);
+ const beacon=s.structures().find(x=>x.type==='regen');assert(beacon);
+ const c=beacon.center,route={way:[{...c,dist:0},{x:c.x+1000,y:c.y,dist:1000}],jumps:[]};
+ const m=s.enemy(1,0,{hp:50,plates:[false,false,true,true,true,true],armor:4,route});
+ const boss=s.enemy(2,0,{hp:50,miniBoss:true,route});
+ s.setup([m,boss],[]);s.advanceOrbitalBeacon(2);assert.equal(m.hp,60);assert.equal(m.armor,4);
+ s.advanceOrbitalBeacon(1);assert.equal(m.hp,65);assert.equal(m.armor,5);assert.equal(boss.hp,50);
+ assert.equal(m.beaconUntil,undefined);
+ s.damageOrbitalBeacon(beacon,beacon.hp);s.advanceOrbitalBeacon(4);assert.equal(m.hp,65);
+});
+check('Hive carriers release their armored cargo once, including remaining units on destruction',()=>{
+ const s=game();s.loadAnomaly(1);
+ const carrier=s.enemy(1,0,{carrier:{capacity:3,released:0}});
+ const total=s.path().at(-1).dist;
+ carrier.progress=total*.26;let children=s.carrierChildren(carrier);
+ assert.equal(children.length,1);assert.equal(children[0].offspring,true);
+ assert(children[0].plates.every(Boolean));assert.equal(s.carrierChildren(carrier).length,0);
+ carrier.hp=0;children=s.carrierChildren(carrier,true);assert.equal(children.length,2);
+ assert.equal(s.carrierChildren(carrier,true).length,0);
+});
+check('Singularity junction assigns mirror routes at crossing time, and each route reaches the shared core',()=>{
+ const s=game();
+ for(let stage=1;stage<5;stage++){assert(s.loadAnomaly(stage));s.setEventPlan([]);s.launch(s.anomalySpec().waves.length);s.setSpeed(4);for(let i=0;s.data().playing&&i<800;i++){s.killAll();s.frame()}}
+ assert(s.loadAnomaly(5));s.setEventPlan([]);s.launch(1);s.suppressSpawns();s.setSpeed(1);
+ const [a,b]=s.anomalyRoutes(),fork=s.anomalyFork();
+ assert(Math.abs(a.way.at(-1).dist-b.way.at(-1).dist)<1e-8);
+ const first=s.anomalyEnemy(1,0),second=s.anomalyEnemy(1,1);
+ first.progress=fork-1;second.progress=fork-150;s.setup([first,second],[]);
+ s.setElapsed(1);s.frame();assert.equal(first.route,a);assert.equal(first.anomalyBranch,0);
+ second.progress=fork-1;s.setElapsed(7);s.frame();assert.equal(second.route,b);assert.equal(second.anomalyBranch,1);
+ assert.equal(first.route,a);
+ s.render();
 });
 console.log(checks+' Free Play checks passed');
 

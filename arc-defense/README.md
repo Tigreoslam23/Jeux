@@ -1,8 +1,19 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.70.1**.
+Standalone HTML/JavaScript tower defense. Current version: **9.71.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Anomaly campaign (9.71.0)
+
+Five stages unlock sequentially; old Static Rift records unlock Genesis. Each stage keeps an independent best core score.
+
+- Genesis: green destructible regeneration beacons heal regular enemies by 5% of maximum HP per second in range and restore one armor arc every three seconds.
+- Hive: armored carriers release three smaller armored units at quarter-path intervals or upon destruction.
+- Inferno: increasing volcanic asteroid formations disable nearby towers for three seconds when destroyed.
+- Singularity: mirrored routes share an entrance and exit; the junction redirects newly arriving enemies every six seconds. Energy crystals and regeneration beacons support the battlefield. The final adaptive boss also releases three armored escorts.
+
+Random events continue from wave two. Volcano formations and other stage-specific mechanics coexist with the events.
 
 ## Random anomaly events (9.70.1)
 
