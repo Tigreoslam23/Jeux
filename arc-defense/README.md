@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.69.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.70.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Anomaly (9.70.0)
+
+Campaign 05 introduces Static Rift: five waves on an undulating path. From wave two, a moving violet electromagnetic storm slows recharge and E-Link power to 55% within its field. Spectrum, the final armored boss, adapts every five seconds to the strongest source of actual HP damage during the preceding interval, taking 40% less HP damage from that weapon type. Its current resistance is visible above the boss and in its health panel. Other damage sources retain their full strength. Victory records are kept separately.
 
 ## Tower synergies (9.69.0)
 

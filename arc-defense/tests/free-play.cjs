@@ -30,6 +30,8 @@ function game(search=''){
  islands:()=>meteorIslands,meteorRecord,canPlayMeteorStage,
  loadOrbital:startOrbital,orbitalTrack:()=>orbitalTracks[0],orbitalTracks:()=>orbitalTracks,orbitalBest,orbitalGate:()=>orbitalOpenGates.size,
  canPlayOrbital,orbitalSpec,orbitalAsteroids,orbitalEnemy,
+ loadAnomaly:startAnomaly,anomalyWave,anomalyEnemy,anomalyBest,stormRate,advanceAdaptiveBoss,
+ storm:()=>anomalyStorm,setStorm:v=>anomalyStorm=v,setElapsed:v=>elapsed=v,
  synergyPartners,synergyRapidRate,synergyLabel,
  beacon:()=>orbitalBeacon,placeOrbitalBeacon,advanceOrbitalBeacon,clearOrbitalBeacon,toggleOrbitalBeaconFocus,damageOrbitalBeacon,beaconAimPoint,
  orbitalDestroyed:()=>orbitalRocksDestroyed,
@@ -904,6 +906,66 @@ check('Nearby Precision grants Ricochet one extra bounce in the actual firing lo
  assert.equal(s.synergyPartners(ricochet).length,2);
  s.render();
  s.setup([m],[ricochet]);assert.equal(s.synergyPartners(ricochet).length,0);
+});
+check('Anomaly opens from a fresh save, has a valid route and completes all five waves independently',()=>{
+ const s=game(),prior=s.campaignSave();
+ assert(s.loadAnomaly());assert.equal(s.data().mode,'anomaly');assert.equal(s.exploration(),100);
+ assert.equal(s.data().jumpPairs.length,0);assert(s.free().length>80);
+ assert(s.path().every((p,i)=>Number.isFinite(p.dist)&&p.x>=0&&p.x<=1120&&p.y>=0&&p.y<=675&&(!i||p.dist>s.path()[i-1].dist)));
+ s.setSpeed(4);let arrivals=0;
+ for(let w=1;w<=5;w++){
+  s.launch(w);let frame=0,seenBoss=false;
+  while(s.data().playing&&frame++<500){
+   seenBoss||=s.monsters().some(m=>m.adaptive);
+   s.killAll();s.frame();
+  }
+  assert(!s.data().playing);assert.equal(s.data().titanEncounter,'idle');assert.equal(seenBoss,w===5);
+  arrivals+=s.data().waveSpawned;assert.equal(s.storm(),null);
+ }
+ assert.equal(arrivals,115);assert.equal(s.title(),'ANOMALY CONTAINED');
+ assert.equal(s.anomalyBest().lives,20);assert.equal(s.campaignSave(),prior);
+ s.loadOrbital();assert.equal(s.storm(),null);
+});
+check('Electromagnetic storm moves on game time, slows covered recharge and E-Link, and pauses',()=>{
+ const s=game();s.loadAnomaly();s.launch();assert.equal(s.storm(),null);
+ s.launch(2); // A running wave cannot be replaced.
+ assert.equal(s.storm(),null);
+ s.loadAnomaly();s.launch(2);s.suppressSpawns();s.setSpeed(1);
+ const old=s.storm();s.frame();assert.notEqual(s.storm().x,old.x);
+ s.pause(true);const frozen=s.storm();s.frame();assert.equal(s.storm(),frozen);s.pause(false);
+ const rapid=s.tower(1,{type:'rapid',x:4,y:4,cool:10});
+ const link=s.tower(1,{type:'elink',x:4,y:4,end:{x:8,y:4}});
+ const center=s.center(rapid),other=s.center(link.end);
+ // Put the sweep over the tower in the real frame loop.
+ s.setElapsed((center.x+156)/(1120+312)/2/.052-.05);
+ s.setup([], [rapid]);s.frame();
+ assert.equal(s.stormRate(rapid),.55);assert(Math.abs(rapid.cool-(10-.05*.55))<1e-8);
+ s.setStorm({...center,radius:20});assert.equal(s.stormRate(rapid),.55);assert.equal(s.stormRate(link),.55);
+ s.setStorm({...other,radius:20});assert.equal(s.stormRate(rapid),1);assert.equal(s.stormRate(link),.55);
+ const m=s.enemy(1,0,{route:{way:[{...center,dist:0},{x:center.x+1000,y:center.y,dist:1000}],jumps:[]}});
+ s.setup([m],[link]);const base=s.spec(link).damage;s.elinks(1);
+ assert(Math.abs(m.hp-(100-.55*base))<1e-8);
+ s.setStorm(null);s.elinks(1);assert(Math.abs(m.hp-(100-1.55*base))<1e-8);
+ s.render();
+});
+check('Spectrum adapts to the dominant actual HP damage source every five seconds, without stacking',()=>{
+ const s=game();s.loadAnomaly();
+ const boss=s.anomalyEnemy(5,s.anomalyWave(5).sequence.length);
+ assert(boss.adaptive&&boss.miniBoss);boss.hp=boss.maxHp=1000;
+ assert.equal(s.directDamage(boss,30,'rapid'),30);assert.equal(s.directDamage(boss,10,'elink'),10);
+ s.advanceAdaptiveBoss(boss,4.9);assert.equal(boss.adaptive.resistance,null);
+ s.advanceAdaptiveBoss(boss,.1);assert.equal(boss.adaptive.resistance,'rapid');
+ assert.equal(s.directDamage(boss,30,'rapid'),18);assert.equal(s.directDamage(boss,30,'elink'),30);
+ s.advanceAdaptiveBoss(boss,5);assert.equal(boss.adaptive.resistance,'elink');
+ assert.equal(s.directDamage(boss,10,'rapid'),10);assert.equal(s.directDamage(boss,10,'elink'),6);
+ const before=boss.hp;
+ assert(s.hitSegment({m:boss,kind:'heart',x:0,y:0},10,false,'boom'));
+ assert.equal(boss.hp,before-24);
+ assert.equal(boss.adaptive.damage.boom,24);
+ s.advanceAdaptiveBoss(boss,5);assert.equal(boss.adaptive.resistance,'boom');
+ s.advanceAdaptiveBoss(boss,5);assert.equal(boss.adaptive.resistance,null);
+ const plain=s.enemy(1);assert.equal(s.directDamage(plain,10,'elink'),10);
+ s.setup([boss],[]);s.render();
 });
 console.log(checks+' Free Play checks passed');
 
