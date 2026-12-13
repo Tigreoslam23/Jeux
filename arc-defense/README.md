@@ -1,8 +1,12 @@
 # ARC DEFENSE
 
-Standalone HTML/JavaScript tower defense. Current version: **9.73.0**.
+Standalone HTML/JavaScript tower defense. Current version: **9.74.0**.
 
 Play / install: https://tigreoslam23.github.io/Jeux/arc-defense/
+
+## Arcade title screen (9.74.0)
+
+New original animated ARC TD opening screen with direct access to campaigns, Free Ride, Titan Challenge, full screen and installation/updates. Return to the title from settings and resume the current defense without resetting it. Campaign navigation and record storage are unchanged.
 
 ## Three independent junctions (9.73.0)
 
